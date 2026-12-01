@@ -10,6 +10,7 @@ Katalog źródłowy: `reveal/` w repozytorium Foxberry. Nie zmieniaj kolorów w 
 |---|---|
 | `foxberry.scss` | motyw slajdów |
 | `foxberry.theme` | podświetlanie składni kodu |
+| `example.qmd`, `example.svg` | przykładowa prezentacja w czystym Markdownie Quarto, bez własnych klas |
 | `foxberry-footer.scss`, `foxberry-footer.html` | opcjonalna stopka (sekcja 9) |
 | `foxberry-math.html` | opcjonalna czcionka Fira Math we wzorach (`include-in-header`, MathJax 4; niepotrzebna, gdy szablon sam ustawia `mathjax-fira`) |
 

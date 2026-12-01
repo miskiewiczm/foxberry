@@ -192,6 +192,8 @@ Optional footer bar (section title, progress, slide number): also copy `foxberry
 
 Optional Fira Math for formulas: copy `foxberry-math.html` and set `include-in-header: foxberry-math.html` (MathJax 4).
 
+Example deck in plain Quarto Markdown: [`reveal/example.qmd`](reveal/example.qmd). Copy the `reveal/` folder and run `quarto render example.qmd`.
+
 Layout classes and color rules for slide authors: [`reveal/FOXBERRY-REVEAL.md`](reveal/FOXBERRY-REVEAL.md) (Polish).
 </details>
 

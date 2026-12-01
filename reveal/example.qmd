@@ -1,0 +1,351 @@
+---
+title: "Foxberry"
+subtitle: "Plain Quarto Markdown, no custom classes"
+author: "Your Name"
+date: 2026-11-29
+lang: en
+format:
+  revealjs:
+    theme: [foxberry.scss, foxberry-footer.scss]
+    highlight-style: foxberry.theme
+    include-in-header: foxberry-math.html
+    include-after-body: foxberry-footer.html
+    width: 1280
+    height: 720
+    html-math-method: mathjax
+---
+
+# Text
+
+## Paragraphs and emphasis
+
+Plain text with *italic*, **bold**, ***both***, ~~struck out~~ and `inline code`.
+
+Superscript: x^2^, subscript: H~2~O, small caps: [Arctic Ice]{.smallcaps},
+underline: [like this]{.underline}, highlight: [marked]{.mark}.
+
+A [link to Nord](https://www.nordtheme.com) and a bare one: <https://quarto.org>.
+
+Line one ends with a backslash\
+and line two starts here. "Smart quotes", an en dash -- and an ellipsis...
+
+## Headings inside a slide
+
+Text under a level 2 heading, which starts a slide.
+
+### Level 3 heading
+
+Text under level 3.
+
+#### Level 4 heading
+
+Text under level 4.
+
+## Block quote
+
+Text before the quote.
+
+> An arctic, north-bluish color palette.
+>
+> > A nested quote inside it.
+> >
+> > > And a third level.
+
+Text after the quote.
+
+## Line block
+
+| Roses are red,
+|     violets are blue,
+| line blocks keep
+| the breaks and the spaces too.
+
+* * *
+
+A horizontal rule (`* * *` or `---`) starts a new slide without a title.
+
+## Footnotes
+
+A sentence with a footnote[^1] and an inline one^[Written directly in the text.].
+
+[^1]: The text of the footnote.
+
+# Lists
+
+## Bullet list
+
+- First item
+- Second item
+    - Nested item
+    - Another one
+        - Third level
+- Last item
+
+## Numbered list
+
+1. First step
+2. Second step
+    a. Lettered sub-step
+    b. Another one
+3. Third step
+
+(@) A numbered example.
+(@) Its number continues across slides.
+
+## Task and definition lists
+
+- [x] Done
+- [ ] To do
+
+Nord
+:   A cool dark palette.
+
+Foxberry
+:   A light companion to Nord.
+
+## Incremental list
+
+::: {.incremental}
+
+- Press the arrow key
+- The footer stays still
+- Until everything is visible
+
+:::
+
+# Code
+
+## Python
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class Totp:
+    """One-time codes."""
+    secret: bytes
+    digits: int = 6  # code length
+
+    def code(self, counter: int) -> str:
+        if counter < 0:
+            raise ValueError(f"bad counter: {counter}\n")
+        return str(counter % 10 ** self.digits).zfill(self.digits)
+```
+
+## Bash and JSON
+
+```bash
+for host in pi mini; do
+  ssh -i "$KEY" "$host" 'uptime' | grep -c load   # count
+done
+```
+
+```json
+{ "alg": "HS256", "exp": 1795901598, "admin": true }
+```
+
+## Highlighted lines
+
+```{.python code-line-numbers="|2|3-4"}
+def caesar(text, k):
+    result = []
+    for ch in text.upper():
+        result.append(chr((ord(ch) - 65 + k) % 26 + 65))
+    return "".join(result)
+```
+
+## Code with a file name
+
+```{.python filename="hello.py"}
+print("Hello, Foxberry!")
+```
+
+Plain block without a language:
+
+```
+$ python hello.py
+Hello, Foxberry!
+```
+
+# Tables and figures
+
+## Pipe table
+
+| Accent   | Role      |    Text | Contrast |
+|:---------|:---------:|--------:|---------:|
+| nord7    | types     | #36816F |      4.0 |
+| nord8    | functions | #287F92 |      4.0 |
+| nord9    | keywords  | #5374B3 |      4.0 |
+| foxberry | brand     | #A35E75 |      4.1 |
+
+: Alignment: left, center, right, right {#tbl-accents}
+
+See @tbl-accents.
+
+## Grid table
+
++-----------+----------------------+
+| Element   | Content              |
++===========+======================+
+| List      | - first              |
+|           | - second             |
++-----------+----------------------+
+| Code      | `print("ok")`        |
++-----------+----------------------+
+
+## Figure
+
+![Foxberry palette](example.svg){#fig-palette height=320}
+
+The caption comes from the alt text. See @fig-palette.
+
+## Mermaid diagram
+
+```{mermaid}
+flowchart LR
+  A[Markdown] --> B(Quarto)
+  B --> C{Reveal.js}
+  C --> D[Slides]
+  C --> E[PDF]
+```
+
+# Math
+
+## Formulas
+
+Inline: $E = mc^2$ and $\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$.
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}
+$$ {#eq-gauss}
+
+A numbered equation can be referenced: @eq-gauss.
+
+# Quarto blocks
+
+## Callouts
+
+::: {.callout-note}
+
+## Note
+
+Extra information.
+
+:::
+
+::: {.callout-tip}
+
+## Tip
+
+A good practice.
+
+:::
+
+::: {.callout-warning}
+
+## Warning
+
+Something to watch for.
+
+:::
+
+## More callouts
+
+::: {.callout-caution}
+
+## Caution
+
+Proceed carefully.
+
+:::
+
+::: {.callout-important}
+
+## Important
+
+Do not skip this.
+
+:::
+
+## Columns
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+**Left**
+
+- Text
+- A list
+
+:::
+
+::: {.column width="50%"}
+
+**Right**
+
+```python
+print("code")
+```
+
+:::
+
+::::
+
+## Tabset
+
+::: {.panel-tabset}
+
+### Python
+
+```python
+print("Hello")
+```
+
+### Bash
+
+```bash
+echo "Hello"
+```
+
+:::
+
+## Pauses
+
+Content before the pause.
+
+. . .
+
+Content after the pause.
+
+::: {.fragment}
+
+A fragment revealed at the end.
+
+:::
+
+## Speaker notes and an aside
+
+Press `S` to open the speaker view.
+
+::: {.aside}
+
+An aside sits at the bottom of the slide.
+
+:::
+
+::: {.notes}
+
+Only the speaker sees this.
+
+:::
+
+## {background-color="#3B4252"}
+
+A slide without a title, on a dark background.
+
+## Smaller, scrollable slide {.smaller .scrollable}
+
+1. The `.smaller` class reduces the text.
+2. The `.scrollable` class adds a scroll bar.
+3. Both are built into Quarto.
