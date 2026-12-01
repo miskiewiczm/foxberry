@@ -1,0 +1,18 @@
+<!-- Fira Math for formulas (MathJax 4, the default in current Quarto).
+     Use: include-in-header: foxberry-math.html
+     Quarto has no option for the MathJax font, so this adds it to the configuration as it is being set.
+     A font chosen elsewhere (for example in a custom template) wins. -->
+<script>
+(() => {
+  let config;
+  Object.defineProperty(window, "MathJax", {
+    configurable: true,
+    get: () => config,
+    set(value) {
+      // only the first assignment is the configuration; afterwards leave MathJax alone
+      Object.defineProperty(window, "MathJax", { value, writable: true, configurable: true });
+      value.output = Object.assign({ font: "mathjax-fira" }, value.output);
+    },
+  });
+})();
+</script>

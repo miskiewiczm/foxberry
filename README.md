@@ -188,6 +188,10 @@ format:
     theme: foxberry.scss
     highlight-style: foxberry.theme
 ```
+Optional footer bar (section title, progress, slide number): also copy `foxberry-footer.scss` and `foxberry-footer.html`, then set `theme: [foxberry.scss, foxberry-footer.scss]` and `include-after-body: foxberry-footer.html`.
+
+Optional Fira Math for formulas: copy `foxberry-math.html` and set `include-in-header: foxberry-math.html` (MathJax 4).
+
 Layout classes and color rules for slide authors: [`reveal/FOXBERRY-REVEAL.md`](reveal/FOXBERRY-REVEAL.md) (Polish).
 </details>
 

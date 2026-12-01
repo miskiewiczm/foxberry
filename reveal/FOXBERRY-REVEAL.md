@@ -10,6 +10,8 @@ Katalog źródłowy: `reveal/` w repozytorium Foxberry. Nie zmieniaj kolorów w 
 |---|---|
 | `foxberry.scss` | motyw slajdów |
 | `foxberry.theme` | podświetlanie składni kodu |
+| `foxberry-footer.scss`, `foxberry-footer.html` | opcjonalna stopka (sekcja 9) |
+| `foxberry-math.html` | opcjonalna czcionka Fira Math we wzorach (`include-in-header`, MathJax 4; niepotrzebna, gdy szablon sam ustawia `mathjax-fira`) |
 
 Skopiuj potrzebne pliki do katalogu wykładu, np. `themes/`. Nie linkuj do katalogu repozytorium, bo prezentacja ma się kompilować także na innym komputerze.
 
@@ -152,3 +154,19 @@ Klasa `.bar-X` zmienia kolor ramki lub paska dowolnego bloku (np. `.concept-card
 - [ ] tekst na plakietkach i pasach jest ciemny (`#2E3440`)
 - [ ] informacja nie jest przekazana samym kolorem
 - [ ] własne reguły w `wyklad.scss`, nie w plikach Foxberry
+
+## 9. Stopka (opcjonalna)
+
+Szary pasek u dołu okna: tytuł sekcji, procent i numer slajdu na polu foxberry. Skopiuj oba pliki do `themes/` i dopisz:
+
+```yaml
+format:
+  revealjs:
+    theme: [themes/foxberry.scss, themes/foxberry-footer.scss]
+    include-after-body: themes/foxberry-footer.html
+```
+
+- **Sekcja** pochodzi z nagłówka poziomu 1 (`# Kryptografia`) albo ze slajdu `.chapter-design` / `.section-slide`. Bez sekcji pokazuje się tytuł prezentacji. Nadpisanie na slajdzie: `## Tytuł {data-section="Inna nazwa"}`.
+- Domyślny numer slajdu i pasek postępu są ukryte.
+- Kolory dobierają się do jasnego lub ciemnego `$fb-bg`. Nadpisuje się je zmiennymi `$fb-bar-bg`, `$fb-bar-text`, `$fb-bar-num`, `$fb-bar-num-text` w `scss:defaults` (kodami hex).
+- W eksporcie do PDF i w widoku przewijanym na wąskich ekranach stopki nie ma.
