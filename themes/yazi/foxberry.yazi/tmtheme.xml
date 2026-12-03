@@ -302,10 +302,11 @@
             <string>markup.heading</string>
             <key>settings</key>
             <dict>
-                <key>foreground</key>
-                <string>#287F92</string> <key>fontStyle</key>
-                <string>bold</string>
-            </dict>
+				<key>foreground</key>
+				<string>#3F79A8</string>
+				<key>fontStyle</key>
+				<string>bold</string>
+			</dict>
         </dict>
         <dict>
             <key>name</key>
@@ -326,10 +327,11 @@
             <string>markup.bold</string>
             <key>settings</key>
             <dict>
-                <key>fontStyle</key>
-                <string>bold</string>
-                <key>foreground</key>
-                <string>#967044</string> </dict>
+				<key>foreground</key>
+				<string>#3B4252</string>
+				<key>fontStyle</key>
+				<string>bold</string>
+			</dict>
         </dict>
         <dict>
             <key>name</key>
@@ -338,10 +340,11 @@
             <string>markup.italic</string>
             <key>settings</key>
             <dict>
-                <key>fontStyle</key>
-                <string>italic</string>
-                <key>foreground</key>
-                <string>#967044</string> </dict>
+				<key>foreground</key>
+				<string>#3B4252</string>
+				<key>fontStyle</key>
+				<string>italic</string>
+			</dict>
         </dict>
         <dict>
             <key>name</key>
@@ -370,10 +373,11 @@
             <string>markup.quote</string>
             <key>settings</key>
             <dict>
-                <key>foreground</key>
-                <string>#36816F</string> <key>fontStyle</key>
-                <string>italic</string>
-            </dict>
+				<key>foreground</key>
+				<string>#36816F</string>
+				<key>fontStyle</key>
+				<string></string>
+			</dict>
         </dict>
         <dict>
             <key>name</key>
