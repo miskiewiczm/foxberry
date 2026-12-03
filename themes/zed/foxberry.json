@@ -159,10 +159,11 @@
             "font_weight": 700
           },
           "function": {
-            "color": "#5374B3"
+            "color": "#287F92"
           },
           "keyword": {
-            "color": "#287F92"
+            "color": "#5374B3",
+            "font_weight": 700
           },
           "link_text": {
             "color": "#967044"
@@ -171,7 +172,7 @@
             "color": "#B15E37"
           },
           "number": {
-            "color": "#B15E37"
+            "color": "#986393"
           },
           "operator": {
             "color": "#4C566A"
@@ -180,7 +181,7 @@
             "color": "#8D4E8A"
           },
           "property": {
-            "color": "#3B4252"
+            "color": "#967044"
           },
           "punctuation": {
             "color": "#4C566A"
@@ -227,15 +228,13 @@
             "background_color": "#DFE3EBff"
           },
           "type": {
-            "color": "#36816F",
-            "font_style": "italic"
+            "color": "#36816F"
           },
           "variable": {
             "color": "#3B4252"
           },
           "variable.special": {
-            "color": "#3B4252",
-            "font_style": "italic"
+            "color": "#3B4252"
           }
         },
         "players": [
@@ -447,10 +446,11 @@
             "font_weight": 700
           },
           "function": {
-            "color": "#4667A4"
+            "color": "#147184"
           },
           "keyword": {
-            "color": "#147184"
+            "color": "#4667A4",
+            "font_weight": 700
           },
           "link_text": {
             "color": "#866035"
@@ -459,7 +459,7 @@
             "color": "#A25029"
           },
           "number": {
-            "color": "#A25029"
+            "color": "#895685"
           },
           "operator": {
             "color": "#4C566A"
@@ -468,7 +468,7 @@
             "color": "#8D4E8A"
           },
           "property": {
-            "color": "#3B4252"
+            "color": "#866035"
           },
           "punctuation": {
             "color": "#4C566A"
@@ -515,15 +515,13 @@
             "background_color": "#DFE3EBff"
           },
           "type": {
-            "color": "#277362",
-            "font_style": "italic"
+            "color": "#277362"
           },
           "variable": {
             "color": "#3B4252"
           },
           "variable.special": {
-            "color": "#3B4252",
-            "font_style": "italic"
+            "color": "#3B4252"
           }
         },
         "players": [
