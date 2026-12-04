@@ -179,6 +179,11 @@ cp themes/claude-code/foxberry.json ~/.claude/themes/
 Then pick it with `/theme`.
 </details>
 
+<details><summary><b>Chrome</b> (and other Chromium browsers)</summary>
+
+Open `chrome://extensions`, turn on *Developer mode*, click *Load unpacked* and select `themes/chrome`. The theme colors the browser frame (tabs, toolbar, address bar, new tab page), not the web pages. If macOS is in dark mode, set *Settings → Appearance → Mode* to *Light*; otherwise Chrome keeps some menus and dialogs dark. Incognito windows keep a dark frame so they stay easy to tell apart.
+</details>
+
 <details><summary><b>Reveal.js / Quarto slides</b></summary>
 
 Copy `reveal/foxberry.scss` and `reveal/foxberry.theme` next to your presentation:

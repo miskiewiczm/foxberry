@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Foxberry",
+  "version": "2.5.0",
+  "description": "A light Nord theme: Nord accents darkened by role for a light background.",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "theme": {
+    "colors": {
+      "frame": [209, 214, 224],
+      "frame_inactive": [223, 227, 234],
+      "frame_incognito": [59, 66, 82],
+      "frame_incognito_inactive": [67, 76, 94],
+      "background_tab": [209, 214, 224],
+      "background_tab_inactive": [223, 227, 234],
+      "toolbar": [236, 239, 244],
+      "toolbar_text": [46, 52, 64],
+      "toolbar_button_icon": [76, 86, 106],
+      "tab_text": [46, 52, 64],
+      "tab_background_text": [76, 86, 106],
+      "tab_background_text_inactive": [106, 116, 136],
+      "bookmark_text": [59, 66, 82],
+      "omnibox_background": [229, 233, 240],
+      "omnibox_text": [46, 52, 64],
+      "ntp_background": [236, 239, 244],
+      "ntp_text": [46, 52, 64],
+      "ntp_link": [83, 116, 179],
+      "ntp_header": [209, 214, 224]
+    }
+  }
+}
