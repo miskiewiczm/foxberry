@@ -221,6 +221,36 @@ $$ {#eq-gauss}
 
 A numbered equation can be referenced: @eq-gauss.
 
+## Definitions and theorems
+
+::: {#def-congruence}
+## Congruence
+Integers $a$ and $b$ are **congruent modulo** $n$ when $n \mid (a - b)$.
+:::
+
+::: {#thm-fermat}
+## Fermat's little theorem
+If $p$ is prime and $p \nmid a$, then $a^{p-1} \equiv 1 \pmod p$.
+:::
+
+::: {.proof}
+The numbers $a, 2a, \dots, (p-1)a$ leave distinct nonzero remainders modulo $p$.
+:::
+
+## More environments
+
+::: {#lem-euclid}
+If a prime $p$ divides $ab$, then $p \mid a$ or $p \mid b$.
+:::
+
+::: {#exm-mod}
+$17 \equiv 2 \pmod 5$, because $5 \mid 15$. @thm-fermat gives $2^4 \equiv 1 \pmod 5$.
+:::
+
+::: {.remark}
+Corollaries (`#cor-`) look like theorems; exercises (`#exr-`) like examples.
+:::
+
 # Quarto blocks
 
 ## Callouts

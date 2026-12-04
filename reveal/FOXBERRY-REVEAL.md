@@ -42,17 +42,18 @@ Reguły:
 
 1. **Nigdy nie wpisuj szesnastkowych kolorów Nord (`#88C0D0`, `#8FBCBB`, `#EBCB8B`, …) jako koloru tekstu na jasnym tle.** Te pastele mają na `#ECEFF4` kontrast poniżej 2:1. W wariancie jasnym tekst ma zawsze kolor z kolumny „tekst”.
 2. Kolory wybieraj przez zmienne `$fb-*` albo klasy z sekcji 5, nie przez kody hex. Wtedy zmiana palety nic nie psuje.
-3. Na slajdzie używaj **najwyżej 2–3 akcentów**. Główny akcent to **niebieski (nord9)**. Foxberry to kolor marki: slajd tytułowy i rozdziały (`#`), w jaśniejszym odcieniu linia pod tytułem slajdu i krawędź `h3`. W treści używaj go oszczędnie.
+3. Na slajdzie używaj **najwyżej 2–3 akcentów**. Główny akcent to **niebieski (nord9)**. Foxberry to kolor marki: slajd tytułowy i rozdziały (`#`), w jaśniejszym odcieniu linia pod tytułem slajdu. W treści używaj go oszczędnie.
 4. Kolor niesie znaczenie, więc trzymaj je w całym wykładzie:
    - czerwony: zagrożenie, błąd, atak
    - zielony: dobra praktyka, zabezpieczenie
    - brązowy (yellow): ostrzeżenie, uwaga
    - pomarańczowy: scenariusz, przykład
-   - fioletowy: definicja, wzór
+   - fioletowy: wzór
    - teal (frost): cytat
    - niebieski: informacja, nawigacja
-5. Nie przekazuj informacji **wyłącznie** kolorem. Dodaj słowo, ikonę albo etykietę, bo część odbiorców nie rozróżnia czerwieni i zieleni.
-6. Pogrubienie (`**…**`) ma wagę `$fb-bold` (600, SemiBold), tak jak nagłówki i stopka, i zostaje w kolorze tekstu, nie w kolorze akcentu. Akcentem wyróżniaj oszczędnie: `[…]{.fb-red}`. Wagę kodu w blokach ustawia `$fb-code-weight` (500, Medium); kod w linii ma wagę otaczającego tekstu, ale w pogrubieniu zostaje przy 400, więc `**` wokół kodu nic nie zmienia.
+5. Środowiska matematyczne mają stałe kolory, takie same jak w motywie Typst: definicja niebieska, twierdzenie, lemat i wniosek pomarańczowe, przykład i ćwiczenie zielone, uwaga szara (sekcja 7).
+6. Nie przekazuj informacji **wyłącznie** kolorem. Dodaj słowo, ikonę albo etykietę, bo część odbiorców nie rozróżnia czerwieni i zieleni.
+7. Pogrubienie (`**…**`) ma wagę `$fb-bold` (600, SemiBold), tak jak nagłówki i stopka, i zostaje w kolorze tekstu, nie w kolorze akcentu. Akcentem wyróżniaj oszczędnie: `[…]{.fb-red}`. Wagę kodu w blokach ustawia `$fb-code-weight` (500, Medium); kod w linii ma wagę otaczającego tekstu, ale w pogrubieniu zostaje przy 400, więc `**` wokół kodu nic nie zmienia.
 
 ### Powierzchnie
 
@@ -60,7 +61,7 @@ Reguły:
 |---|---|---|
 | `$fb-bg` | `#ECEFF4` | tło slajdu |
 | `$fb-surface` | `#E5E9F0` | karty, bloki kodu i kod w linii, co drugi wiersz tabeli |
-| `$fb-surface-2` | `#D8DEE9` | nagłówek tabeli, pasek `h3`, nazwa pliku |
+| `$fb-surface-2` | `#D8DEE9` | nagłówek tabeli, nazwa pliku |
 | `$fb-frame` | `#D1D6E0` | najmocniejsze odcięcie |
 | `$fb-border` | `#C8CEDA` | linie, obramowania |
 | `$fb-text` | `#2E3440` | tekst główny |
@@ -145,7 +146,38 @@ Klasa `.bar-X` zmienia kolor ramki lub paska dowolnego bloku (np. `.concept-card
 - Zmienne: `$fb-font-sans` (Fira Sans Condensed → Fira Sans → Inter → systemowy) i `$fb-font-mono` (**Iosevka SS04** → Iosevka SS02 → Iosevka → JetBrains Mono → Menlo).
 - Iosevka jest wąska, więc w bloku kodu mieści się więcej znaków w linii. Nie zmniejszaj kodu poniżej 0.7em.
 - Fonty są lokalne, nie osadzone. Iosevka ma licencję SIL OFL, więc wolno ją dołączyć do prezentacji jako webfont (`@font-face` w `wyklad.scss`), gdy wykład ma działać na obcym komputerze.
-- Rozmiar bazowy: 30 px. Rozdział (`#`) jest w kolorze foxberry (`$fb-chapter`), tytuł slajdu (`##`) ciemny (`$fb-heading`) z jasną linią foxberry (`$fb-heading-line`), a `###` to szaroniebieski pasek z krawędzią w tym samym kolorze. Kod w linii jest zielony z natury i nie oznacza „zabezpieczenia”.
+- Rozmiar bazowy: 30 px. Rozdział (`#`) jest w kolorze foxberry (`$fb-chapter`), tytuł slajdu (`##`) ciemny (`$fb-heading`) z jasną linią foxberry (`$fb-heading-line`), `###` to etykieta: wersaliki, rozstrzelenie, zwykła (nieściśnięta) Fira Sans (`$fb-font-label`), a `####` to szary półgruby wiersz. Kod w linii jest zielony z natury i nie oznacza „zabezpieczenia”.
+- **Nagłówki to typografia, nie pudełka.** Pudełko oznacza zawartość z rolą (callout, środowisko matematyczne), więc `###` i `####` nie mają tła ani krawędzi. Kolor niesie znaczenie, strukturę tworzy typografia.
+
+### Środowiska matematyczne
+
+Używaj wbudowanych środowisk Quarto. Numerują się same i można się do nich odwoływać (`@thm-regev`):
+
+```markdown
+::: {#def-krata}
+## Krata
+Zbiór wszystkich całkowitych kombinacji wektorów bazy.
+:::
+
+::: {#thm-regev}
+## Regev
+Rozwiązanie LWE jest co najmniej tak trudne jak …
+:::
+
+::: {.proof}
+…
+:::
+```
+
+| Środowisko | Prefiks | Wygląd |
+|---|---|---|
+| definicja | `#def-` | blok z niebieską krawędzią |
+| twierdzenie, lemat, wniosek | `#thm-`, `#lem-`, `#cor-` | blok z pomarańczową krawędzią |
+| przykład, ćwiczenie | `#exm-`, `#exr-` | blok z zieloną krawędzią |
+| uwaga | `.remark` | blok z szarą krawędzią |
+| dowód | `.proof` | bez tła, cienka linia jak przedłużenie twierdzenia, kwadrat na końcu |
+
+Tytuł środowiska to nagłówek `##` wewnątrz bloku, pokazany w nawiasie po numerze. Quarto numeruje każde środowisko osobno (Twierdzenie 1, Lemat 1), a motyw Typst prowadzi wspólną numerację twierdzeń, lematów i wniosków. Po polsku Quarto nazywa uwagę „Komentarz”; zmienisz to w nagłówku dokumentu: `language: { environment-remark-title: "Uwaga" }`.
 
 ## 8. Lista kontrolna przed oddaniem wykładu
 

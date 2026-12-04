@@ -56,13 +56,14 @@ $fb-line-number: #8E97A8 !default;
 $fb-tint-3: #CAD3E2 !default;  // one step below $fb-surface-2 (third level of quotes)
 $fb-chapter: $fb-brand !default;         // # chapter slides and the title slide
 $fb-heading: $fb-text !default;          // ## slide title
-$fb-heading-line: mix($fb-brand-bright, $fb-fox-badge) !default;  // line under it, bar of h3
+$fb-heading-line: mix($fb-brand-bright, $fb-fox-badge) !default;  // line under it
 $fb-quote: $fb-frost-bright !default;    // bar of block quotes
 $fb-math: $fb-purple !default;           // formulas; set to $fb-text (#2E3440) for plain ones
 $fb-band-mix: 45% !default;  // how much badge color goes into band backgrounds
 
 // Typography (local fonts, with fallbacks)
 $fb-font-sans: "Fira Sans Condensed", "Fira Sans", "Inter", "Helvetica Neue", Arial, sans-serif !default;
+$fb-font-label: "Fira Sans", $fb-font-sans !default;  // h3: regular width, capitals
 $fb-font-mono: "Iosevka SS04", "Iosevka SS02", "Iosevka", "JetBrains Mono", Menlo, monospace !default;
 $fb-bold: 600 !default;  // headings, strong, table headers, footer; 700 is heavy in Fira Condensed
 $fb-code-weight: 500 !default;  // code blocks; the font needs this weight installed
@@ -137,11 +138,13 @@ $mermaid-font-family: $fb-font-sans;
   color: $fb-heading; font-size: 1.3em; line-height: 1.15;
   padding-bottom: .45em; margin-bottom: .8em; border-bottom: 4px solid $fb-heading-line;
 }
+// h3 and h4 are type, not boxes: boxes mean content (callouts, math environments)
 .reveal .slide h3 {
-  font-size: 1em; color: $fb-text-2; background: $fb-surface-2;
-  padding: .3em .55em; border-left: 5px solid $fb-heading-line; margin: 0 0 .6em;
+  font-family: $fb-font-label; font-stretch: normal; font-size: 1em; color: $fb-text-2;
+  text-transform: uppercase; letter-spacing: .08em; margin: 1.1em 0 .5em;
 }
-.reveal .slide h4 { font-size: .9em; color: $fb-text-2; margin: 0 0 .4em; }
+.reveal .slide h4 { font-size: 1em; color: $fb-muted; margin: .8em 0 .35em; }
+.reveal .slide :is(h3, h4):first-child { margin-top: 0; }
 .reveal .slide h5, .reveal .slide h6 { font-size: .8em; color: $fb-muted; margin: 0 0 .4em; }
 .reveal pre { box-shadow: none; border: 1px solid $fb-border; border-radius: 6px; font-size: .765em; }
 .reveal code { font-family: $fb-font-mono; }
@@ -234,6 +237,47 @@ $mermaid-font-family: $fb-font-sans;
     .callout-body > .callout-content > :first-child { margin-top: .15em; }
     .callout-body > .callout-content > :last-child { margin-bottom: .2em; padding-bottom: 0; }
   }
+}
+
+// ── Math environments: Quarto's #def-, #thm-, #lem-, #cor-, #exm- and .proof, .remark
+// The same box as a callout; the kind shows in the bar and the title, which gets a line of its own.
+.reveal .slides div.theorem {
+  background: $fb-surface; border-left: 6px solid $fb-orange-bright; padding: .45em .6em;
+  margin: .7em 0; font-size: .9em;
+  > p:first-child > .theorem-title { display: block; margin-bottom: .35em; }
+  .theorem-title, .theorem-title strong { color: $fb-orange; font-weight: $fb-bold; }
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+  :not(pre) > code { background: $fb-bg; }
+}
+@each $kind, $color, $bright in
+  (definition, $fb-blue, $fb-blue-bright),
+  (example, $fb-green, $fb-green-bright),
+  (exercise, $fb-green, $fb-green-bright) {
+  .reveal .slides div.theorem.#{$kind} {
+    border-left-color: $bright;
+    .theorem-title, .theorem-title strong { color: $color; }
+  }
+}
+// proof: no box, a thin line continuing the theorem above, a square at the end
+.reveal .slides div.proof:not(.remark) {
+  border-left: 2px solid $fb-border; padding: .1em 0 .1em calc(.6em + 4px);
+  margin: -.3em 0 .7em; font-size: .9em;
+  > :last-child { margin-bottom: 0; }
+  > :last-child::after {
+    content: ""; display: inline-block; width: .5em; height: .5em; background: $fb-muted;
+    margin-left: .6em; vertical-align: baseline; float: right; margin-top: .45em;
+  }
+}
+.reveal .slides div.proof .proof-title, .reveal .slides div.proof .proof-title em {
+  color: $fb-muted; font-style: normal; font-weight: $fb-bold;
+}
+// remark: a neutral box
+.reveal .slides div.proof.remark {
+  background: $fb-surface; border-left: 6px solid $fb-border; padding: .45em .6em; margin: .7em 0; font-size: .9em;
+  > p:first-child > .proof-title { display: block; margin-bottom: .35em; }
+  .proof-title, .proof-title em { color: $fb-text-2; }
+  > :last-child { margin-bottom: 0; }
 }
 
 .reveal .panel-tabset > ul { font-size: .765em; }
