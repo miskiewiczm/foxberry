@@ -10,6 +10,9 @@ Katalog źródłowy: `reveal/` w repozytorium Foxberry. Nie zmieniaj kolorów w 
 |---|---|
 | `foxberry.scss` | motyw slajdów |
 | `foxberry.theme` | podświetlanie składni kodu |
+| `example.qmd`, `example.svg` | przykładowa prezentacja w czystym Markdownie Quarto, bez własnych klas |
+| `foxberry-footer.scss`, `foxberry-footer.html` | opcjonalna stopka (sekcja 9) |
+| `foxberry-math.html` | opcjonalna czcionka Fira Math we wzorach (`include-in-header`, MathJax 4; niepotrzebna, gdy szablon sam ustawia `mathjax-fira`) |
 
 Skopiuj potrzebne pliki do katalogu wykładu, np. `themes/`. Nie linkuj do katalogu repozytorium, bo prezentacja ma się kompilować także na innym komputerze.
 
@@ -23,7 +26,7 @@ format:
     slide-number: true
 ```
 
-- Poprawki specyficzne dla wykładu (rozmiary, nowe układy) umieść w **osobnym** pliku `wyklad.scss`, podanym jako drugi na liście `theme`. Zmienne Foxberry mają `!default`, więc możesz je nadpisać w sekcji `/*-- scss:defaults --*/` tego pliku, np. `$fb-accent: $fb-deep;`.
+- Poprawki specyficzne dla wykładu (rozmiary, nowe układy) umieść w **osobnym** pliku `wyklad.scss`, podanym jako drugi na liście `theme`. Zmienne Foxberry mają `!default`, więc możesz je nadpisać w sekcji `/*-- scss:defaults --*/` tego pliku, np. `$fb-accent: #3F79A8;`. Wpisz tu kod koloru: zmiennych `$fb-*` w tym miejscu jeszcze nie ma.
 
 ## 3. Zasady kolorów (najważniejsze)
 
@@ -39,24 +42,26 @@ Reguły:
 
 1. **Nigdy nie wpisuj szesnastkowych kolorów Nord (`#88C0D0`, `#8FBCBB`, `#EBCB8B`, …) jako koloru tekstu na jasnym tle.** Te pastele mają na `#ECEFF4` kontrast poniżej 2:1. W wariancie jasnym tekst ma zawsze kolor z kolumny „tekst”.
 2. Kolory wybieraj przez zmienne `$fb-*` albo klasy z sekcji 5, nie przez kody hex. Wtedy zmiana palety nic nie psuje.
-3. Na slajdzie używaj **najwyżej 2–3 akcentów**. Główny akcent to **niebieski (nord9)**. Foxberry to kolor marki: slajd tytułowy, pasek postępu, pojedyncze wyróżnienie na slajdzie.
+3. Na slajdzie używaj **najwyżej 2–3 akcentów**. Główny akcent to **niebieski (nord9)**. Foxberry to kolor marki: slajd tytułowy i rozdziały (`#`), w jaśniejszym odcieniu linia pod tytułem slajdu. W treści używaj go oszczędnie.
 4. Kolor niesie znaczenie, więc trzymaj je w całym wykładzie:
    - czerwony: zagrożenie, błąd, atak
    - zielony: dobra praktyka, zabezpieczenie
    - brązowy (yellow): ostrzeżenie, uwaga
    - pomarańczowy: scenariusz, przykład
-   - fioletowy: definicja, cytat, wzór
+   - fioletowy: wzór
+   - teal (frost): cytat
    - niebieski: informacja, nawigacja
-5. Nie przekazuj informacji **wyłącznie** kolorem. Dodaj słowo, ikonę albo etykietę, bo część odbiorców nie rozróżnia czerwieni i zieleni.
-6. Pogrubienie (`**…**`) zostaje w kolorze tekstu, nie w kolorze akcentu. Akcentem wyróżniaj oszczędnie: `[…]{.fb-red}`.
+5. Środowiska matematyczne mają stałe kolory, takie same jak w motywie Typst: definicja niebieska, twierdzenie, lemat i wniosek pomarańczowe, przykład i ćwiczenie zielone, uwaga szara (sekcja 7).
+6. Nie przekazuj informacji **wyłącznie** kolorem. Dodaj słowo, ikonę albo etykietę, bo część odbiorców nie rozróżnia czerwieni i zieleni.
+7. Pogrubienie (`**…**`) ma wagę `$fb-bold` (600, SemiBold), tak jak nagłówki i stopka, i zostaje w kolorze tekstu, nie w kolorze akcentu. Akcentem wyróżniaj oszczędnie: `[…]{.fb-red}`. Wagę kodu w blokach ustawia `$fb-code-weight` (500, Medium); kod w linii ma wagę otaczającego tekstu, ale w pogrubieniu zostaje przy 400, więc `**` wokół kodu nic nie zmienia.
 
 ### Powierzchnie
 
 | Zmienna | Kolor | Rola |
 |---|---|---|
 | `$fb-bg` | `#ECEFF4` | tło slajdu |
-| `$fb-surface` | `#E5E9F0` | karty, bloki kodu, co drugi wiersz tabeli |
-| `$fb-surface-2` | `#DFE3EA` | nagłówek tabeli, pasek `h3`, kod w linii |
+| `$fb-surface` | `#E5E9F0` | karty, bloki kodu i kod w linii, co drugi wiersz tabeli |
+| `$fb-surface-2` | `#D8DEE9` | nagłówek tabeli, nazwa pliku |
 | `$fb-frame` | `#D1D6E0` | najmocniejsze odcięcie |
 | `$fb-border` | `#C8CEDA` | linie, obramowania |
 | `$fb-text` | `#2E3440` | tekst główny |
@@ -71,7 +76,7 @@ Reguły:
 | `frost` | nord7 | `#36816F` | `#489784` | `#B6D3D2` |
 | `cyan` | nord8 | `#287F92` | `#3B95A9` | `#ACD3DE` |
 | `blue` (akcent) | nord9 | `#5374B3` | `#658ACD` | `#A7BDD4` |
-| `deep` | nord10 | `#3F79A8` | `#3F79A8` | `#96ADC9` |
+| `deep` | nord10 | `#3F79A8` | `#5E81AC` | `#96ADC9` |
 | `red` | nord11 | `#BE525A` | `#DA656D` | `#D5989E` |
 | `orange` | nord12 | `#B15E37` | `#CC7248` | `#DEAB9B` |
 | `yellow` (brąz) | nord13 | `#967044` | `#AD8455` | `#E5C4A1` |
@@ -121,7 +126,9 @@ Klasa `.bar-X` zmienia kolor ramki lub paska dowolnego bloku (np. `.concept-card
 - `.eyebrow`: mała etykieta nad tytułem.
 - `.question-band`: pytanie do sali.
 
-**Callouty Quarto** mają kolory palety: `note` niebieski, `tip` zielony, `warning` brąz, `caution` pomarańczowy, `important` czerwony.
+**Callouty Quarto** mają kolory palety: `note` niebieski, `tip` zielony, `warning` brąz, `caution` pomarańczowy, `important` czerwony. Wszystkie mają to samo tło co blok kodu (`$fb-surface`) i zwykły kolor tekstu; rodzaj widać tylko w krawędzi, ikonie i tytule. Kod wewnątrz leży na tle slajdu. Tekst ma .8em. Warianty `appearance="simple"` i `"minimal"` mają te same odstępy.
+
+**Wzory** są fioletowe (`$fb-math`), numer równania szary. W nagłówkach (także tabel i calloutów), odnośnikach, plakietkach, pasach, klasach `.fb-*`, w `.source` i na ciemnych slajdach wzór ma kolor otoczenia. Wyłączenie koloru: `$fb-math: #2E3440;` w `scss:defaults` własnego pliku.
 
 **Mermaid** dziedziczy kolory: węzły `$fb-surface`, krawędzie w akcencie. Nie ustawiaj `%%{init: {'theme': …}}%%`.
 
@@ -132,14 +139,45 @@ Klasa `.bar-X` zmienia kolor ramki lub paska dowolnego bloku (np. `.concept-card
   Czerwień zostaw na koniec albo na „złe” wartości.
 - Tło wykresu: przezroczyste albo `#ECEFF4`. Siatka: `#C8CEDA`. Opisy osi: `#3B4252`.
 - Wypełnienia obszarów i słupki o dużej powierzchni: kolory **plakietek**, obrys w kolorze bright.
-- Ilustracje SVG rysowane od zera: te same zmienne (tekst `#2E3440`, powierzchnie `#E5E9F0`/`#DFE3EA`, linie `#C8CEDA`).
+- Ilustracje SVG rysowane od zera: te same zmienne (tekst `#2E3440`, powierzchnie `#E5E9F0`/`#D8DEE9`, linie `#C8CEDA`).
 
 ## 7. Typografia
 
-- Zmienne: `$fb-font-sans` (Fira Sans → Inter → systemowy) i `$fb-font-mono` (**Iosevka SS04** → Iosevka SS02 → Iosevka → JetBrains Mono → Menlo).
+- Zmienne: `$fb-font-sans` (Fira Sans Condensed → Fira Sans → Inter → systemowy) i `$fb-font-mono` (**Iosevka SS04** → Iosevka SS02 → Iosevka → JetBrains Mono → Menlo).
 - Iosevka jest wąska, więc w bloku kodu mieści się więcej znaków w linii. Nie zmniejszaj kodu poniżej 0.7em.
 - Fonty są lokalne, nie osadzone. Iosevka ma licencję SIL OFL, więc wolno ją dołączyć do prezentacji jako webfont (`@font-face` w `wyklad.scss`), gdy wykład ma działać na obcym komputerze.
-- Rozmiar bazowy: 30 px. Nagłówek `h2` ma podkreślenie w kolorze akcentu, a `h3` to szary pasek z lewą krawędzią w kolorze akcentu.
+- Rozmiar bazowy: 30 px. Rozdział (`#`) jest w kolorze foxberry (`$fb-chapter`), tytuł slajdu (`##`) ciemny (`$fb-heading`) z jasną linią foxberry (`$fb-heading-line`), `###` to etykieta: wersaliki, rozstrzelenie, zwykła (nieściśnięta) Fira Sans (`$fb-font-label`), a `####` to szary półgruby wiersz. Kod w linii jest zielony z natury i nie oznacza „zabezpieczenia”.
+- **Nagłówki to typografia, nie pudełka.** Pudełko oznacza zawartość z rolą (callout, środowisko matematyczne), więc `###` i `####` nie mają tła ani krawędzi. Kolor niesie znaczenie, strukturę tworzy typografia.
+
+### Środowiska matematyczne
+
+Używaj wbudowanych środowisk Quarto. Numerują się same i można się do nich odwoływać (`@thm-regev`):
+
+```markdown
+::: {#def-krata}
+## Krata
+Zbiór wszystkich całkowitych kombinacji wektorów bazy.
+:::
+
+::: {#thm-regev}
+## Regev
+Rozwiązanie LWE jest co najmniej tak trudne jak …
+:::
+
+::: {.proof}
+…
+:::
+```
+
+| Środowisko | Prefiks | Wygląd |
+|---|---|---|
+| definicja | `#def-` | blok z niebieską krawędzią |
+| twierdzenie, lemat, wniosek | `#thm-`, `#lem-`, `#cor-` | blok z pomarańczową krawędzią |
+| przykład, ćwiczenie | `#exm-`, `#exr-` | blok z zieloną krawędzią |
+| uwaga | `.remark` | blok z szarą krawędzią |
+| dowód | `.proof` | bez tła, cienka linia jak przedłużenie twierdzenia, kwadrat na końcu |
+
+Tytuł środowiska to nagłówek `##` wewnątrz bloku, pokazany w nawiasie po numerze. Quarto numeruje każde środowisko osobno (Twierdzenie 1, Lemat 1), a motyw Typst prowadzi wspólną numerację twierdzeń, lematów i wniosków. Po polsku Quarto nazywa uwagę „Komentarz”; zmienisz to w nagłówku dokumentu: `language: { environment-remark-title: "Uwaga" }`.
 
 ## 8. Lista kontrolna przed oddaniem wykładu
 
@@ -149,3 +187,19 @@ Klasa `.bar-X` zmienia kolor ramki lub paska dowolnego bloku (np. `.concept-card
 - [ ] tekst na plakietkach i pasach jest ciemny (`#2E3440`)
 - [ ] informacja nie jest przekazana samym kolorem
 - [ ] własne reguły w `wyklad.scss`, nie w plikach Foxberry
+
+## 9. Stopka (opcjonalna)
+
+Szary pasek u dołu okna: tytuł sekcji, procent i numer slajdu na polu foxberry. Skopiuj oba pliki do `themes/` i dopisz:
+
+```yaml
+format:
+  revealjs:
+    theme: [themes/foxberry.scss, themes/foxberry-footer.scss]
+    include-after-body: themes/foxberry-footer.html
+```
+
+- **Sekcja** pochodzi z nagłówka poziomu 1 (`# Kryptografia`) albo ze slajdu `.chapter-design` / `.section-slide`. Bez sekcji pokazuje się tytuł prezentacji. Nadpisanie na slajdzie: `## Tytuł {data-section="Inna nazwa"}`.
+- Domyślny numer slajdu i pasek postępu są ukryte.
+- Kolory dobierają się do jasnego lub ciemnego `$fb-bg`. Nadpisuje się je zmiennymi `$fb-bar-bg`, `$fb-bar-text`, `$fb-bar-num`, `$fb-bar-num-text` w `scss:defaults` (kodami hex).
+- W eksporcie do PDF i w widoku przewijanym na wąskich ekranach stopki nie ma.

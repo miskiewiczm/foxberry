@@ -1,0 +1,45 @@
+/*-- scss:defaults --*/
+// Optional footer bar: section title, progress, slide number. Load after foxberry.scss:
+//   theme: [foxberry.scss, foxberry-footer.scss]
+//   include-after-body: foxberry-footer.html
+
+/*-- scss:rules --*/
+// Light and dark $fb-bg; set any of these in your own scss:defaults to override.
+$fb-bar-dark: lightness($fb-bg) < 50% !default;
+$fb-bar-bg: if($fb-bar-dark, #434C5E, $fb-surface-2) !default;
+$fb-bar-text: if($fb-bar-dark, #E5E9F0, $fb-text-2) !default;
+$fb-bar-num: $fb-fox-badge !default;
+$fb-bar-num-text: #2E3440 !default;
+
+.fb-bar { display: none; }
+html.fb-has-bar {
+  --fb-bar-lh: 30px;
+  --fb-bar-h: calc(var(--fb-bar-lh) + env(safe-area-inset-bottom, 0px));
+}
+// The bar sits outside .slides, so Reveal does not scale it.
+html.fb-has-bar .reveal { height: calc(100% - var(--fb-bar-h)) !important; }
+html.fb-has-bar .reveal .slide-number,
+html.fb-has-bar .reveal .progress { display: none !important; }
+// Quarto pins these to the window edge; lift them above the bar.
+html.fb-has-bar .reveal .footer,
+html.fb-has-bar .reveal .slide-logo,
+html.fb-has-bar .reveal .slide-menu-button,
+html.fb-has-bar .reveal .slide-chalkboard-buttons { margin-bottom: var(--fb-bar-h); }
+// In the overview .reveal has a perspective, so these are already placed inside it.
+html.fb-has-bar .reveal.overview .footer,
+html.fb-has-bar .reveal.overview .slide-logo,
+html.fb-has-bar .reveal.overview .slide-menu-button,
+html.fb-has-bar .reveal.overview .slide-chalkboard-buttons { margin-bottom: 0; }
+
+html.fb-has-bar .fb-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: flex; box-sizing: border-box; height: var(--fb-bar-h);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  font: var(--fb-bar-fs, 18px)/var(--fb-bar-lh) $fb-font-sans; font-variant-numeric: tabular-nums;
+  background: $fb-bar-bg; color: $fb-bar-text; font-weight: $fb-bold; white-space: nowrap;
+  > span { padding: 0 .9em; overflow: hidden; text-overflow: ellipsis; }
+  .fb-sec { flex: 1 1 0; }
+  .fb-pct { flex: none; }
+  .fb-num { flex: none; min-width: 2ch; text-align: center; background: $fb-bar-num; color: $fb-bar-num-text; }
+}
+@media print { html.fb-has-bar .fb-bar { display: none; } }

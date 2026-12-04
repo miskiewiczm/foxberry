@@ -1,0 +1,57 @@
+<!-- Foxberry footer bar for Quarto Reveal.js (see foxberry-footer.scss).
+     Section on one slide: ## Title {data-section="Other name"} -->
+<div class="fb-bar" aria-hidden="true"><span class="fb-sec"></span><span class="fb-pct"></span><span class="fb-num"></span></div>
+<script>
+(function () {
+  // PDF export and the speaker view previews keep the plain slides
+  if (/[?&](print-pdf|view=print|receiver)/i.test(location.search)) return;
+  const root = document.documentElement, bar = document.querySelector(".fb-bar");
+  const set = (c, t) => { bar.querySelector(".fb-" + c).textContent = t; };
+
+  // the bar text follows the slide scale: 18 px at the configured slide size
+  function size() {
+    const c = Reveal.getConfig(), w = parseFloat(c.width) || 1050, h = parseFloat(c.height) || 700;
+    const fs = Math.max(12, Math.min(26, 18 * Math.min(innerWidth / w, innerHeight / h)));
+    root.style.setProperty("--fb-bar-fs", fs.toFixed(1) + "px");
+    root.style.setProperty("--fb-bar-lh", Math.round(fs * 1.5) + "px");
+  }
+
+  // section: data-section on the slide, or the last level-1 heading / chapter slide, or the deck title
+  function section(slide) {
+    if (slide.dataset.section) return slide.dataset.section;
+    const slides = [...document.querySelectorAll(".reveal .slides section:not(.stack)")];
+    const here = slides.indexOf(slide);
+    const start = slides.filter((s, i) => i <= here && s.id !== "title-slide" &&
+      (s.matches(".chapter-design, .section-slide") || s.querySelector(":scope > h1"))).pop();
+    const head = start?.querySelector("h1, h2") || document.querySelector("#title-slide .title");
+    return head ? head.textContent.trim() : "";
+  }
+
+  function update() {
+    const slide = Reveal.getCurrentSlide();
+    if (!slide) return;
+    const past = Reveal.getSlidePastCount(), total = Reveal.getTotalSlides();
+    set("sec", slide.id === "title-slide" ? "" : section(slide));
+    set("pct", (total > 1 ? Math.round(past / (total - 1) * 100) : 100) + "%");
+    set("num", past + 1);
+  }
+
+  function start() {
+    if (Reveal.isPrintView?.() || Reveal.isPrintingPDF?.()) return;
+    const fit = () => {
+      // Reveal turns into a scrolling page on very narrow windows; no bar there
+      root.classList.toggle("fb-has-bar", !Reveal.isScrollView?.());
+      size(); Reveal.layout(); update();
+    };
+    addEventListener("resize", fit);
+    ["slidechanged", "overviewhidden"].forEach(e => Reveal.on(e, update));
+    fit();
+  }
+
+  // Quarto initializes Reveal itself; wait for it
+  (function wait() {
+    if (!window.Reveal?.on) return setTimeout(wait, 30);
+    Reveal.isReady() ? start() : Reveal.on("ready", start);
+  })();
+})();
+</script>

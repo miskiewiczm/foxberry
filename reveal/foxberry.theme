@@ -15,7 +15,7 @@
   "background-color": "#E5E9F0",
   "text-styles": {
     "Alert": {
-      "background-color": "#DFE3EA",
+      "background-color": "#D8DEE9",
       "bold": true,
       "selected-text-color": "#BE525A",
       "text-color": "#BE525A"
@@ -25,15 +25,15 @@
       "text-color": "#B15E37"
     },
     "Attribute": {
-      "selected-text-color": "#36816F",
-      "text-color": "#36816F"
+      "selected-text-color": "#B15E37",
+      "text-color": "#B15E37"
     },
     "BaseN": {
       "selected-text-color": "#986393",
       "text-color": "#986393"
     },
     "BuiltIn": {
-      "italic": true,
+      "italic": false,
       "selected-text-color": "#287F92",
       "text-color": "#287F92"
     },
@@ -90,8 +90,9 @@
       "text-color": "#287F92"
     },
     "Import": {
-      "selected-text-color": "#4E8044",
-      "text-color": "#4E8044"
+      "selected-text-color": "#5374B3",
+      "text-color": "#5374B3",
+      "bold": true
     },
     "Information": {
       "selected-text-color": "#967044",
@@ -115,11 +116,11 @@
       "text-color": "#36816F"
     },
     "Preprocessor": {
-      "selected-text-color": "#3F79A8",
-      "text-color": "#3F79A8"
+      "selected-text-color": "#36816F",
+      "text-color": "#36816F"
     },
     "RegionMarker": {
-      "background-color": "#DFE3EA",
+      "background-color": "#D8DEE9",
       "selected-text-color": "#287F92",
       "text-color": "#287F92"
     },
@@ -128,8 +129,8 @@
       "text-color": "#967044"
     },
     "SpecialString": {
-      "selected-text-color": "#B15E37",
-      "text-color": "#B15E37"
+      "selected-text-color": "#4E8044",
+      "text-color": "#4E8044"
     },
     "String": {
       "selected-text-color": "#4E8044",
