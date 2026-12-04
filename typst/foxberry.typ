@@ -1,0 +1,210 @@
+// Foxberry slide theme for Typst, built on Touying 0.8.
+// Part of Foxberry, a light Nord theme. MIT license; see LICENSE and THIRD_PARTY_NOTICES.md.
+#import "@preview/touying:0.8.0": *
+
+// ── Colors ───────────────────────────────────────────────────────────────
+#let bg = rgb("#ECEFF4")
+#let surface = rgb("#E5E9F0")
+#let surface-2 = rgb("#D8DEE9")
+#let border = rgb("#C8CEDA")
+#let ink = rgb("#2E3440")
+#let ink-2 = rgb("#3B4252")
+#let muted = rgb("#6A7488")
+#let blue = rgb("#5374B3")
+#let blue-bright = rgb("#658ACD")
+#let green = rgb("#4E8044")
+#let green-bright = rgb("#619756")
+#let yellow = rgb("#967044")
+#let yellow-bright = rgb("#AD8455")
+#let orange = rgb("#B15E37")
+#let orange-bright = rgb("#CC7248")
+#let red = rgb("#BE525A")
+#let red-bright = rgb("#DA656D")
+#let purple = rgb("#986393")
+#let fox = rgb("#A35E75")
+#let fox-bright = rgb("#BC7890")
+#let fox-badge = rgb("#DEC0CC")
+#let fox-line = color.mix(fox-bright, fox-badge, space: rgb)
+
+#let sans = "Fira Sans" // the Condensed width is selected with stretch: 75%
+#let mono = "Iosevka SS04"
+#let base = 20.4pt
+
+// ── Building blocks ──────────────────────────────────────────────────────
+#let callout(color, bright, title, body) = block(
+  width: 100%, above: 1.15em, fill: surface, stroke: (left: 4.5pt + bright), inset: (x: .7em, y: .6em),
+  text(.8em, { set par(leading: .75em); if title != none { block(below: 1.1em, text(color, weight: 600, title)) }; body }),
+)
+#let note = callout.with(blue, blue-bright)
+#let tip = callout.with(green, green-bright)
+#let warning = callout.with(yellow, yellow-bright)
+#let caution = callout.with(orange, orange-bright)
+#let important = callout.with(red, red-bright)
+
+#let takeaway(body) = block(width: 100%, fill: surface, stroke: (left: 4.5pt + blue-bright), inset: (x: .8em, y: .6em), body)
+// a figure that takes all the free height of the slide
+#let figure-full(img) = block(width: 100%, height: 1fr, align(center + horizon, img))
+// list bullet; not called `dot`, which would hide the math symbol in $a dot b$
+#let list-dot(..args) = box(baseline: -.16em, circle(radius: .17em, ..args))
+#let source(body) = block(above: 1.1em, text(.55em, muted, { set par(justify: false); body }))
+#let cards(..items) = grid(
+  columns: (1fr,) * items.pos().len(), gutter: 16pt,
+  ..items.pos().enumerate().map(((i, body)) => grid.cell(
+    fill: surface, inset: .68em, stroke: (top: 4.5pt + (blue-bright, fox-bright, green-bright).at(calc.rem(i, 3))),
+    text(.85em, { set par(justify: false); show strong: it => block(below: 1.15em, it); body }),
+  )),
+)
+
+// ── Math environments ────────────────────────────────────────────────────
+// Names follow the document language. Theorem, lemma and corollary share one
+// counter (as in LaTeX with amsthm); definitions and examples count separately.
+#let thm-names = (
+  pl: (definition: "Definicja", theorem: "Twierdzenie", lemma: "Lemat", corollary: "Wniosek",
+    example: "Przykład", remark: "Uwaga", proof: "Dowód"),
+  en: (definition: "Definition", theorem: "Theorem", lemma: "Lemma", corollary: "Corollary",
+    example: "Example", remark: "Remark", proof: "Proof"),
+)
+#let thm-counters = (
+  definition: counter("fb-definition"), theorem: counter("fb-theorem"), lemma: counter("fb-theorem"),
+  corollary: counter("fb-theorem"), example: counter("fb-example"), remark: none,
+)
+#let thm-name(kind) = context thm-names.at(text.lang, default: thm-names.en).at(kind)
+
+// title: shown in parentheses, e.g. definition(title: [group])[…]; numbered: false drops the number
+#let mathblock(kind, color, bright, title: none, numbered: true, body) = {
+  let c = if numbered { thm-counters.at(kind) } else { none }
+  if c != none { c.step() }
+  block(
+    width: 100%, above: 1.15em, below: 1.15em, breakable: false,
+    fill: surface, stroke: (left: 4.5pt + bright), inset: (x: .7em, y: .6em),
+    text(.9em, {
+      set par(leading: .72em)
+      block(below: .75em, text(color, weight: 600, {
+        thm-name(kind)
+        if c != none { [ #context c.display()] }
+        if title != none { [ (#title)] }
+      }))
+      body
+    }),
+  )
+}
+#let definition = mathblock.with("definition", blue, blue-bright)
+// orange, not foxberry: foxberry sits too close to red (important) and read as a warning
+#let theorem = mathblock.with("theorem", orange, orange-bright)
+#let lemma = mathblock.with("lemma", orange, orange-bright)
+#let corollary = mathblock.with("corollary", orange, orange-bright)
+#let example = mathblock.with("example", green, green-bright)
+#let remark = mathblock.with("remark", ink-2, border)
+
+// proof: no fill, a thin rule continuing the theorem, a square at the end of the last line
+#let proof(title: none, body) = block(
+  width: 100%, above: .6em, below: 1.15em, stroke: (left: 1.5pt + border), inset: (left: .7em + 3pt, y: .2em),
+  text(.9em, {
+    set par(leading: .72em)
+    text(muted, weight: 600, { thm-name("proof"); if title != none [ (#title)]; [.] })
+    h(.4em)
+    body
+    [#h(1fr)#box(width: .5em, height: .5em, fill: muted)]
+  }),
+)
+
+// ── Slides ───────────────────────────────────────────────────────────────
+#let bar(self) = align(bottom, block(width: 100%, height: 22pt, fill: surface-2, {
+  set text(13pt, ink-2, weight: 600)
+  context {
+    let n = utils.slide-counter.get().first()
+    let total = calc.max(utils.last-slide-counter.final().first(), 1)
+    grid(
+      columns: (1fr, auto, 39pt), rows: 22pt, align: left + horizon, inset: (x: 12pt),
+      utils.display-current-heading(level: 1),
+      [#calc.round(100 * n / total)%],
+      grid.cell(fill: fox-badge, inset: 0pt, align: center + horizon, text(ink, str(n))),
+    )
+  }
+}))
+
+#let slide(config: (:), repeat: auto, setting: body => body, composer: auto, ..bodies) = touying-slide-wrapper(self => {
+  let self = utils.merge-dicts(self, config-page(footer: bar), config-common(
+    subslide-preamble: block(
+      width: 100%, below: 1.55em, inset: (bottom: .74em), stroke: (bottom: 3pt + fox-line),
+      text(1.3em, weight: 600, utils.display-current-heading(level: 2)),
+    ),
+  ))
+  touying-slide(self: self, config: config, repeat: repeat, setting: setting, composer: composer, ..bodies)
+})
+
+#let title-slide() = touying-slide-wrapper(self => touying-slide(
+  self: utils.merge-dicts(self, config-common(freeze-slide-counter: true)),
+  align(horizon, {
+    block(below: 1.1em, text(1.9em, fox, weight: 600, self.info.title))
+    block(text(1.2em, ink-2, weight: 600, self.info.subtitle))
+    block(above: 1.6em, width: 100%, inset: (top: 1em), stroke: (top: 6pt + fox-bright), text(ink-2, self.info.author))
+  }),
+))
+
+#let section-slide(config: (:), body) = touying-slide-wrapper(self => touying-slide(
+  self: utils.merge-dicts(self, config-page(footer: bar), config-common(subslide-preamble: none)),
+  config: config,
+  setting: it => { set par(justify: false); align(horizon, it) },
+  {
+    block(below: 1.6em, text(2.5em, fox, weight: 600, utils.display-current-heading(level: 1)))
+    block(width: 75%, text(1.1em, ink-2, body))
+  },
+))
+
+// ── Theme ────────────────────────────────────────────────────────────────
+// aspect: "16-9" or "16-10". The height stays 600 pt and only the width changes,
+// so text sizes and spacing are the same in both formats.
+#let foxberry(lang: "pl", aspect: "16-9", ..args, body) = {
+  let page-width = if aspect == "16-10" { 960pt } else if aspect == "16-9" { 600pt * 16 / 9 } else {
+    panic("aspect must be \"16-9\" or \"16-10\"")
+  }
+  set text(font: sans, stretch: 75%, size: base, fill: ink, lang: lang, hyphenate: false)
+  set par(leading: .69em, spacing: 1.4em, justify: true,
+    justification-limits: (spacing: (min: 75%, max: 130%), tracking: (min: -.008em, max: .012em)))
+  set list(indent: .15em, body-indent: .5em, spacing: 1.13em,
+    marker: (list-dot(fill: blue-bright), list-dot(stroke: 1.2pt + blue-bright)))
+  set enum(indent: 0em, body-indent: .35em, spacing: 1.13em, numbering: n => text(blue, weight: 600, [#n.]))
+  set strong(delta: 0)
+  show strong: set text(weight: 600)
+  show heading: set text(weight: 600)
+  show heading: set par(justify: false)
+  show link: set text(blue)
+  // headings are typography, not boxes (boxes mean content: callouts and math)
+  // ###: a label in regular-width Fira Sans, capitals, letter-spaced
+  show heading.where(level: 3): it => block(above: 1.4em, below: .7em,
+    text(1em, ink-2, weight: 600, stretch: 100%, tracking: .08em, upper(it.body)))
+  // ####: Condensed like the body text, gray semibold
+  show heading.where(level: 4): it => block(above: 1em, below: .5em, text(1em, muted, weight: 600, it.body))
+
+  // code: inline in green and never bold, blocks at weight 500
+  set raw(theme: "Foxberry.tmTheme")
+  show raw.where(block: false): set text(font: mono, size: 1.25em, weight: 400, fill: green)
+  show raw.where(block: false): it => box(fill: surface, outset: (y: .22em), inset: (x: .25em), radius: 3pt, it)
+  show raw.where(block: true): set text(font: mono, size: .956em, weight: 500)
+  show raw.where(block: true): it => block(width: 100%, fill: surface, stroke: .75pt + border, radius: 4pt, inset: (x: .6em, y: .45em), above: .85em, below: .95em, it)
+
+  show math.equation: set text(font: "Fira Math", fill: purple)
+
+  set table(
+    inset: (x: .7em, y: .5em), align: left + horizon,
+    fill: (_, y) => if y == 0 { surface-2 } else if calc.even(y) { surface },
+    stroke: (_, y) => (bottom: if y == 0 { 1.5pt + blue-bright } else { .75pt + border }),
+  )
+  show table: set text(.75em)
+  show table: set par(leading: .5em, justify: false)
+  show table.cell.where(y: 0): set text(weight: 600)
+
+  // Polish typography: a non-breaking space after one-letter words, except in code
+  show regex("\b[wWzZiIoOuUaA] "): it => context if lang != "pl" or text.font == lower(mono) { it } else { it.text.trim() + sym.space.nobreak }
+
+  show: touying-slides.with(
+    config-page(width: page-width, height: 600pt, fill: bg, margin: (x: 48pt, top: 24pt, bottom: 34pt), header: none, footer: none, footer-descent: 0pt),
+    config-common(slide-fn: slide, new-section-slide-fn: section-slide, receive-body-for-new-section-slide-fn: true,
+      breakable: false, detect-overflow: true,
+      // environment counters must not advance on every #pause step
+      frozen-counters: (counter("fb-definition"), counter("fb-theorem"), counter("fb-example"))),
+    ..args,
+  )
+  body
+}

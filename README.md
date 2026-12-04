@@ -191,11 +191,22 @@ format:
 Layout classes and color rules for slide authors: [`reveal/FOXBERRY-REVEAL.md`](reveal/FOXBERRY-REVEAL.md) (Polish).
 </details>
 
+<details><summary><b>Typst slides</b> (Touying)</summary>
+
+Copy `typst/foxberry.typ` and `typst/Foxberry.tmTheme` next to your deck:
+```typst
+#import "foxberry.typ": *
+#show: foxberry.with(config-info(title: [Title], author: [Author]))
+```
+Math environments, callouts, fonts and a Pandoc route from Quarto: [`typst/README.md`](typst/README.md).
+</details>
+
 ## Layout
 
 ```
 themes/        ready-to-use theme files, one folder per program
 reveal/        Reveal.js theme for Quarto and a guide for slide authors
+typst/         Typst slide theme (Touying) and a converter from Quarto
 site/          showcase page (index.html)
 docs/          palette specification and screenshot
 logo/          the fox
