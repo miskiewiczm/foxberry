@@ -190,7 +190,8 @@
   set raw(theme: "Foxberry.tmTheme")
   show raw.where(block: false): set text(font: mono, size: 1.25em, weight: 400, fill: green)
   show raw.where(block: false): it => box(fill: surface, outset: (y: .22em), inset: (x: .25em), radius: 3pt, it)
-  show raw.where(block: true): set text(font: mono, size: .956em, weight: 500)
+  // 1.1em of the 0.8em Typst gives raw text: code blocks at 88% of the body text
+  show raw.where(block: true): set text(font: mono, size: 1.1em, weight: 500)
   show raw.where(block: true): it => block(width: 100%, fill: surface, stroke: .75pt + border, radius: 4pt, inset: (x: .6em, y: .45em), above: .85em, below: .95em, it)
 
   show math.equation: set text(font: "Fira Math", fill: purple)

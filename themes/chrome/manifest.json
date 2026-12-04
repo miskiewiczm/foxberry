@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Foxberry",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "A light Nord theme: Nord accents darkened by role for a light background.",
   "icons": {
     "128": "icon128.png"

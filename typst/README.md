@@ -2,6 +2,8 @@
 
 A slide theme for [Typst](https://typst.app) built on [Touying](https://touying-typ.github.io) 0.8: the Foxberry palette, Fira Sans Condensed, math environments and a Pandoc route from Quarto.
 
+![The same slides in Reveal.js (left) and Typst (right)](../docs/img/slides.png)
+
 | File | What it is |
 |---|---|
 | `foxberry.typ` | the theme |

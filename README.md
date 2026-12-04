@@ -50,6 +50,8 @@ Copy the files you need from `themes/`. Paths below are the usual defaults on ma
 cp themes/ghostty/Foxberry ~/.config/ghostty/themes/
 ```
 In `~/.config/ghostty/config`: `theme = Foxberry`
+
+[Rex](https://www.superlogical.com/rex) reads Ghostty themes, so the same file can be imported there.
 </details>
 
 <details><summary><b>kitty</b></summary>
