@@ -71,7 +71,8 @@ On Linux the folder is `~/.local/share/typst/packages/local/foxberry`. Then `#im
 | `cards([…], […], …)` | side-by-side cards; a `*bold*` first line is the card title |
 | `source[…]` | small gray source line |
 | `figure-full(image(…))` | a figure that fills the free height of the slide |
-| `definition`, `theorem`, `lemma`, `corollary`, `example`, `remark` | math environments, `title:` and `numbered: false` optional |
+| `definition`, `theorem`, `lemma`, `corollary`, `example`, `remark` | math environments; `title:`, `label:` and `numbered: false` optional |
+| `thm-ref(<label>)` | reference to an environment: “Theorem 2”, or just “2” with `name: false` |
 | `proof[…]` | proof, ends with a square |
 
 Theorem, lemma and corollary share one counter (as in LaTeX with amsthm); definitions and examples have their own. The counters do not advance on `#pause` steps.
@@ -80,7 +81,7 @@ Color rule: **color carries meaning, typography carries structure.** Boxes are f
 
 ## From Quarto
 
-`quarto/` converts a Reveal.js `.qmd` deck written for `reveal/foxberry.scss`. Callouts, `.takeaway`, `.source`, `.notes`, `.card-grid`, `.columns`, `.compact` and `{.chapter-design}` chapter headings become the functions above.
+`quarto/` converts a Reveal.js `.qmd` deck written for `reveal/foxberry.scss`. Callouts, `.takeaway`, `.source`, `.notes`, `.card-grid`, `.columns`, `.compact` and `{.chapter-design}` chapter headings become the functions above. Quarto math environments (`#def-`, `#thm-`, `#lem-`, `#cor-`, `#exm-`, `#exr-`, `.proof`, `.remark`) become the matching environments, a `##` heading inside one becomes its title, and `@thm-x` / `-@thm-x` become `thm-ref`.
 
 ```sh
 pandoc lecture.qmd -f markdown -t typst \

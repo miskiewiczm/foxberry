@@ -48,12 +48,13 @@ Level 3 headings are labels, level 4 headings are quiet run-up lines. Boxes are 
 #definition(title: [congruence])[
   Integers $a$ and $b$ are *congruent modulo* $n$ when $n | (a - b)$, written $a equiv b space (mod n)$.
 ]
-#theorem(title: [Fermat's little theorem])[
+#theorem(title: [Fermat's little theorem], label: <thm-fermat>)[
   If $p$ is prime and $p divides.not a$, then $a^(p-1) equiv 1 space (mod p)$.
 ]
 #proof[
   The numbers $a, 2a, dots, (p-1)a$ leave distinct nonzero remainders modulo $p$, so their product is congruent to $(p-1)!$.
 ]
+#thm-ref(<thm-fermat>) is the base of the Fermat primality test.
 
 == Code
 

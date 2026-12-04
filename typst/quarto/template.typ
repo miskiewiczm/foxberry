@@ -5,8 +5,12 @@
 #let divider = horizontalRule
 #show: foxberry.with(lang: "$if(lang)$$lang$$else$pl$endif$", config-info(
   title: [$title$],
+$if(subtitle)$
   subtitle: [$subtitle$],
+$endif$
+$if(author)$
   author: [$for(author)$$author$$sep$, $endfor$],
+$endif$
 ))
 
 #title-slide()

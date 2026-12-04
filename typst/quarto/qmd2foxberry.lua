@@ -37,8 +37,36 @@ function Para(p)
   if #p.content == 1 and p.content[1].t == "Image" then return centered_image(p.content[1]) end
 end
 
+-- Quarto math environments: ::: {#thm-x} ## Title … ::: -> #theorem(title: [Title], label: <thm-x>)[…]
+local ENV = { def = "definition", thm = "theorem", lem = "lemma", cor = "corollary", exm = "example", exr = "example" }
+local function env_prefix(id) return id:match("^(%a+)%-") end
+
+local function titled(fn, d, extra)
+  local args, body = {}, d.content
+  if body[1] and body[1].t == "Header" then
+    table.insert(args, "title: [" .. inl(body[1].content) .. "]")
+    body = pandoc.Blocks({ table.unpack(body, 2) })
+  end
+  if extra then table.insert(args, extra) end
+  return wrap("#" .. fn .. "(" .. table.concat(args, ", ") .. ")[", body, "]")
+end
+
+-- @thm-x -> thm-ref(<thm-x>), -@thm-x -> number only; other citations are left alone
+function Cite(c)
+  local cit = c.citations[1]
+  if #c.citations == 1 and ENV[env_prefix(cit.id) or ""] then
+    local opt = cit.mode == "SuppressAuthor" and ", name: false" or ""
+    return pandoc.RawInline("typst", "#thm-ref(<" .. cit.id .. ">" .. opt .. ")")
+  end
+end
+
 function Div(d)
   local c = d.classes
+  local env = ENV[env_prefix(d.identifier) or ""]
+  if env then return titled(env, d, "label: <" .. d.identifier .. ">") end
+  if c:includes("proof") and c:includes("remark") then return titled("remark", d) end
+  if c:includes("remark") then return titled("remark", d) end
+  if c:includes("proof") then return titled("proof", d) end
   for cls, fn in pairs(CALLOUT) do
     if c:includes(cls) then
       local title, body = "none", d.content

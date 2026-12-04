@@ -70,10 +70,12 @@
 )
 #let thm-name(kind) = context thm-names.at(text.lang, default: thm-names.en).at(kind)
 
-// title: shown in parentheses, e.g. definition(title: [group])[…]; numbered: false drops the number
-#let mathblock(kind, color, bright, title: none, numbered: true, body) = {
+// title: shown in parentheses, e.g. definition(title: [group])[…]; numbered: false drops the number;
+// label: <thm-name> makes the block a target for thm-ref(<thm-name>)
+#let mathblock(kind, color, bright, title: none, numbered: true, label: none, body) = {
   let c = if numbered { thm-counters.at(kind) } else { none }
   if c != none { c.step() }
+  if label != none [#metadata(kind)#label]
   block(
     width: 100%, above: 1.15em, below: 1.15em, breakable: false,
     fill: surface, stroke: (left: 4.5pt + bright), inset: (x: .7em, y: .6em),
@@ -87,6 +89,13 @@
       body
     }),
   )
+}
+// reference to a labelled environment, linked to the block: "Theorem 2", or "2" with name: false
+// (Polish declines the noun, so "na mocy twierdzenia #thm-ref(<thm-x>, name: false)")
+#let thm-ref(target, name: true) = context {
+  let m = query(target).first()
+  let n = thm-counters.at(m.value).at(m.location()).first()
+  link(m.location(), if name [#thm-name(m.value) #n] else [#n])
 }
 #let definition = mathblock.with("definition", blue, blue-bright)
 // orange, not foxberry: foxberry sits too close to red (important) and read as a warning
