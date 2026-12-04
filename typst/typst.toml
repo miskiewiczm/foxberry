@@ -1,0 +1,8 @@
+[package]
+name = "foxberry"
+version = "0.1.0"
+entrypoint = "foxberry.typ"
+authors = ["miskiewiczm"]
+license = "MIT"
+description = "Foxberry slide theme for Touying: a light Nord palette with one warm accent."
+compiler = "0.15.0"
