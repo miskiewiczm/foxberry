@@ -17,13 +17,12 @@ Jeśli pakietu nie ma (błąd `package not found`), skopiuj `foxberry.typ` i `Fo
 ## 2. Kompilacja
 
 ```sh
-typst compile --ignore-system-fonts --font-path FONTY wyklad.typ
-typst watch   --ignore-system-fonts --font-path FONTY wyklad.typ   # przebudowa przy każdym zapisie
+typst compile wyklad.typ
+typst watch   wyklad.typ   # przebudowa przy każdym zapisie
 ```
 
-- Motyw potrzebuje czcionek zainstalowanych w systemie: **Fira Sans Condensed** (Regular, Italic, SemiBold, SemiBoldItalic), **Fira Sans** SemiBold (nagłówki `===`), **Fira Math** Regular i **Iosevka SS04**. Fira Sans Condensed w wersji z Google Fonts (pliki `.ttf`).
-- `FONTY` to folder z **dowiązaniami** do tych plików, po jednym na krój. Ścieżkę na danym komputerze podaje skill albo użytkownik. Czcionek się nie kopiuje.
-- Dlaczego nie same czcionki systemowe: gdy w systemie jest kilka wydań Firy (`.otf` i `.ttf`) albo Fira Sans *Extra* Condensed, której pliki źle opisują swoją szerokość, Typst miesza pliki z różnych wydań i półgrube nagłówki wychodzą węższe. `--ignore-system-fonts` z folderem dowiązań daje zawsze ten sam wynik. Jeśli w systemie jest tylko jedno wydanie każdej czcionki, wystarczy `typst compile wyklad.typ`.
+- Motyw używa czcionek zainstalowanych w systemie: **Fira Sans Condensed** (Regular, Italic, SemiBold, SemiBoldItalic), **Fira Sans** SemiBold (nagłówki `===`), **Fira Math** i **Iosevka SS04**. Fira w wersji z Google Fonts (`.ttf`).
+- **Fira Sans Extra Condensed nie może być zainstalowana.** Jej pliki kursywy podają tę samą szerokość co Condensed i Typst bierze je do zwykłej kursywy. Gdy kursywa wygląda na zbyt wąską, sprawdź osadzone czcionki: `pdffonts wyklad.pdf` powinien pokazać tylko `FiraSansCondensed-*`, `FiraSans-SemiBold`, `FiraMath-Regular` i `Iosevka-SS04*`.
 - Gdy wykład importuje plik z katalogu nadrzędnego (`../coś.typ`), dodaj `--root ..`.
 - **Ostrzeżenie `detecting slide content overflow at page N` to błąd do poprawienia**, nie informacja. Treść slajdu N wychodzi poza stronę. Przed oddaniem pracy kompilacja ma przejść bez żadnego ostrzeżenia.
 - Touying wykrywa tylko przepełnienie **w pionie**. Rysunek albo tabela szersze niż slajd wychodzą za prawy margines bez ostrzeżenia; to widać dopiero na podglądzie (sekcja 10).
@@ -160,10 +159,10 @@ Każdy krok to osobna strona PDF. Używaj kroków tam, gdzie kolejność odsłan
 
 ## 10. Lista kontrolna przed oddaniem wykładu
 
-- [ ] Kompilacja z `--ignore-system-fonts --font-path …` przechodzi **bez ostrzeżeń** (zwłaszcza bez `content overflow`).
+- [ ] Kompilacja przechodzi **bez ostrzeżeń** (zwłaszcza bez `content overflow`).
 - [ ] Żadnych kolorów szesnastkowych w pliku wykładu.
 - [ ] Każdy rozdział (`=`) ma numer i zdanie wprowadzenia; każdy slajd (`==`) ma tytuł.
 - [ ] Najwyżej dwa pudełka i jeden `takeaway` na slajdzie.
 - [ ] Twierdzenia mają etykiety tam, gdzie tekst się do nich odwołuje; odwołania w zdaniu mają odmieniony rzeczownik i `name: false`.
 - [ ] Rysunki używają nazw kolorów motywu.
-- [ ] Obejrzyj jako PNG każdy slajd z rysunkiem lub szeroką tabelą oraz kilka pozostałych (`typst compile … --pages 3 wyklad.typ podglad.png`) i sprawdź, czy nic nie wychodzi za prawy margines ani się nie nakłada.
+- [ ] Obejrzyj jako PNG każdy slajd z rysunkiem lub szeroką tabelą oraz kilka pozostałych (`typst compile --pages 3 wyklad.typ podglad.png`) i sprawdź, czy nic nie wychodzi za prawy margines ani się nie nakłada.

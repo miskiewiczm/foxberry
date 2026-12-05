@@ -15,14 +15,16 @@ A slide theme for [Typst](https://typst.app) built on [Touying](https://touying-
 
 ## Fonts
 
-Fonts are not distributed with Foxberry. Install these (Fira Sans Condensed from Google Fonts, `.ttf`):
+Fonts are not distributed with Foxberry. Install these (the Google Fonts releases, `.ttf`; with Homebrew: `font-fira-sans`, `font-fira-sans-condensed`, `font-iosevka-ss04`; Fira Math from its GitHub releases):
 
 - Fira Sans Condensed: Regular, Italic, SemiBold, SemiBoldItalic (body text)
 - Fira Sans SemiBold (level 3 headings)
 - [Fira Math](https://github.com/firamath/firamath) Regular
 - [Iosevka](https://github.com/be5invis/Iosevka) SS04 (code)
 
-If the system has only one release of each font, `typst compile deck.typ` is enough. If it has several (Fira in both `.otf` and `.ttf`, or Fira Sans *Extra* Condensed, whose files misreport their width), Typst mixes files from different releases and semibold headings come out narrower. Then make a folder with one symlink per font file listed above and compile with `--ignore-system-fonts --font-path that-folder`: no copies, and the same result on every computer.
+Do not install Fira Sans **Extra** Condensed next to them: its italic files report the same width as Condensed, and Typst then sets italics in Extra Condensed. Old Homebrew installs of `font-fira-sans` (version 4.202) also carry a second, `.otf` copy of Fira Sans Condensed; `brew reinstall --cask font-fira-sans` replaces it. `pdffonts deck.pdf` shows which files were used.
+
+If you cannot change the installed fonts, put one symlink per file listed above in a folder and compile with `--ignore-system-fonts --font-path that-folder`.
 
 ## Use
 
@@ -46,7 +48,7 @@ Copy `foxberry.typ` and `Foxberry.tmTheme` next to the deck:
 ```
 
 ```sh
-typst watch --root . --ignore-system-fonts --font-path fonts lecture.typ
+typst watch --root . lecture.typ
 ```
 
 `--root` must include the folder with `foxberry.typ` when the deck sits in a subfolder and imports `../foxberry.typ`.
