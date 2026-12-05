@@ -284,7 +284,7 @@ $mermaid-font-family: $fb-font-sans;
 .reveal .panel-tabset > ul > li { margin-bottom: 0; }
 
 // ── Tables ──────────────────────────────────────────────────────────────────
-.reveal table { border-collapse: collapse; font-size: .75em; }
+.reveal table { border-collapse: collapse; font-size: .85em; }  // centered by Reveal (margin: auto)
 .reveal table th { background: $fb-surface-2; color: $fb-text; border-bottom: 2px solid $fb-accent-bright; }
 .reveal table td, .reveal table th { padding: .45em .7em; }
 .reveal table td { border-bottom: 1px solid $fb-border; }

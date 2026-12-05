@@ -25,7 +25,7 @@ typst watch   wyklad.typ   # przebudowa przy każdym zapisie
 - **Fira Sans Extra Condensed nie może być zainstalowana.** Jej pliki kursywy podają tę samą szerokość co Condensed i Typst bierze je do zwykłej kursywy. Gdy kursywa wygląda na zbyt wąską, sprawdź osadzone czcionki: `pdffonts wyklad.pdf` powinien pokazać tylko `FiraSansCondensed-*`, `FiraSans-SemiBold`, `FiraMath-Regular` i `Iosevka-SS04*`.
 - Gdy wykład importuje plik z katalogu nadrzędnego (`../coś.typ`), dodaj `--root ..`.
 - **Ostrzeżenie `detecting slide content overflow at page N` to błąd do poprawienia**, nie informacja. Treść slajdu N wychodzi poza stronę. Przed oddaniem pracy kompilacja ma przejść bez żadnego ostrzeżenia.
-- Touying wykrywa tylko przepełnienie **w pionie**. Rysunek albo tabela szersze niż slajd wychodzą za prawy margines bez ostrzeżenia; to widać dopiero na podglądzie (sekcja 10).
+- Touying wykrywa tylko przepełnienie **w pionie**. Rysunek szerszy niż slajd wychodzi za prawy margines bez ostrzeżenia; to widać dopiero na podglądzie (sekcja 10). Tabeli z kolumnami `auto` to nie grozi: Typst zwęża kolumny i zawija tekst do szerokości akapitu. Przepełnić może tylko tabela ze stałymi szerokościami (`columns: (300pt, …)`) albo z długim wzorem lub kodem, których nie da się złamać.
 
 ## 3. Szkielet
 
@@ -78,7 +78,7 @@ Treść slajdu.
 | `cards` | 2–3 równoległe pojęcia obok siebie | `#cards([*Tytuł*\ treść], [*Tytuł*\ treść])` |
 | `source` | źródło, przypis bibliograficzny, na dole slajdu | `#source[…]` |
 | `figure-full` | rysunek na całą wolną wysokość slajdu | `#figure-full(image("x.svg"))` |
-| tabela | zestawienie | zwykłe `#table(columns: …, table.header(…), …)`; motyw nadaje styl |
+| tabela | zestawienie | zwykłe `#table(columns: …, table.header(…), …)`; motyw nadaje styl (85% tekstu). Domyślnie kolumny `auto` (`columns: 3`): tabela ma szerokość treści i jest wyśrodkowana. Kolumny `fr` (`columns: (1fr, 1.4fr)`) rozciągają ją na szerokość akapitu; tylko gdy w komórkach są zdania, które muszą się zawijać. Za wysoką tabelę zmniejsz punktowo: `#text(.8em, table(…))` |
 
 - Na jednym slajdzie **najwyżej dwa pudełka** (callout, środowisko, takeaway). Więcej pudełek to już kakofonia; podziel slajd.
 - `takeaway` występuje najwyżej raz na slajdzie i zawsze na końcu.
