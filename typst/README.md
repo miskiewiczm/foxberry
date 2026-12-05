@@ -11,17 +11,18 @@ A slide theme for [Typst](https://typst.app) built on [Touying](https://touying-
 | `example.typ` | an example deck that uses every building block |
 | `typst.toml` | package manifest, for installing the theme as `@local/foxberry` |
 | `quarto/` | Pandoc filter, template and table fix for converting `.qmd` decks |
+| `FOXBERRY-TYPST.md` | rules for agents (and people) writing decks with the theme (Polish) |
 
 ## Fonts
 
-Fonts are not distributed with Foxberry. Put these files in one folder, for example `fonts/`:
+Fonts are not distributed with Foxberry. Install these (Fira Sans Condensed from Google Fonts, `.ttf`):
 
 - Fira Sans Condensed: Regular, Italic, SemiBold, SemiBoldItalic (body text)
 - Fira Sans SemiBold (level 3 headings)
 - [Fira Math](https://github.com/firamath/firamath) Regular
 - [Iosevka](https://github.com/be5invis/Iosevka) SS04 (code)
 
-Compile with `--ignore-system-fonts --font-path fonts`. Without it, Typst may take Fira Sans *Extra* Condensed from the system instead of Condensed, and the same deck looks different on another computer.
+If the system has only one release of each font, `typst compile deck.typ` is enough. If it has several (Fira in both `.otf` and `.ttf`, or Fira Sans *Extra* Condensed, whose files misreport their width), Typst mixes files from different releases and semibold headings come out narrower. Then make a folder with one symlink per font file listed above and compile with `--ignore-system-fonts --font-path that-folder`: no copies, and the same result on every computer.
 
 ## Use
 

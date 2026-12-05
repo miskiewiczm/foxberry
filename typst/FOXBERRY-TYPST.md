@@ -1,0 +1,169 @@
+# Foxberry: motyw prezentacji dla Typst (Touying)
+
+Instrukcja dla agenta, który przygotowuje wykłady w Typst. Foxberry to jasny wariant palety Nord z akcentem marki **foxberry** (przygaszony róż). Motyw daje kolory, typografię, układ slajdu, callouty i środowiska matematyczne. Treść, strukturę i język określają osobne wytyczne (np. `wyklad-opowiesc`, `wytyczne-jazykowe`).
+
+Jeśli źródłem wykładu jest `.qmd`, przeczytaj `reveal/FOXBERRY-REVEAL.md` i użyj konwertera z `typst/quarto/` (opis w `typst/README.md`). Ten przewodnik dotyczy pisania od razu w Typst.
+
+## 1. Import
+
+Motyw jest zainstalowany jako lokalny pakiet. Nie kopiuj `foxberry.typ` do katalogu wykładu i nie zmieniaj go:
+
+```typst
+#import "@local/foxberry:0.1.0": *
+```
+
+Jeśli pakietu nie ma (błąd `package not found`), skopiuj `foxberry.typ` i `Foxberry.tmTheme` obok wykładu i importuj `"foxberry.typ"`. Poprawki potrzebne tylko w jednym wykładzie wpisuj w pliku wykładu, nie w motywie.
+
+## 2. Kompilacja
+
+```sh
+typst compile --ignore-system-fonts --font-path FONTY wyklad.typ
+typst watch   --ignore-system-fonts --font-path FONTY wyklad.typ   # przebudowa przy każdym zapisie
+```
+
+- Motyw potrzebuje czcionek zainstalowanych w systemie: **Fira Sans Condensed** (Regular, Italic, SemiBold, SemiBoldItalic), **Fira Sans** SemiBold (nagłówki `===`), **Fira Math** Regular i **Iosevka SS04**. Fira Sans Condensed w wersji z Google Fonts (pliki `.ttf`).
+- `FONTY` to folder z **dowiązaniami** do tych plików, po jednym na krój. Ścieżkę na danym komputerze podaje skill albo użytkownik. Czcionek się nie kopiuje.
+- Dlaczego nie same czcionki systemowe: gdy w systemie jest kilka wydań Firy (`.otf` i `.ttf`) albo Fira Sans *Extra* Condensed, której pliki źle opisują swoją szerokość, Typst miesza pliki z różnych wydań i półgrube nagłówki wychodzą węższe. `--ignore-system-fonts` z folderem dowiązań daje zawsze ten sam wynik. Jeśli w systemie jest tylko jedno wydanie każdej czcionki, wystarczy `typst compile wyklad.typ`.
+- Gdy wykład importuje plik z katalogu nadrzędnego (`../coś.typ`), dodaj `--root ..`.
+- **Ostrzeżenie `detecting slide content overflow at page N` to błąd do poprawienia**, nie informacja. Treść slajdu N wychodzi poza stronę. Przed oddaniem pracy kompilacja ma przejść bez żadnego ostrzeżenia.
+- Touying wykrywa tylko przepełnienie **w pionie**. Rysunek albo tabela szersze niż slajd wychodzą za prawy margines bez ostrzeżenia; to widać dopiero na podglądzie (sekcja 10).
+
+## 3. Szkielet
+
+```typst
+#import "@local/foxberry:0.1.0": *
+#import "@preview/cetz:0.4.2"        // tylko gdy są rysunki
+
+#show: foxberry.with(
+  lang: "pl",                          // "pl" (domyślnie) albo "en": nazwy środowisk, twarde spacje
+  aspect: "16-9",                      // albo "16-10"
+  config-info(
+    title: [Kryptografia postkwantowa],
+    subtitle: [Kraty i problem LWE],
+    author: [Imię Nazwisko],
+  ),
+)
+
+#title-slide()
+
+= 1. Kraty
+
+Jedno, dwa zdania wprowadzenia do rozdziału (pokażą się na slajdzie rozdziału).
+
+== Czym jest krata?
+
+Treść slajdu.
+```
+
+- W `config-info` podawaj tylko pola, które mają treść. Puste pole (np. `author: []`) zatrzymuje kompilację błędem Touying; brakującego autora po prostu pomiń.
+- `=` zaczyna rozdział: osobny slajd z tytułem w kolorze foxberry i tekstem wprowadzenia. Numer rozdziału wpisuj w tytule („1. Kraty”). Nazwa rozdziału pokazuje się w pasku u dołu.
+- `==` zaczyna slajd. Tytuł slajdu ma linię foxberry.
+- `===` to etykieta wewnątrz slajdu (wersaliki, rozstrzelenie), `====` to szary półgruby wiersz. Używaj ich do podziału treści slajdu, nie do tytułów slajdów.
+- Slajd ma stałą wysokość 600 pt. Szerokość: 1067 pt (16:9) albo 960 pt (16:10).
+
+## 4. Elementy
+
+| Element | Kiedy | Składnia |
+|---|---|---|
+| `definition` | nowe pojęcie | `#definition(title: [krata])[…]` |
+| `theorem`, `lemma`, `corollary` | twierdzenie, lemat, wniosek | `#theorem(title: [Regev], label: <thm-regev>)[…]` |
+| `proof` | dowód lub szkic dowodu, zaraz po twierdzeniu | `#proof[…]`, `#proof(title: [szkic])[…]` |
+| `example` | przykład liczbowy, ćwiczenie | `#example[…]` |
+| `remark` | uwaga poboczna | `#remark[…]` |
+| `note` | informacja, kontekst | `#note([Tytuł])[…]`, tytuł może być `none` |
+| `tip` | dobra praktyka | `#tip([Tytuł])[…]` |
+| `warning` | ostrzeżenie, częsty błąd | `#warning([Tytuł])[…]` |
+| `caution` | ryzyko, ograniczenie | `#caution([Tytuł])[…]` |
+| `important` | zagrożenie, atak, rzecz krytyczna | `#important([Tytuł])[…]` |
+| `takeaway` | jedno zdanie do zapamiętania, na końcu slajdu | `#takeaway[…]` |
+| `cards` | 2–3 równoległe pojęcia obok siebie | `#cards([*Tytuł*\ treść], [*Tytuł*\ treść])` |
+| `source` | źródło, przypis bibliograficzny, na dole slajdu | `#source[…]` |
+| `figure-full` | rysunek na całą wolną wysokość slajdu | `#figure-full(image("x.svg"))` |
+| tabela | zestawienie | zwykłe `#table(columns: …, table.header(…), …)`; motyw nadaje styl |
+
+- Na jednym slajdzie **najwyżej dwa pudełka** (callout, środowisko, takeaway). Więcej pudełek to już kakofonia; podziel slajd.
+- `takeaway` występuje najwyżej raz na slajdzie i zawsze na końcu.
+- `*pogrubienie*` jest półgrube i zostaje w kolorze tekstu. Nie koloruj pojedynczych słów, chyba że kolor niesie znaczenie (np. `#text(red)[atak]`).
+
+## 5. Środowiska matematyczne
+
+- Twierdzenie, lemat i wniosek mają **wspólną numerację** (jak w LaTeX-u z amsthm). Definicje i przykłady mają osobne liczniki. `numbered: false` wyłącza numer.
+- Liczniki nie przyrastają przy krokach `#pause`.
+- Odsyłacz: nadaj środowisku `label: <thm-regev>`, a w tekście napisz `#thm-ref(<thm-regev>)`. Wynik: „Twierdzenie 2” jako link.
+- **Polska odmiana:** `#thm-ref(<x>)` daje zawsze mianownik. W zdaniu odmieniaj rzeczownik sam i bierz tylko numer: `na mocy twierdzenia #thm-ref(<thm-regev>, name: false)`.
+- Wzory: `$…$` w linii, `$ … $` (ze spacjami) jako osobny wiersz. Wzory są fioletowe; tak ma być.
+
+## 6. Kolory
+
+Import motywu udostępnia nazwy kolorów. **Nazwy `blue`, `green`, `red`, `orange`, `yellow`, `purple` po imporcie oznaczają kolory Foxberry**, nie domyślne kolory Typst.
+
+| Nazwa | Do czego |
+|---|---|
+| `ink`, `ink-2`, `muted` | tekst, tekst drugorzędny, szary opis |
+| `bg`, `surface`, `surface-2`, `border` | tło slajdu, tło pudełek, tło nagłówka tabeli, linie |
+| `blue`, `green`, `yellow`, `orange`, `red`, `purple`, `fox` | tekst w kolorze akcentu (kontrast ≥ 4.5:1) |
+| `blue-bright`, `green-bright`, `yellow-bright`, `orange-bright`, `red-bright`, `fox-bright` | linie, strzałki, punkty, krawędzie (nie tekst) |
+| `fox-badge` | jasne tło z ciemnym tekstem |
+
+Zasady:
+
+1. **Nigdy nie wpisuj kolorów szesnastkowo** (`rgb("#88C0D0")` i podobne). Pastelowe kolory Nord mają na jasnym tle kontrast poniżej 2:1. Używaj nazw z tabeli.
+2. **Kolor niesie znaczenie, strukturę tworzy typografia.** Pudełko oznacza zawartość z rolą (callout, środowisko). Nagłówki `===` i `====` to sama typografia; nie otaczaj ich ramkami.
+3. Znaczenia trzymaj w całym wykładzie: niebieski to definicja i informacja, pomarańczowy to twierdzenie, zielony to przykład i dobra praktyka, czerwony to atak, błąd lub zagrożenie, brązowy (`yellow`) to ostrzeżenie. Foxberry to kolor marki (tytuł, rozdziały); w treści używaj go oszczędnie.
+4. Na jednym slajdzie najwyżej 2–3 akcenty.
+5. Nie przekazuj informacji **wyłącznie** kolorem. Dodaj słowo, etykietę albo kształt.
+
+## 7. Kroki (`#pause`)
+
+```typst
+Pierwsza myśl. #pause
+Druga myśl, pokazana w następnym kroku.
+
+#uncover("2-")[widoczne od kroku 2, ale miejsce zajęte od początku]
+#only(3)[tylko w kroku 3, bez rezerwowania miejsca]
+#alternatives[wersja A][wersja B]
+#speaker-note[notatka dla prowadzącego]
+```
+
+Każdy krok to osobna strona PDF. Używaj kroków tam, gdzie kolejność odsłaniania ma znaczenie dydaktyczne (np. kolejne etapy konstrukcji), nie na każdym slajdzie.
+
+## 8. Rysunki (CeTZ)
+
+```typst
+#import "@preview/cetz:0.4.2"
+
+#align(center, cetz.canvas(length: 1.6cm, {
+  import cetz.draw: *
+  let (b1, b2) = ((2, 0.4), (0.7, 1.6))
+  for i in range(-4, 5) { for j in range(-4, 5) {
+    let p = (i * b1.at(0) + j * b2.at(0), i * b1.at(1) + j * b2.at(1))
+    // tylko punkty w stałym oknie, więc rysunek ma stały rozmiar
+    if calc.abs(p.at(0)) <= 4.5 and calc.abs(p.at(1)) <= 2.5 { circle(p, radius: .06, fill: muted, stroke: none) }
+  }}
+  line((0, 0), b1, stroke: 2pt + blue-bright, mark: (end: ">", fill: blue-bright))
+  line((0, 0), b2, stroke: 2pt + fox-bright, mark: (end: ">", fill: fox-bright))
+  content(b1, $bold(b)_1$, anchor: "north-west", padding: .1)
+}))
+```
+
+- Linie, punkty, strzałki: kolory `-bright`. Wypełnienia dużych powierzchni: `surface`, `surface-2` albo `fox-badge`. Siatka i osie: `border`, `muted`.
+- Kolejność kolorów serii danych: `blue-bright`, `fox-bright`, `green-bright`, `orange-bright`, `purple`, `yellow-bright`, `red-bright`. Czerwień zostaw na koniec albo na „złe” wartości.
+- **Pułapka:** `#text(blue)[$x$]` zostawia wzór fioletowym, bo motyw koloruje wzory regułą `show`. Wzór w innym kolorze: `#{ show math.equation: set text(fill: blue); $x$ }`.
+- Rysunek ma stały rozmiar: przytnij punkty do okna, jak wyżej, i dobierz `length` tak, żeby rysunek zmieścił się pod tytułem (wolne jest około 540 pt wysokości).
+- Rysunek liczony z parametrów (jak krata powyżej) jest lepszy od rysowanego punkt po punkcie: zmiana bazy w jednym miejscu zmienia cały rysunek.
+
+## 9. Typografia
+
+- Tekst: Fira Sans Condensed 20.4 pt, wyjustowany. Wzory: Fira Math. Kod: Iosevka SS04; w blokach 88% tekstu, w linii zielony, w rozmiarze tekstu. Zielony kod w linii nie oznacza „dobrej praktyki”.
+- Dla `lang: "pl"` motyw sam wstawia twardą spację po jednoliterowych spójnikach i przyimkach (w, z, i, o, u, a).
+- Długi listing albo gęsty slajd: zmniejsz tylko ten fragment, `#[#set text(.9em) … ]`. Nie zmieniaj rozmiarów w motywie. Gdy nawet to nie wystarcza, podziel slajd.
+
+## 10. Lista kontrolna przed oddaniem wykładu
+
+- [ ] Kompilacja z `--ignore-system-fonts --font-path …` przechodzi **bez ostrzeżeń** (zwłaszcza bez `content overflow`).
+- [ ] Żadnych kolorów szesnastkowych w pliku wykładu.
+- [ ] Każdy rozdział (`=`) ma numer i zdanie wprowadzenia; każdy slajd (`==`) ma tytuł.
+- [ ] Najwyżej dwa pudełka i jeden `takeaway` na slajdzie.
+- [ ] Twierdzenia mają etykiety tam, gdzie tekst się do nich odwołuje; odwołania w zdaniu mają odmieniony rzeczownik i `name: false`.
+- [ ] Rysunki używają nazw kolorów motywu.
+- [ ] Obejrzyj jako PNG każdy slajd z rysunkiem lub szeroką tabelą oraz kilka pozostałych (`typst compile … --pages 3 wyklad.typ podglad.png`) i sprawdź, czy nic nie wychodzi za prawy margines ani się nie nakłada.

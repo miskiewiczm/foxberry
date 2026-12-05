@@ -211,7 +211,7 @@ Copy `typst/foxberry.typ` and `typst/Foxberry.tmTheme` next to your deck:
 #import "foxberry.typ": *
 #show: foxberry.with(config-info(title: [Title], author: [Author]))
 ```
-Math environments, callouts, fonts and a Pandoc route from Quarto: [`typst/README.md`](typst/README.md).
+Math environments, callouts, fonts and a Pandoc route from Quarto: [`typst/README.md`](typst/README.md). Rules for slide authors and agents: [`typst/FOXBERRY-TYPST.md`](typst/FOXBERRY-TYPST.md) (Polish).
 </details>
 
 ## Layout
