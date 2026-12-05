@@ -11,17 +11,20 @@ A slide theme for [Typst](https://typst.app) built on [Touying](https://touying-
 | `example.typ` | an example deck that uses every building block |
 | `typst.toml` | package manifest, for installing the theme as `@local/foxberry` |
 | `quarto/` | Pandoc filter, template and table fix for converting `.qmd` decks |
+| `FOXBERRY-TYPST.md` | rules for agents (and people) writing decks with the theme (Polish) |
 
 ## Fonts
 
-Fonts are not distributed with Foxberry. Put these files in one folder, for example `fonts/`:
+Fonts are not distributed with Foxberry. Install these (the Google Fonts releases, `.ttf`; with Homebrew: `font-fira-sans`, `font-fira-sans-condensed`, `font-iosevka-ss04`; Fira Math from its GitHub releases):
 
 - Fira Sans Condensed: Regular, Italic, SemiBold, SemiBoldItalic (body text)
 - Fira Sans SemiBold (level 3 headings)
 - [Fira Math](https://github.com/firamath/firamath) Regular
 - [Iosevka](https://github.com/be5invis/Iosevka) SS04 (code)
 
-Compile with `--ignore-system-fonts --font-path fonts`. Without it, Typst may take Fira Sans *Extra* Condensed from the system instead of Condensed, and the same deck looks different on another computer.
+Do not install Fira Sans **Extra** Condensed next to them: its italic files report the same width as Condensed, and Typst then sets italics in Extra Condensed. Old Homebrew installs of `font-fira-sans` (version 4.202) also carry a second, `.otf` copy of Fira Sans Condensed; `brew reinstall --cask font-fira-sans` replaces it. `pdffonts deck.pdf` shows which files were used.
+
+If you cannot change the installed fonts, put one symlink per file listed above in a folder and compile with `--ignore-system-fonts --font-path that-folder`.
 
 ## Use
 
@@ -45,7 +48,7 @@ Copy `foxberry.typ` and `Foxberry.tmTheme` next to the deck:
 ```
 
 ```sh
-typst watch --root . --ignore-system-fonts --font-path fonts lecture.typ
+typst watch --root . lecture.typ
 ```
 
 `--root` must include the folder with `foxberry.typ` when the deck sits in a subfolder and imports `../foxberry.typ`.

@@ -212,6 +212,8 @@
     config-page(width: page-width, height: 600pt, fill: bg, margin: (x: 48pt, top: 24pt, bottom: 34pt), header: none, footer: none, footer-descent: 0pt),
     config-common(slide-fn: slide, new-section-slide-fn: section-slide, receive-body-for-new-section-slide-fn: true,
       breakable: false, detect-overflow: true,
+      // Touying turns *strong* into its own bold (700) alert; the theme's strong is semibold (600)
+      show-strong-with-alert: false,
       // environment counters must not advance on every #pause step
       frozen-counters: (counter("fb-definition"), counter("fb-theorem"), counter("fb-example"))),
     ..args,

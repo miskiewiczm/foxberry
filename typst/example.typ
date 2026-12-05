@@ -1,5 +1,5 @@
 // Foxberry for Typst: example deck. Build from this folder:
-//   typst compile --ignore-system-fonts --font-path FONTS example.typ
+//   typst compile example.typ   (fonts: see README.md)
 // (after installing the local package, `#import "@local/foxberry:0.1.0": *` works the same)
 #import "foxberry.typ": *
 #show: foxberry.with(lang: "en", config-info(
