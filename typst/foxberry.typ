@@ -201,7 +201,10 @@
     fill: (_, y) => if y == 0 { surface-2 } else if calc.even(y) { surface },
     stroke: (_, y) => (bottom: if y == 0 { 1.5pt + blue-bright } else { .75pt + border }),
   )
-  show table: set text(.75em)
+  // tables at 85% of the body text, like cards; columns: (1fr, …) fills the width,
+  // auto columns give a narrower table, which is centered
+  show table: set text(.85em)
+  show table: it => align(center, it)
   show table: set par(leading: .5em, justify: false)
   show table.cell.where(y: 0): set text(weight: 600)
 
