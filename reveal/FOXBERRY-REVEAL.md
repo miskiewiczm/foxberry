@@ -35,7 +35,7 @@ Każdy akcent występuje w **trzech rolach**. Wybieraj rolę według tego, co ko
 | Rola | Zmienna | Zastosowanie | Nie używaj do |
 |---|---|---|---|
 | **tekst** | `$fb-X` | słowa, linki, ikony na tle slajdu | dużych teł |
-| **bright** | `$fb-X-bright` | paski, ramki, punktory, linie wykresów | drobnego tekstu |
+| **bright** | `$fb-X-bright` | paski, ramki, linie wykresów | drobnego tekstu |
 | **plakietka** | `$fb-X-badge` | tło etykiety lub pasa, **zawsze z ciemnym tekstem** | tekstu na tle slajdu (za jasne) |
 
 Reguły:

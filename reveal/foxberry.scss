@@ -48,11 +48,13 @@ $fb-fox-bright: #BC7890 !default;
 $fb-fox-badge: #DEC0CC !default;
 
 // Semantic roles
-$fb-accent: $fb-blue !default;          // main accent: links, h2 underlines, bullets
+$fb-accent: $fb-blue !default;          // main accent: links, table header rule
 $fb-accent-bright: $fb-blue-bright !default;
 $fb-brand: $fb-fox !default;            // Foxberry brand: title slide, highlights
 $fb-brand-bright: $fb-fox-bright !default;
 $fb-line-number: #8E97A8 !default;
+$fb-list-marker: $fb-line-number !default;  // bullets: gray, they are structure and color means a role
+$fb-list-number: $fb-muted !default;        // ordered list numbers: text, so a darker gray
 $fb-tint-3: #CAD3E2 !default;  // one step below $fb-surface-2 (third level of quotes)
 $fb-chapter: $fb-brand !default;         // # chapter slides and the title slide
 $fb-heading: $fb-text !default;          // ## slide title
@@ -109,7 +111,7 @@ $mermaid-font-family: $fb-font-sans;
 // Quarto puts .4em above each item (.reveal .slide ul li); .2em matches Typst: items .9em apart, lines .69em
 .reveal .slides .slide :is(ul, ol) li { margin-top: .2em; margin-bottom: 0; }
 .reveal .slides .slide :is(ul, ol) > li:first-child { margin-top: 0; }
-.reveal li::marker { color: $fb-accent-bright; }
+.reveal li::marker { color: $fb-list-marker; }
 // Bullets are drawn, not typed: a ::marker sits on the baseline and cannot be moved, while
 // vertical-align: middle centers the box on the x-height of whatever font is in use.
 // In loose lists the text is in a <p>, so the bullet goes there. Negative margin = no shift of the text.
@@ -118,7 +120,7 @@ $mermaid-font-family: $fb-font-sans;
 .reveal .slides ul:not(.task-list):not([role=tablist]) > li > p:first-child::before {
   content: ""; display: inline-block; box-sizing: border-box; vertical-align: middle;
   width: .4em; height: .4em; margin: 0 .35em 0 -.75em;
-  background: $fb-accent-bright; border-radius: 50%;
+  background: $fb-list-marker; border-radius: 50%;
 }
 .reveal .slides ul ul:not(.task-list):not([role=tablist]) > li:not(:has(> p:first-child))::before,
 .reveal .slides ul ul:not(.task-list):not([role=tablist]) > li > p:first-child::before {
@@ -127,9 +129,9 @@ $mermaid-font-family: $fb-font-sans;
 .reveal .slides ul ul ul:not(.task-list):not([role=tablist]) > li:not(:has(> p:first-child))::before,
 .reveal .slides ul ul ul:not(.task-list):not([role=tablist]) > li > p:first-child::before {
   width: .4em; height: .4em; margin-left: -.75em; border-radius: 50%;
-  background: transparent; border: .07em solid $fb-accent-bright;
+  background: transparent; border: .07em solid $fb-list-marker;
 }
-.reveal ol > li::marker { font-weight: $fb-bold; }
+.reveal ol > li::marker { font-weight: $fb-bold; color: $fb-list-number; }
 .reveal strong { color: $fb-text; }
 .reveal .slides :is(strong, b, th, dt) { font-weight: $fb-bold; }
 .reveal em { color: $fb-text-2; }

@@ -98,7 +98,7 @@ Import motywu udostępnia nazwy kolorów. **Nazwy `blue`, `green`, `red`, `orang
 
 | Nazwa | Do czego |
 |---|---|
-| `ink`, `ink-2`, `muted` | tekst, tekst drugorzędny, szary opis |
+| `ink`, `ink-2`, `muted`, `subtle` | tekst, tekst drugorzędny, szary opis, znaczniki list |
 | `bg`, `surface`, `surface-2`, `border` | tło slajdu, tło pudełek, tło nagłówka tabeli, linie |
 | `blue`, `green`, `yellow`, `orange`, `red`, `purple`, `fox` | tekst w kolorze akcentu (kontrast ≥ 4.5:1) |
 | `blue-bright`, `green-bright`, `yellow-bright`, `orange-bright`, `red-bright`, `fox-bright` | linie, strzałki, punkty, krawędzie (nie tekst) |
@@ -107,7 +107,7 @@ Import motywu udostępnia nazwy kolorów. **Nazwy `blue`, `green`, `red`, `orang
 Zasady:
 
 1. **Nigdy nie wpisuj kolorów szesnastkowo** (`rgb("#88C0D0")` i podobne). Pastelowe kolory Nord mają na jasnym tle kontrast poniżej 2:1. Używaj nazw z tabeli.
-2. **Kolor niesie znaczenie, strukturę tworzy typografia.** Pudełko oznacza zawartość z rolą (callout, środowisko). Nagłówki `===` i `====` to sama typografia; nie otaczaj ich ramkami.
+2. **Kolor niesie znaczenie, strukturę tworzy typografia.** Pudełko oznacza zawartość z rolą (callout, środowisko). Nagłówki `===` i `====` to sama typografia; nie otaczaj ich ramkami. Znaczniki list są szare z tego samego powodu: to struktura, nie znaczenie.
 3. Znaczenia trzymaj w całym wykładzie: niebieski to definicja i informacja, pomarańczowy to twierdzenie, zielony to przykład i dobra praktyka, czerwony to atak, błąd lub zagrożenie, brązowy (`yellow`) to ostrzeżenie. Foxberry to kolor marki (tytuł, rozdziały); w treści używaj go oszczędnie.
 4. Na jednym slajdzie najwyżej 2–3 akcenty.
 5. Nie przekazuj informacji **wyłącznie** kolorem. Dodaj słowo, etykietę albo kształt.

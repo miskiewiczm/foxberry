@@ -10,6 +10,7 @@
 #let ink = rgb("#2E3440")
 #let ink-2 = rgb("#3B4252")
 #let muted = rgb("#6A7488")
+#let subtle = rgb("#8E97A8") // list bullets; the palette's dim gray (line numbers, hints)
 #let blue = rgb("#5374B3")
 #let blue-bright = rgb("#658ACD")
 #let green = rgb("#4E8044")
@@ -171,10 +172,11 @@
   set text(font: sans, stretch: 75%, size: base, fill: ink, lang: lang, hyphenate: false)
   set par(leading: .69em, spacing: 1.4em, justify: true,
     justification-limits: (spacing: (min: 75%, max: 130%), tracking: (min: -.008em, max: .012em)))
-  // .9em between items: a little more than the .69em between lines, so wrapped items stay apart
+  // .9em between items: a little more than the .69em between lines, so wrapped items stay apart.
+  // Markers are gray: they are structure, and color means a role. Numbers are text, so darker.
   set list(indent: .15em, body-indent: .5em, spacing: .9em,
-    marker: (list-dot(fill: blue-bright), list-dot(stroke: 1.2pt + blue-bright)))
-  set enum(indent: 0em, body-indent: .35em, spacing: .9em, numbering: n => text(blue, weight: 600, [#n.]))
+    marker: (list-dot(fill: subtle), list-dot(stroke: 1.2pt + subtle)))
+  set enum(indent: 0em, body-indent: .35em, spacing: .9em, numbering: n => text(muted, weight: 600, [#n.]))
   set strong(delta: 0)
   show strong: set text(weight: 600)
   show heading: set text(weight: 600)
