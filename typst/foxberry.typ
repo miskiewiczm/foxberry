@@ -71,25 +71,34 @@
 )
 #let thm-name(kind) = context thm-names.at(text.lang, default: thm-names.en).at(kind)
 
+// Math environments are content, not comments, so they carry no color: color belongs to the
+// callouts, and an orange theorem next to an orange caution suggests a link that is not there.
+// The kind shows in the word, theorems (lemmas, corollaries) are set in italics, and the box is
+// narrower than the paragraph, like displayed math; callouts keep the full width and the line.
+#let math-indent = 1.6em
+#let math-inset = .7em
+
 // title: shown in parentheses, e.g. definition(title: [group])[…]; numbered: false drops the number;
 // label: <thm-name> makes the block a target for thm-ref(<thm-name>)
-#let mathblock(kind, color, bright, title: none, numbered: true, label: none, body) = {
+#let mathblock(kind, title: none, numbered: true, label: none, body) = {
   let c = if numbered { thm-counters.at(kind) } else { none }
   if c != none { c.step() }
   if label != none [#metadata(kind)#label]
-  block(
-    width: 100%, above: 1.15em, below: 1.15em, breakable: false,
-    fill: surface, stroke: (left: 4.5pt + bright), inset: (x: .7em, y: .6em),
+  block(width: 100%, above: 1.15em, below: 1.15em, breakable: false, pad(x: math-indent, block(
+    width: 100%, fill: surface, inset: (x: math-inset, y: .55em),
     text(.9em, {
       set par(leading: .72em)
-      block(below: .75em, text(color, weight: 600, {
+      // run-in title, as in amsthm: "Theorem 2 (Regev). Let …"
+      text(weight: 600, {
         thm-name(kind)
         if c != none { [ #context c.display()] }
         if title != none { [ (#title)] }
-      }))
-      body
+        [.]
+      })
+      h(.4em)
+      if kind in ("theorem", "lemma", "corollary") { emph(body) } else { body }
     }),
-  )
+  )))
 }
 // reference to a labelled environment, linked to the block: "Theorem 2", or "2" with name: false
 // (Polish declines the noun, so "na mocy twierdzenia #thm-ref(<thm-x>, name: false)")
@@ -98,24 +107,23 @@
   let n = thm-counters.at(m.value).at(m.location()).first()
   link(m.location(), if name [#thm-name(m.value) #n] else [#n])
 }
-#let definition = mathblock.with("definition", blue, blue-bright)
-// orange, not foxberry: foxberry sits too close to red (important) and read as a warning
-#let theorem = mathblock.with("theorem", orange, orange-bright)
-#let lemma = mathblock.with("lemma", orange, orange-bright)
-#let corollary = mathblock.with("corollary", orange, orange-bright)
-#let example = mathblock.with("example", green, green-bright)
-#let remark = mathblock.with("remark", ink-2, border)
+#let definition = mathblock.with("definition")
+#let theorem = mathblock.with("theorem")
+#let lemma = mathblock.with("lemma")
+#let corollary = mathblock.with("corollary")
+#let example = mathblock.with("example")
+#let remark = mathblock.with("remark")
 
-// proof: no fill, a thin rule continuing the theorem, a square at the end of the last line
-#let proof(title: none, body) = block(
-  width: 100%, above: .6em, below: 1.15em, stroke: (left: 1.5pt + border), inset: (left: .7em + 3pt, y: .2em),
-  text(.9em, {
+// proof: no box, as in amsthm; the text lines up with the text of the environment above,
+// "Proof." in gray italics at the start and a square at the end of the last line
+#let proof(title: none, body) = block(width: 100%, above: .7em, below: 1.15em,
+  pad(x: math-indent + math-inset, text(.9em, {
     set par(leading: .72em)
-    text(muted, weight: 600, { thm-name("proof"); if title != none [ (#title)]; [.] })
+    text(muted, style: "italic", { thm-name("proof"); if title != none [ (#title)]; [.] })
     h(.4em)
     body
     [#h(1fr)#box(width: .5em, height: .5em, fill: muted)]
-  }),
+  })),
 )
 
 // ── Slides ───────────────────────────────────────────────────────────────

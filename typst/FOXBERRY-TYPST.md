@@ -88,6 +88,7 @@ Treść slajdu.
 
 - Twierdzenie, lemat i wniosek mają **wspólną numerację** (jak w LaTeX-u z amsthm). Definicje i przykłady mają osobne liczniki. `numbered: false` wyłącza numer.
 - Liczniki nie przyrastają przy krokach `#pause`.
+- **Środowiska nie mają koloru.** To szare pudełko, węższe od akapitu, z tytułem w pierwszym wierszu („**Twierdzenie 1 (Regev).**”); twierdzenia, lematy i wnioski są kursywą, a dowód nie ma pudełka. Nie koloruj ich i nie zamieniaj na callouty: kolory należą do calloutów (komentarzy), a kolorowe twierdzenie obok calloutu w tym samym kolorze sugeruje związek, którego nie ma.
 - Odsyłacz: nadaj środowisku `label: <thm-regev>`, a w tekście napisz `#thm-ref(<thm-regev>)`. Wynik: „Twierdzenie 2” jako link.
 - **Polska odmiana:** `#thm-ref(<x>)` daje zawsze mianownik. W zdaniu odmieniaj rzeczownik sam i bierz tylko numer: `na mocy twierdzenia #thm-ref(<thm-regev>, name: false)`.
 - Wzory: `$…$` w linii, `$ … $` (ze spacjami) jako osobny wiersz. Wzory są fioletowe; tak ma być.
@@ -108,7 +109,7 @@ Zasady:
 
 1. **Nigdy nie wpisuj kolorów szesnastkowo** (`rgb("#88C0D0")` i podobne). Pastelowe kolory Nord mają na jasnym tle kontrast poniżej 2:1. Używaj nazw z tabeli.
 2. **Kolor niesie znaczenie, strukturę tworzy typografia.** Pudełko oznacza zawartość z rolą (callout, środowisko). Nagłówki `===` i `====` to sama typografia; nie otaczaj ich ramkami. Znaczniki list są szare z tego samego powodu: to struktura, nie znaczenie.
-3. Znaczenia trzymaj w całym wykładzie: niebieski to definicja i informacja, pomarańczowy to twierdzenie, zielony to przykład i dobra praktyka, czerwony to atak, błąd lub zagrożenie, brązowy (`yellow`) to ostrzeżenie. Foxberry to kolor marki (tytuł, rozdziały); w treści używaj go oszczędnie.
+3. Znaczenia trzymaj w całym wykładzie: niebieski to informacja, zielony to dobra praktyka, czerwony to atak, błąd lub zagrożenie, brązowy (`yellow`) to ostrzeżenie. Foxberry to kolor marki (tytuł, rozdziały); w treści używaj go oszczędnie.
 4. Na jednym slajdzie najwyżej 2–3 akcenty.
 5. Nie przekazuj informacji **wyłącznie** kolorem. Dodaj słowo, etykietę albo kształt.
 

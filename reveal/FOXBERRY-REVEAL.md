@@ -51,7 +51,7 @@ Reguły:
    - fioletowy: wzór
    - teal (frost): cytat
    - niebieski: informacja, nawigacja
-5. Środowiska matematyczne mają stałe kolory, takie same jak w motywie Typst: definicja niebieska, twierdzenie, lemat i wniosek pomarańczowe, przykład i ćwiczenie zielone, uwaga szara (sekcja 7).
+5. **Środowiska matematyczne nie mają koloru** (sekcja 7). Kolory należą do calloutów, czyli komentarzy do słuchacza; pomarańczowe twierdzenie obok pomarańczowego `caution` sugerowałoby związek, którego nie ma.
 6. Nie przekazuj informacji **wyłącznie** kolorem. Dodaj słowo, ikonę albo etykietę, bo część odbiorców nie rozróżnia czerwieni i zieleni.
 7. Pogrubienie (`**…**`) ma wagę `$fb-bold` (600, SemiBold), tak jak nagłówki i stopka, i zostaje w kolorze tekstu, nie w kolorze akcentu. Akcentem wyróżniaj oszczędnie: `[…]{.fb-red}`. Wagę kodu w blokach ustawia `$fb-code-weight` (500, Medium); kod w linii ma wagę otaczającego tekstu, ale w pogrubieniu zostaje przy 400, więc `**` wokół kodu nic nie zmienia.
 
@@ -146,7 +146,7 @@ Klasa `.bar-X` zmienia kolor ramki lub paska dowolnego bloku (np. `.concept-card
 - Zmienne: `$fb-font-sans` (Fira Sans Condensed → Fira Sans → Inter → systemowy) i `$fb-font-mono` (**Iosevka SS04** → Iosevka SS02 → Iosevka → JetBrains Mono → Menlo).
 - Iosevka jest wąska, więc w bloku kodu mieści się więcej znaków w linii. Nie zmniejszaj kodu poniżej 0.7em.
 - Fonty są lokalne, nie osadzone. Iosevka ma licencję SIL OFL, więc wolno ją dołączyć do prezentacji jako webfont (`@font-face` w `wyklad.scss`), gdy wykład ma działać na obcym komputerze.
-- Rozmiar bazowy: 30 px. Rozdział (`#`) jest w kolorze foxberry (`$fb-chapter`), tytuł slajdu (`##`) ciemny (`$fb-heading`) z jasną linią foxberry (`$fb-heading-line`), `###` jest półgruby i o 10% większy od tekstu, bez koloru, linii i tła, a `####` to szary półgruby wiersz. Nagłówek `###` nie dostaje koloru, bo kolor oznacza rolę (niebieski: linki, listy, callouty *note*). Kod w linii jest zielony z natury i nie oznacza „zabezpieczenia”.
+- Rozmiar bazowy: 30 px. Rozdział (`#`) jest w kolorze foxberry (`$fb-chapter`), tytuł slajdu (`##`) ciemny (`$fb-heading`) z jasną linią foxberry (`$fb-heading-line`), `###` jest półgruby i o 10% większy od tekstu, bez koloru, linii i tła, a `####` to szary półgruby wiersz. Nagłówek `###` nie dostaje koloru, bo kolor oznacza rolę (niebieski: linki, callouty *note*); z tego samego powodu znaczniki list są szare (`$fb-list-marker`). Kod w linii jest zielony z natury i nie oznacza „zabezpieczenia”.
 - **Nagłówki to typografia, nie pudełka.** Pudełko oznacza zawartość z rolą (callout, środowisko matematyczne), więc `###` i `####` nie mają tła ani krawędzi. Kolor niesie znaczenie, strukturę tworzy typografia.
 
 ### Środowiska matematyczne
@@ -171,11 +171,13 @@ Rozwiązanie LWE jest co najmniej tak trudne jak …
 
 | Środowisko | Prefiks | Wygląd |
 |---|---|---|
-| definicja | `#def-` | blok z niebieską krawędzią |
-| twierdzenie, lemat, wniosek | `#thm-`, `#lem-`, `#cor-` | blok z pomarańczową krawędzią |
-| przykład, ćwiczenie | `#exm-`, `#exr-` | blok z zieloną krawędzią |
-| uwaga | `.remark` | blok z szarą krawędzią |
-| dowód | `.proof` | bez tła, cienka linia jak przedłużenie twierdzenia, kwadrat na końcu |
+| definicja | `#def-` | szare pudełko, treść prostym krojem |
+| twierdzenie, lemat, wniosek | `#thm-`, `#lem-`, `#cor-` | szare pudełko, treść kursywą |
+| przykład, ćwiczenie | `#exm-`, `#exr-` | szare pudełko, treść prostym krojem |
+| uwaga | `.remark` | szare pudełko, treść prostym krojem, bez numeru |
+| dowód | `.proof` | bez pudełka, „*Dowód.*” na szaro, kwadrat na końcu |
+
+Pudełka środowisk są węższe od akapitu o `$fb-math-indent` (1,6em) z każdej strony, jak wzór wystawiony, i nie mają linii ani koloru. Tytuł („**Twierdzenie 1 (Regev).**”) stoi w pierwszym wierszu, jak w amsthm. Callouty zostają na pełną szerokość z kolorową linią: szerokość odróżnia treść od komentarza.
 
 Tytuł środowiska to nagłówek `##` wewnątrz bloku, pokazany w nawiasie po numerze. Quarto numeruje każde środowisko osobno (Twierdzenie 1, Lemat 1), a motyw Typst prowadzi wspólną numerację twierdzeń, lematów i wniosków. Po polsku Quarto nazywa uwagę „Komentarz”; zmienisz to w nagłówku dokumentu: `language: { environment-remark-title: "Uwaga" }`.
 

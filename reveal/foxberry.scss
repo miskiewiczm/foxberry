@@ -62,6 +62,7 @@ $fb-heading-line: mix($fb-brand-bright, $fb-fox-badge) !default;  // line under 
 $fb-quote: $fb-frost-bright !default;    // bar of block quotes
 $fb-math: $fb-purple !default;           // formulas; set to $fb-text (#2E3440) for plain ones
 $fb-band-mix: 45% !default;  // how much badge color goes into band backgrounds
+$fb-math-indent: 1.6em !default;  // math environments are this much narrower on each side
 
 // Typography (local fonts, with fallbacks)
 $fb-font-sans: "Fira Sans Condensed", "Fira Sans", "Inter", "Helvetica Neue", Arial, sans-serif !default;
@@ -241,44 +242,32 @@ $mermaid-font-family: $fb-font-sans;
 }
 
 // ── Math environments: Quarto's #def-, #thm-, #lem-, #cor-, #exm- and .proof, .remark
-// The same box as a callout; the kind shows in the bar and the title, which gets a line of its own.
-.reveal .slides div.theorem {
-  background: $fb-surface; border-left: 6px solid $fb-orange-bright; padding: .45em .6em;
-  margin: .7em 0; font-size: .9em;
-  > p:first-child > .theorem-title { display: block; margin-bottom: .35em; }
-  .theorem-title, .theorem-title strong { color: $fb-orange; font-weight: $fb-bold; }
+// Content, not comments, so no color: an orange theorem next to an orange caution suggests a link
+// that is not there. The kind shows in the word, theorems are in italics, and the box is narrower
+// than the paragraph, like displayed math; callouts keep the full width and the colored line.
+// Quarto already puts the title in the first paragraph, run-in as in amsthm.
+.reveal .slides div.theorem, .reveal .slides div.proof.remark {
+  background: $fb-surface; padding: .45em .7em; margin: .7em $fb-math-indent; font-size: .9em;
+  .theorem-title, .theorem-title strong, .proof-title, .proof-title em { color: $fb-text; font-weight: $fb-bold; font-style: normal; }
+  .theorem-title, .proof-title { margin-right: .3em; }
   > :first-child { margin-top: 0; }
   > :last-child { margin-bottom: 0; }
   :not(pre) > code { background: $fb-bg; }
 }
-@each $kind, $color, $bright in
-  (definition, $fb-blue, $fb-blue-bright),
-  (example, $fb-green, $fb-green-bright),
-  (exercise, $fb-green, $fb-green-bright) {
-  .reveal .slides div.theorem.#{$kind} {
-    border-left-color: $bright;
-    .theorem-title, .theorem-title strong { color: $color; }
-  }
-}
-// proof: no box, a thin line continuing the theorem above, a square at the end
+// Quarto gives every environment the class theorem (a definition is div.theorem.definition),
+// so the statements in italics are the ones that are not definitions or examples
+.reveal .slides div.theorem:not(.definition, .example, .exercise) { font-style: italic; }
+// Quarto writes "Theorem 1 (Regev)" without the period that amsthm and the Typst theme put there
+.reveal .slides div.theorem .theorem-title > strong::after { content: "."; }
+// proof: no box, the text lines up with the environment above; "Proof." in gray italics, a square at the end
 .reveal .slides div.proof:not(.remark) {
-  border-left: 2px solid $fb-border; padding: .1em 0 .1em calc(.6em + 4px);
-  margin: -.3em 0 .7em; font-size: .9em;
+  margin: -.2em calc(#{$fb-math-indent} + .7em) .7em; font-size: .9em;
   > :last-child { margin-bottom: 0; }
   > :last-child::after {
     content: ""; display: inline-block; width: .5em; height: .5em; background: $fb-muted;
     margin-left: .6em; vertical-align: baseline; float: right; margin-top: .45em;
   }
-}
-.reveal .slides div.proof .proof-title, .reveal .slides div.proof .proof-title em {
-  color: $fb-muted; font-style: normal; font-weight: $fb-bold;
-}
-// remark: a neutral box
-.reveal .slides div.proof.remark {
-  background: $fb-surface; border-left: 6px solid $fb-border; padding: .45em .6em; margin: .7em 0; font-size: .9em;
-  > p:first-child > .proof-title { display: block; margin-bottom: .35em; }
-  .proof-title, .proof-title em { color: $fb-text-2; }
-  > :last-child { margin-bottom: 0; }
+  .proof-title, .proof-title em { color: $fb-muted; font-style: italic; font-weight: normal; }
 }
 
 .reveal .panel-tabset > ul { font-size: .765em; }

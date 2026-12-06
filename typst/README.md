@@ -81,7 +81,7 @@ On Linux the folder is `~/.local/share/typst/packages/local/foxberry`. Then `#im
 
 Theorem, lemma and corollary share one counter (as in LaTeX with amsthm); definitions and examples have their own. The counters do not advance on `#pause` steps.
 
-Color rule: **color carries meaning, typography carries structure.** Boxes are for content with a role (callouts, math). Level 3 and 4 headings stay plain type: `===` is semibold at 110% of the body text, `====` a gray semibold run-up line.
+Color rule: **color carries meaning, typography carries structure.** Boxes are for content with a role (callouts, math). Level 3 and 4 headings stay plain type: `===` is semibold at 110% of the body text, `====` a gray semibold run-up line. Math environments carry no color either: a gray box narrower than the paragraph, a run-in title as in amsthm, theorems in italics; callouts keep the full width and the colored line, so width tells content from comment.
 
 ## From Quarto
 
