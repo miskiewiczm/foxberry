@@ -146,7 +146,7 @@ Klasa `.bar-X` zmienia kolor ramki lub paska dowolnego bloku (np. `.concept-card
 - Zmienne: `$fb-font-sans` (Fira Sans Condensed → Fira Sans → Inter → systemowy) i `$fb-font-mono` (**Iosevka SS04** → Iosevka SS02 → Iosevka → JetBrains Mono → Menlo).
 - Iosevka jest wąska, więc w bloku kodu mieści się więcej znaków w linii. Nie zmniejszaj kodu poniżej 0.7em.
 - Fonty są lokalne, nie osadzone. Iosevka ma licencję SIL OFL, więc wolno ją dołączyć do prezentacji jako webfont (`@font-face` w `wyklad.scss`), gdy wykład ma działać na obcym komputerze.
-- Rozmiar bazowy: 30 px. Rozdział (`#`) jest w kolorze foxberry (`$fb-chapter`), tytuł slajdu (`##`) ciemny (`$fb-heading`) z jasną linią foxberry (`$fb-heading-line`), `###` to etykieta: wersaliki, rozstrzelenie, zwykła (nieściśnięta) Fira Sans (`$fb-font-label`), a `####` to szary półgruby wiersz. Kod w linii jest zielony z natury i nie oznacza „zabezpieczenia”.
+- Rozmiar bazowy: 30 px. Rozdział (`#`) jest w kolorze foxberry (`$fb-chapter`), tytuł slajdu (`##`) ciemny (`$fb-heading`) z jasną linią foxberry (`$fb-heading-line`), `###` jest półgruby i o 10% większy od tekstu, bez koloru, linii i tła, a `####` to szary półgruby wiersz. Nagłówek `###` nie dostaje koloru, bo kolor oznacza rolę (niebieski: linki, listy, callouty *note*). Kod w linii jest zielony z natury i nie oznacza „zabezpieczenia”.
 - **Nagłówki to typografia, nie pudełka.** Pudełko oznacza zawartość z rolą (callout, środowisko matematyczne), więc `###` i `####` nie mają tła ani krawędzi. Kolor niesie znaczenie, strukturę tworzy typografia.
 
 ### Środowiska matematyczne

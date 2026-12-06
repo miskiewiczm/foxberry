@@ -15,10 +15,9 @@ A slide theme for [Typst](https://typst.app) built on [Touying](https://touying-
 
 ## Fonts
 
-Fonts are not distributed with Foxberry. Install these (the Google Fonts releases, `.ttf`; with Homebrew: `font-fira-sans`, `font-fira-sans-condensed`, `font-iosevka-ss04`; Fira Math from its GitHub releases):
+Fonts are not distributed with Foxberry. Install these (the Google Fonts releases, `.ttf`; with Homebrew: `font-fira-sans-condensed`, `font-iosevka-ss04`; Fira Math from its GitHub releases):
 
 - Fira Sans Condensed: Regular, Italic, SemiBold, SemiBoldItalic (body text)
-- Fira Sans SemiBold (level 3 headings)
 - [Fira Math](https://github.com/firamath/firamath) Regular
 - [Iosevka](https://github.com/be5invis/Iosevka) SS04 (code)
 
@@ -82,7 +81,7 @@ On Linux the folder is `~/.local/share/typst/packages/local/foxberry`. Then `#im
 
 Theorem, lemma and corollary share one counter (as in LaTeX with amsthm); definitions and examples have their own. The counters do not advance on `#pause` steps.
 
-Color rule: **color carries meaning, typography carries structure.** Boxes are for content with a role (callouts, math). Level 3 and 4 headings stay plain type: `===` is a letter-spaced label in capitals, `====` a gray run-up line.
+Color rule: **color carries meaning, typography carries structure.** Boxes are for content with a role (callouts, math). Level 3 and 4 headings stay plain type: `===` is semibold at 110% of the body text, `====` a gray semibold run-up line.
 
 ## From Quarto
 

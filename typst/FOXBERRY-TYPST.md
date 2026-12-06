@@ -21,8 +21,8 @@ typst compile wyklad.typ
 typst watch   wyklad.typ   # przebudowa przy każdym zapisie
 ```
 
-- Motyw używa czcionek zainstalowanych w systemie: **Fira Sans Condensed** (Regular, Italic, SemiBold, SemiBoldItalic), **Fira Sans** SemiBold (nagłówki `===`), **Fira Math** i **Iosevka SS04**. Fira w wersji z Google Fonts (`.ttf`).
-- **Fira Sans Extra Condensed nie może być zainstalowana.** Jej pliki kursywy podają tę samą szerokość co Condensed i Typst bierze je do zwykłej kursywy. Gdy kursywa wygląda na zbyt wąską, sprawdź osadzone czcionki: `pdffonts wyklad.pdf` powinien pokazać tylko `FiraSansCondensed-*`, `FiraSans-SemiBold`, `FiraMath-Regular` i `Iosevka-SS04*`.
+- Motyw używa czcionek zainstalowanych w systemie: **Fira Sans Condensed** (Regular, Italic, SemiBold, SemiBoldItalic), **Fira Math** i **Iosevka SS04**. Fira w wersji z Google Fonts (`.ttf`).
+- **Fira Sans Extra Condensed nie może być zainstalowana.** Jej pliki kursywy podają tę samą szerokość co Condensed i Typst bierze je do zwykłej kursywy. Gdy kursywa wygląda na zbyt wąską, sprawdź osadzone czcionki: `pdffonts wyklad.pdf` powinien pokazać tylko `FiraSansCondensed-*`, `FiraMath-Regular` i `Iosevka-SS04*`.
 - Gdy wykład importuje plik z katalogu nadrzędnego (`../coś.typ`), dodaj `--root ..`.
 - **Ostrzeżenie `detecting slide content overflow at page N` to błąd do poprawienia**, nie informacja. Treść slajdu N wychodzi poza stronę. Przed oddaniem pracy kompilacja ma przejść bez żadnego ostrzeżenia.
 - Touying wykrywa tylko przepełnienie **w pionie**. Rysunek szerszy niż slajd wychodzi za prawy margines bez ostrzeżenia; to widać dopiero na podglądzie (sekcja 10). Tabeli z kolumnami `auto` to nie grozi: Typst zwęża kolumny i zawija tekst do szerokości akapitu. Przepełnić może tylko tabela ze stałymi szerokościami (`columns: (300pt, …)`) albo z długim wzorem lub kodem, których nie da się złamać.
@@ -57,7 +57,7 @@ Treść slajdu.
 - W `config-info` podawaj tylko pola, które mają treść. Puste pole (np. `author: []`) zatrzymuje kompilację błędem Touying; brakującego autora po prostu pomiń.
 - `=` zaczyna rozdział: osobny slajd z tytułem w kolorze foxberry i tekstem wprowadzenia. Numer rozdziału wpisuj w tytule („1. Kraty”). Nazwa rozdziału pokazuje się w pasku u dołu.
 - `==` zaczyna slajd. Tytuł slajdu ma linię foxberry.
-- `===` to etykieta wewnątrz slajdu (wersaliki, rozstrzelenie), `====` to szary półgruby wiersz. Używaj ich do podziału treści slajdu, nie do tytułów slajdów.
+- `===` to nagłówek wewnątrz slajdu (półgruby, o 10% większy od tekstu, bez koloru, linii i tła), `====` to szary półgruby wiersz. Nie koloruj nagłówków i nie zamykaj ich w pudełkach: kolor oznacza rolę, a pudełko treść. Używaj ich do podziału treści slajdu, nie do tytułów slajdów.
 - Slajd ma stałą wysokość 600 pt. Szerokość: 1067 pt (16:9) albo 960 pt (16:10).
 
 ## 4. Elementy

@@ -63,7 +63,6 @@ $fb-band-mix: 45% !default;  // how much badge color goes into band backgrounds
 
 // Typography (local fonts, with fallbacks)
 $fb-font-sans: "Fira Sans Condensed", "Fira Sans", "Inter", "Helvetica Neue", Arial, sans-serif !default;
-$fb-font-label: "Fira Sans", $fb-font-sans !default;  // h3: regular width, capitals
 $fb-font-mono: "Iosevka SS04", "Iosevka SS02", "Iosevka", "JetBrains Mono", Menlo, monospace !default;
 $fb-bold: 600 !default;  // headings, strong, table headers, footer; 700 is heavy in Fira Condensed
 $fb-code-weight: 500 !default;  // code blocks; the font needs this weight installed
@@ -107,7 +106,9 @@ $mermaid-font-family: $fb-font-sans;
 .reveal-viewport { background-color: $fb-bg; }
 .reveal .slides { text-align: left; }
 .reveal p, .reveal li { line-height: 1.38; }
-.reveal li { margin-bottom: .4em; }
+// Quarto puts .4em above each item (.reveal .slide ul li); .2em matches Typst: items .9em apart, lines .69em
+.reveal .slides .slide :is(ul, ol) li { margin-top: .2em; margin-bottom: 0; }
+.reveal .slides .slide :is(ul, ol) > li:first-child { margin-top: 0; }
 .reveal li::marker { color: $fb-accent-bright; }
 // Bullets are drawn, not typed: a ::marker sits on the baseline and cannot be moved, while
 // vertical-align: middle centers the box on the x-height of whatever font is in use.
@@ -139,10 +140,8 @@ $mermaid-font-family: $fb-font-sans;
   padding-bottom: .45em; margin-bottom: .8em; border-bottom: 4px solid $fb-heading-line;
 }
 // h3 and h4 are type, not boxes: boxes mean content (callouts, math environments)
-.reveal .slide h3 {
-  font-family: $fb-font-label; font-stretch: normal; font-size: 1em; color: $fb-text-2;
-  text-transform: uppercase; letter-spacing: .08em; margin: 1.1em 0 .5em;
-}
+// h3: semibold at 110%, nothing else; no color (color means a role), no rule, no box
+.reveal .slide h3 { font-size: 1.1em; color: $fb-text; margin: 1.1em 0 .25em; }
 .reveal .slide h4 { font-size: 1em; color: $fb-muted; margin: .8em 0 .35em; }
 .reveal .slide :is(h3, h4):first-child { margin-top: 0; }
 .reveal .slide h5, .reveal .slide h6 { font-size: .8em; color: $fb-muted; margin: 0 0 .4em; }

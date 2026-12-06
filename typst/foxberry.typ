@@ -171,18 +171,20 @@
   set text(font: sans, stretch: 75%, size: base, fill: ink, lang: lang, hyphenate: false)
   set par(leading: .69em, spacing: 1.4em, justify: true,
     justification-limits: (spacing: (min: 75%, max: 130%), tracking: (min: -.008em, max: .012em)))
-  set list(indent: .15em, body-indent: .5em, spacing: 1.13em,
+  // .9em between items: a little more than the .69em between lines, so wrapped items stay apart
+  set list(indent: .15em, body-indent: .5em, spacing: .9em,
     marker: (list-dot(fill: blue-bright), list-dot(stroke: 1.2pt + blue-bright)))
-  set enum(indent: 0em, body-indent: .35em, spacing: 1.13em, numbering: n => text(blue, weight: 600, [#n.]))
+  set enum(indent: 0em, body-indent: .35em, spacing: .9em, numbering: n => text(blue, weight: 600, [#n.]))
   set strong(delta: 0)
   show strong: set text(weight: 600)
   show heading: set text(weight: 600)
   show heading: set par(justify: false)
   show link: set text(blue)
   // headings are typography, not boxes (boxes mean content: callouts and math)
-  // ###: a label in regular-width Fira Sans, capitals, letter-spaced
-  show heading.where(level: 3): it => block(above: 1.4em, below: .7em,
-    text(1em, ink-2, weight: 600, stretch: 100%, tracking: .08em, upper(it.body)))
+  // ###: semibold at 110%, nothing else. No color (color means a role), no rule and no box
+  // (boxes mean content). The gap below equals the gap between list items, so the heading
+  // does not stick to the first item.
+  show heading.where(level: 3): it => block(above: 1.4em, below: .9em, text(1.1em, ink, weight: 600, it.body))
   // ####: Condensed like the body text, gray semibold
   show heading.where(level: 4): it => block(above: 1em, below: .5em, text(1em, muted, weight: 600, it.body))
 
