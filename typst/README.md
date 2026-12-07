@@ -2,7 +2,7 @@
 
 A slide theme for [Typst](https://typst.app) built on [Touying](https://touying-typ.github.io) 0.8: the Foxberry palette, Fira Sans Condensed, math environments and a Pandoc route from Quarto.
 
-![The same slides in Reveal.js (left) and Typst (right)](../docs/img/slides.png)
+![Slides from example.typ: title, section, headings and callouts, cards and a table, math environments, figures side by side](../docs/img/typst.png)
 
 | File | What it is |
 |---|---|
@@ -15,10 +15,9 @@ A slide theme for [Typst](https://typst.app) built on [Touying](https://touying-
 
 ## Fonts
 
-Fonts are not distributed with Foxberry. Install these (the Google Fonts releases, `.ttf`; with Homebrew: `font-fira-sans`, `font-fira-sans-condensed`, `font-iosevka-ss04`; Fira Math from its GitHub releases):
+Fonts are not distributed with Foxberry. Install these (the Google Fonts releases, `.ttf`; with Homebrew: `font-fira-sans-condensed`, `font-iosevka-ss04`; Fira Math from its GitHub releases):
 
 - Fira Sans Condensed: Regular, Italic, SemiBold, SemiBoldItalic (body text)
-- Fira Sans SemiBold (level 3 headings)
 - [Fira Math](https://github.com/firamath/firamath) Regular
 - [Iosevka](https://github.com/be5invis/Iosevka) SS04 (code)
 
@@ -73,16 +72,19 @@ On Linux the folder is `~/.local/share/typst/packages/local/foxberry`. Then `#im
 |---|---|
 | `note`, `tip`, `warning`, `caution`, `important` | callouts: `#note([Title])[text]`, title may be `none` |
 | `takeaway[…]` | the one sentence to remember, at the end of a slide |
-| `cards([…], […], …)` | side-by-side cards; a `*bold*` first line is the card title |
+| `badge(tone: none)[…]` | inline label at the paragraph size, semibold, rounded 3pt; `tone: "green"` and the other accent names pick the badge background |
+| `cards([…], […], …)` | side-by-side cards with blue bars; a `*bold*` first line is the card title; `tones: ("pro", "con")` colors the bars green and red |
 | `source[…]` | small gray source line |
 | `figure-full(image(…))` | a figure that fills the free height of the slide |
+| `screenshot(image(…))` | a screenshot or photo: thin frame, rounded corners, no margin |
+| `figure-panel(…)` | a gray panel behind a figure, for figures side by side |
 | `definition`, `theorem`, `lemma`, `corollary`, `example`, `remark` | math environments; `title:`, `label:` and `numbered: false` optional |
 | `thm-ref(<label>)` | reference to an environment: “Theorem 2”, or just “2” with `name: false` |
 | `proof[…]` | proof, ends with a square |
 
 Theorem, lemma and corollary share one counter (as in LaTeX with amsthm); definitions and examples have their own. The counters do not advance on `#pause` steps.
 
-Color rule: **color carries meaning, typography carries structure.** Boxes are for content with a role (callouts, math). Level 3 and 4 headings stay plain type: `===` is a letter-spaced label in capitals, `====` a gray run-up line.
+Color rule: **color carries meaning, typography carries structure.** Boxes are for content with a role (callouts, math). Level 3 and 4 headings stay plain type: `===` is semibold at 110% of the body text, `====` a gray semibold run-up line. Math environments carry no color either: a gray box narrower than the paragraph, a run-in title as in amsthm, theorems in italics; callouts keep the full width and the colored line, so width tells content from comment.
 
 ## From Quarto
 

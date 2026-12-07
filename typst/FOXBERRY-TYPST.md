@@ -21,8 +21,8 @@ typst compile wyklad.typ
 typst watch   wyklad.typ   # przebudowa przy każdym zapisie
 ```
 
-- Motyw używa czcionek zainstalowanych w systemie: **Fira Sans Condensed** (Regular, Italic, SemiBold, SemiBoldItalic), **Fira Sans** SemiBold (nagłówki `===`), **Fira Math** i **Iosevka SS04**. Fira w wersji z Google Fonts (`.ttf`).
-- **Fira Sans Extra Condensed nie może być zainstalowana.** Jej pliki kursywy podają tę samą szerokość co Condensed i Typst bierze je do zwykłej kursywy. Gdy kursywa wygląda na zbyt wąską, sprawdź osadzone czcionki: `pdffonts wyklad.pdf` powinien pokazać tylko `FiraSansCondensed-*`, `FiraSans-SemiBold`, `FiraMath-Regular` i `Iosevka-SS04*`.
+- Motyw używa czcionek zainstalowanych w systemie: **Fira Sans Condensed** (Regular, Italic, SemiBold, SemiBoldItalic), **Fira Math** i **Iosevka SS04**. Fira w wersji z Google Fonts (`.ttf`).
+- **Fira Sans Extra Condensed nie może być zainstalowana.** Jej pliki kursywy podają tę samą szerokość co Condensed i Typst bierze je do zwykłej kursywy. Gdy kursywa wygląda na zbyt wąską, sprawdź osadzone czcionki: `pdffonts wyklad.pdf` powinien pokazać tylko `FiraSansCondensed-*`, `FiraMath-Regular` i `Iosevka-SS04*`.
 - Gdy wykład importuje plik z katalogu nadrzędnego (`../coś.typ`), dodaj `--root ..`.
 - **Ostrzeżenie `detecting slide content overflow at page N` to błąd do poprawienia**, nie informacja. Treść slajdu N wychodzi poza stronę. Przed oddaniem pracy kompilacja ma przejść bez żadnego ostrzeżenia.
 - Touying wykrywa tylko przepełnienie **w pionie**. Rysunek szerszy niż slajd wychodzi za prawy margines bez ostrzeżenia; to widać dopiero na podglądzie (sekcja 10). Tabeli z kolumnami `auto` to nie grozi: Typst zwęża kolumny i zawija tekst do szerokości akapitu. Przepełnić może tylko tabela ze stałymi szerokościami (`columns: (300pt, …)`) albo z długim wzorem lub kodem, których nie da się złamać.
@@ -57,7 +57,7 @@ Treść slajdu.
 - W `config-info` podawaj tylko pola, które mają treść. Puste pole (np. `author: []`) zatrzymuje kompilację błędem Touying; brakującego autora po prostu pomiń.
 - `=` zaczyna rozdział: osobny slajd z tytułem w kolorze foxberry i tekstem wprowadzenia. Numer rozdziału wpisuj w tytule („1. Kraty”). Nazwa rozdziału pokazuje się w pasku u dołu.
 - `==` zaczyna slajd. Tytuł slajdu ma linię foxberry.
-- `===` to etykieta wewnątrz slajdu (wersaliki, rozstrzelenie), `====` to szary półgruby wiersz. Używaj ich do podziału treści slajdu, nie do tytułów slajdów.
+- `===` to nagłówek wewnątrz slajdu (półgruby, o 10% większy od tekstu, bez koloru, linii i tła), `====` to szary półgruby wiersz. Nie koloruj nagłówków i nie zamykaj ich w pudełkach: kolor oznacza rolę, a pudełko treść. Używaj ich do podziału treści slajdu, nie do tytułów slajdów.
 - Slajd ma stałą wysokość 600 pt. Szerokość: 1067 pt (16:9) albo 960 pt (16:10).
 
 ## 4. Elementy
@@ -75,9 +75,13 @@ Treść slajdu.
 | `caution` | ryzyko, ograniczenie | `#caution([Tytuł])[…]` |
 | `important` | zagrożenie, atak, rzecz krytyczna | `#important([Tytuł])[…]` |
 | `takeaway` | jedno zdanie do zapamiętania, na końcu slajdu | `#takeaway[…]` |
-| `cards` | 2–3 równoległe pojęcia obok siebie | `#cards([*Tytuł*\ treść], [*Tytuł*\ treść])` |
+| `cards` | 2–3 równoległe pojęcia, warianty, opcje obok siebie (wszystkie paski niebieskie) | `#cards([*Tytuł* treść], [*Tytuł* treść])` |
+| `cards(tones:)` | za i przeciw: zielony pasek „za”, czerwony „przeciw” | `#cards(tones: ("pro", "con"), [*Za* …], [*Przeciw* …])` |
+| `badge` | etykieta w linii tekstu: status, wersja, norma | `#badge[beta]`, `#badge(tone: "green")[FIDO2]`; `tone`: `blue`, `green`, `yellow`, `orange`, `red`, `purple`, `fox` |
 | `source` | źródło, przypis bibliograficzny, na dole slajdu | `#source[…]` |
 | `figure-full` | rysunek na całą wolną wysokość slajdu | `#figure-full(image("x.svg"))` |
+| `screenshot` | zrzut ekranu albo zdjęcie z białym tłem: cienka ramka i zaokrąglenie, bez marginesu | `#screenshot(image("login.png", width: 80%))` |
+| `figure-panel` | szare tło pod rysunkiem, gdy kilka rysunków stoi obok siebie | `#grid(columns: (1fr, 1fr), gutter: 1em, figure-panel(cetz.canvas(…)), figure-panel(cetz.canvas(…)))` |
 | tabela | zestawienie | zwykłe `#table(columns: …, table.header(…), …)`; motyw nadaje styl (85% tekstu). Domyślnie kolumny `auto` (`columns: 3`): tabela ma szerokość treści i jest wyśrodkowana. Kolumny `fr` (`columns: (1fr, 1.4fr)`) rozciągają ją na szerokość akapitu; tylko gdy w komórkach są zdania, które muszą się zawijać. Za wysoką tabelę zmniejsz punktowo: `#text(.8em, table(…))` |
 
 - Na jednym slajdzie **najwyżej dwa pudełka** (callout, środowisko, takeaway). Więcej pudełek to już kakofonia; podziel slajd.
@@ -88,6 +92,7 @@ Treść slajdu.
 
 - Twierdzenie, lemat i wniosek mają **wspólną numerację** (jak w LaTeX-u z amsthm). Definicje i przykłady mają osobne liczniki. `numbered: false` wyłącza numer.
 - Liczniki nie przyrastają przy krokach `#pause`.
+- **Środowiska nie mają koloru.** To szare pudełko, węższe od akapitu, z tekstem w rozmiarze akapitu (to treść, nie komentarz) i z tytułem w pierwszym wierszu („**Twierdzenie 1 (Regev).**”); twierdzenia, lematy i wnioski są kursywą, a dowód nie ma pudełka. Nie koloruj ich i nie zamieniaj na callouty: kolory należą do calloutów (komentarzy), a kolorowe twierdzenie obok calloutu w tym samym kolorze sugeruje związek, którego nie ma.
 - Odsyłacz: nadaj środowisku `label: <thm-regev>`, a w tekście napisz `#thm-ref(<thm-regev>)`. Wynik: „Twierdzenie 2” jako link.
 - **Polska odmiana:** `#thm-ref(<x>)` daje zawsze mianownik. W zdaniu odmieniaj rzeczownik sam i bierz tylko numer: `na mocy twierdzenia #thm-ref(<thm-regev>, name: false)`.
 - Wzory: `$…$` w linii, `$ … $` (ze spacjami) jako osobny wiersz. Wzory są fioletowe; tak ma być.
@@ -98,17 +103,18 @@ Import motywu udostępnia nazwy kolorów. **Nazwy `blue`, `green`, `red`, `orang
 
 | Nazwa | Do czego |
 |---|---|
-| `ink`, `ink-2`, `muted` | tekst, tekst drugorzędny, szary opis |
+| `ink`, `ink-2`, `muted`, `subtle` | tekst, tekst drugorzędny, szary opis, znaczniki list |
 | `bg`, `surface`, `surface-2`, `border` | tło slajdu, tło pudełek, tło nagłówka tabeli, linie |
 | `blue`, `green`, `yellow`, `orange`, `red`, `purple`, `fox` | tekst w kolorze akcentu (kontrast ≥ 4.5:1) |
 | `blue-bright`, `green-bright`, `yellow-bright`, `orange-bright`, `red-bright`, `fox-bright` | linie, strzałki, punkty, krawędzie (nie tekst) |
-| `fox-badge` | jasne tło z ciemnym tekstem |
+| `fox-badge`, `blue-badge`, `green-badge`, `yellow-badge`, `orange-badge`, `red-badge`, `purple-badge` | jasne tło z ciemnym tekstem (odznaki) |
 
 Zasady:
 
 1. **Nigdy nie wpisuj kolorów szesnastkowo** (`rgb("#88C0D0")` i podobne). Pastelowe kolory Nord mają na jasnym tle kontrast poniżej 2:1. Używaj nazw z tabeli.
-2. **Kolor niesie znaczenie, strukturę tworzy typografia.** Pudełko oznacza zawartość z rolą (callout, środowisko). Nagłówki `===` i `====` to sama typografia; nie otaczaj ich ramkami.
-3. Znaczenia trzymaj w całym wykładzie: niebieski to definicja i informacja, pomarańczowy to twierdzenie, zielony to przykład i dobra praktyka, czerwony to atak, błąd lub zagrożenie, brązowy (`yellow`) to ostrzeżenie. Foxberry to kolor marki (tytuł, rozdziały); w treści używaj go oszczędnie.
+2. **Kolor niesie znaczenie, strukturę tworzy typografia.** Pudełko oznacza zawartość z rolą (callout, środowisko). Nagłówki `===` i `====` to sama typografia; nie otaczaj ich ramkami. Znaczniki list są szare z tego samego powodu: to struktura, nie znaczenie. Karty mają domyślnie jeden kolor, niebieski (informacja), bo równorzędne warianty mają wyglądać równo; zielony i czerwony dostają tylko „za” i „przeciw” (`tones`).
+3. Znaczenia trzymaj w całym wykładzie: niebieski to informacja, zielony to dobra praktyka, czerwony to atak, błąd lub zagrożenie, brązowy (`yellow`) to ostrzeżenie. Foxberry to kolor marki (tytuł, rozdziały); w treści używaj go oszczędnie.
+   **Lisi kolor w strukturze to jedyny wyjątek od zasady 2.** Linia pod tytułem slajdu, tytuł i kreska strony tytułowej, tytuły rozdziałów i pole z numerem strony są w kolorze foxberry. To podpis wykładu, a nie znaczenie: pokazuje, że slajdy należą do jednej całości, i nie mówi nic o treści. Dlatego motyw ustawia je sam, a w treści lisi kolor nie zastępuje żadnego innego (callouty, karty i odznaki mają swoje kolory). Nie dodawaj lisich linii ani ramek do własnych elementów.
 4. Na jednym slajdzie najwyżej 2–3 akcenty.
 5. Nie przekazuj informacji **wyłącznie** kolorem. Dodaj słowo, etykietę albo kształt.
 
@@ -149,6 +155,7 @@ Każdy krok to osobna strona PDF. Używaj kroków tam, gdzie kolejność odsłan
 - Kolejność kolorów serii danych: `blue-bright`, `fox-bright`, `green-bright`, `orange-bright`, `purple`, `yellow-bright`, `red-bright`. Czerwień zostaw na koniec albo na „złe” wartości.
 - **Pułapka:** `#text(blue)[$x$]` zostawia wzór fioletowym, bo motyw koloruje wzory regułą `show`. Wzór w innym kolorze: `#{ show math.equation: set text(fill: blue); $x$ }`.
 - Rysunek ma stały rozmiar: przytnij punkty do okna, jak wyżej, i dobierz `length` tak, żeby rysunek zmieścił się pod tytułem (wolne jest około 540 pt wysokości).
+- **Tło i ramka.** Pojedynczy rysunek w kolorach motywu stoi bez ramki i bez tła: osie, punkty i wektory są w kolorach palety, więc należą do slajdu. Gdy dwa lub trzy rysunki stoją obok siebie (np. dobra i zła baza), każdy dostaje `figure-panel`; bez tła zlałyby się w jeden rysunek. Nie łącz `figure-panel` z rysunkiem, który ma własną ramkę (np. kwadrat $ZZ_q^2$). Zrzuty ekranu i zdjęcia (obce obrazy z białym tłem) idą przez `screenshot`; bez ramki ich biała krawędź tnie slajd.
 - Rysunek liczony z parametrów (jak krata powyżej) jest lepszy od rysowanego punkt po punkcie: zmiana bazy w jednym miejscu zmienia cały rysunek.
 
 ## 9. Typografia

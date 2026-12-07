@@ -2,6 +2,7 @@
 //   typst compile example.typ   (fonts: see README.md)
 // (after installing the local package, `#import "@local/foxberry:0.1.0": *` works the same)
 #import "foxberry.typ": *
+#import "@preview/cetz:0.4.2"
 #show: foxberry.with(lang: "en", config-info(
   title: [Foxberry for Typst],
   subtitle: [An example deck],
@@ -17,26 +18,27 @@ A section slide can carry a short lead paragraph that sets up the chapter.
 == Headings, lists and callouts
 
 === Structure without boxes
-Level 3 headings are labels, level 4 headings are quiet run-up lines. Boxes are kept for content with a role.
+Typography builds the structure: a level 3 heading is semibold text, a little larger than the paragraph. Color is kept for meaning.
 
-==== Lists
-- bullets use the blue accent,
-- *bold* marks what the author wants to stress.
+- List markers are gray: they are structure, not meaning.
+- A #badge(tone: "green")[badge] labels a term in the line, at the paragraph size.
+- *Bold* marks what the author wants to stress.
 
-#note([Note])[Callouts come in five colors: `note`, `tip`, `warning`, `caution` and `important`.]
+#note([Callouts are comments])[They come in five colors, `note`, `tip`, `warning`, `caution` and `important`, and span the full width.]
 
 == Cards, tables and the main point
 
-#cards(
-  [*Accounts and balances*\ The ledger keeps a balance for every account.],
-  [*Unspent outputs*\ The ledger keeps amounts that have not been spent yet.],
+#cards(tones: ("pro", "con"),
+  [*For* Passkeys resist phishing: the key is bound to the domain and never leaves the device.],
+  [*Against* Recovering an account after losing the device needs its own procedure.],
 )
 
 #table(
-  columns: (1fr, 1fr, 1fr),
-  table.header([Property], [Proof of work], [Proof of stake]),
-  [Resource], [computing power], [locked funds],
-  [Finality], [growing, never full], [after finalization],
+  columns: 3,
+  table.header([Factor], [Example], [Phishing-resistant]),
+  [Knowledge], [password, PIN], [no],
+  [Possession], [security key], [yes],
+  [Inherence], [fingerprint], [with a local match],
 )
 
 #takeaway[A `takeaway` closes a slide with the one sentence students should remember.]
@@ -46,7 +48,7 @@ Level 3 headings are labels, level 4 headings are quiet run-up lines. Boxes are 
 == Definitions and theorems
 
 #definition(title: [congruence])[
-  Integers $a$ and $b$ are *congruent modulo* $n$ when $n | (a - b)$, written $a equiv b space (mod n)$.
+  Integers $a$ and $b$ are *congruent modulo* $n$ when $n | (a - b)$.
 ]
 #theorem(title: [Fermat's little theorem], label: <thm-fermat>)[
   If $p$ is prime and $p divides.not a$, then $a^(p-1) equiv 1 space (mod p)$.
@@ -56,6 +58,31 @@ Level 3 headings are labels, level 4 headings are quiet run-up lines. Boxes are 
 ]
 #thm-ref(<thm-fermat>) is the base of the Fermat primality test.
 
+== Figures side by side
+
+#let lattice(c1, c2, cell-color) = cetz.canvas(length: .78cm, {
+  import cetz.draw: *
+  line((-8.5, 0), (8.5, 0), stroke: 1.5pt + border)
+  line((0, -4.5), (0, 5.5), stroke: 1.5pt + border)
+  // the fundamental cell spanned by the basis
+  line((0, 0), c1, c1.zip(c2).map(((x, y)) => x + y), c2, close: true,
+    fill: cell-color.transparentize(80%), stroke: 1pt + cell-color)
+  // the same lattice for both bases: integer combinations of (2, -1) and (1, 4)
+  for i in range(-12, 13) { for j in range(-12, 13) {
+    let p = (i * 2 + j * 1, i * -1 + j * 4)
+    if calc.abs(p.at(0)) <= 8.5 and p.at(1) >= -4.5 and p.at(1) <= 5.5 { circle(p, radius: .12, fill: muted, stroke: none) }
+  }}
+  line((0, 0), c1, stroke: 2.2pt + cell-color, mark: (end: "stealth", fill: cell-color))
+  line((0, 0), c2, stroke: 2.2pt + cell-color, mark: (end: "stealth", fill: cell-color))
+})
+
+Two drawings next to each other each get a `figure-panel`; a single drawing in the theme colors needs no frame.
+
+#grid(columns: (1fr, 1fr), gutter: 1em,
+  figure-panel[#lattice((2, -1), (1, 4), blue-bright) #text(.85em)[good basis: short, nearly orthogonal]],
+  figure-panel[#lattice((3, 3), (5, 2), red-bright) #text(.85em)[bad basis: the same lattice, a thin cell]],
+)
+
 == Code
 
 ```python
@@ -64,5 +91,7 @@ def risk(q, z):
     lam = z * q / p
     return 1 - sum(poisson(lam, k) for k in range(z + 1))
 ```
+
+Code blocks use the `Foxberry.tmTheme` colors at 88% of the paragraph size.
 
 #source[Example adapted from S. Nakamoto, Bitcoin: A Peer-to-Peer Electronic Cash System, 2008.]

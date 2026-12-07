@@ -48,11 +48,13 @@ $fb-fox-bright: #BC7890 !default;
 $fb-fox-badge: #DEC0CC !default;
 
 // Semantic roles
-$fb-accent: $fb-blue !default;          // main accent: links, h2 underlines, bullets
+$fb-accent: $fb-blue !default;          // main accent: links, table header rule
 $fb-accent-bright: $fb-blue-bright !default;
 $fb-brand: $fb-fox !default;            // Foxberry brand: title slide, highlights
 $fb-brand-bright: $fb-fox-bright !default;
 $fb-line-number: #8E97A8 !default;
+$fb-list-marker: $fb-line-number !default;  // bullets: gray, they are structure and color means a role
+$fb-list-number: $fb-muted !default;        // ordered list numbers: text, so a darker gray
 $fb-tint-3: #CAD3E2 !default;  // one step below $fb-surface-2 (third level of quotes)
 $fb-chapter: $fb-brand !default;         // # chapter slides and the title slide
 $fb-heading: $fb-text !default;          // ## slide title
@@ -60,10 +62,10 @@ $fb-heading-line: mix($fb-brand-bright, $fb-fox-badge) !default;  // line under 
 $fb-quote: $fb-frost-bright !default;    // bar of block quotes
 $fb-math: $fb-purple !default;           // formulas; set to $fb-text (#2E3440) for plain ones
 $fb-band-mix: 45% !default;  // how much badge color goes into band backgrounds
+$fb-math-indent: 1.6em !default;  // math environments are this much narrower on each side
 
 // Typography (local fonts, with fallbacks)
 $fb-font-sans: "Fira Sans Condensed", "Fira Sans", "Inter", "Helvetica Neue", Arial, sans-serif !default;
-$fb-font-label: "Fira Sans", $fb-font-sans !default;  // h3: regular width, capitals
 $fb-font-mono: "Iosevka SS04", "Iosevka SS02", "Iosevka", "JetBrains Mono", Menlo, monospace !default;
 $fb-bold: 600 !default;  // headings, strong, table headers, footer; 700 is heavy in Fira Condensed
 $fb-code-weight: 500 !default;  // code blocks; the font needs this weight installed
@@ -107,8 +109,10 @@ $mermaid-font-family: $fb-font-sans;
 .reveal-viewport { background-color: $fb-bg; }
 .reveal .slides { text-align: left; }
 .reveal p, .reveal li { line-height: 1.38; }
-.reveal li { margin-bottom: .4em; }
-.reveal li::marker { color: $fb-accent-bright; }
+// Quarto puts .4em above each item (.reveal .slide ul li); .2em matches Typst: items .9em apart, lines .69em
+.reveal .slides .slide :is(ul, ol) li { margin-top: .2em; margin-bottom: 0; }
+.reveal .slides .slide :is(ul, ol) > li:first-child { margin-top: 0; }
+.reveal li::marker { color: $fb-list-marker; }
 // Bullets are drawn, not typed: a ::marker sits on the baseline and cannot be moved, while
 // vertical-align: middle centers the box on the x-height of whatever font is in use.
 // In loose lists the text is in a <p>, so the bullet goes there. Negative margin = no shift of the text.
@@ -117,7 +121,7 @@ $mermaid-font-family: $fb-font-sans;
 .reveal .slides ul:not(.task-list):not([role=tablist]) > li > p:first-child::before {
   content: ""; display: inline-block; box-sizing: border-box; vertical-align: middle;
   width: .4em; height: .4em; margin: 0 .35em 0 -.75em;
-  background: $fb-accent-bright; border-radius: 50%;
+  background: $fb-list-marker; border-radius: 50%;
 }
 .reveal .slides ul ul:not(.task-list):not([role=tablist]) > li:not(:has(> p:first-child))::before,
 .reveal .slides ul ul:not(.task-list):not([role=tablist]) > li > p:first-child::before {
@@ -126,9 +130,9 @@ $mermaid-font-family: $fb-font-sans;
 .reveal .slides ul ul ul:not(.task-list):not([role=tablist]) > li:not(:has(> p:first-child))::before,
 .reveal .slides ul ul ul:not(.task-list):not([role=tablist]) > li > p:first-child::before {
   width: .4em; height: .4em; margin-left: -.75em; border-radius: 50%;
-  background: transparent; border: .07em solid $fb-accent-bright;
+  background: transparent; border: .07em solid $fb-list-marker;
 }
-.reveal ol > li::marker { font-weight: $fb-bold; }
+.reveal ol > li::marker { font-weight: $fb-bold; color: $fb-list-number; }
 .reveal strong { color: $fb-text; }
 .reveal .slides :is(strong, b, th, dt) { font-weight: $fb-bold; }
 .reveal em { color: $fb-text-2; }
@@ -139,14 +143,12 @@ $mermaid-font-family: $fb-font-sans;
   padding-bottom: .45em; margin-bottom: .8em; border-bottom: 4px solid $fb-heading-line;
 }
 // h3 and h4 are type, not boxes: boxes mean content (callouts, math environments)
-.reveal .slide h3 {
-  font-family: $fb-font-label; font-stretch: normal; font-size: 1em; color: $fb-text-2;
-  text-transform: uppercase; letter-spacing: .08em; margin: 1.1em 0 .5em;
-}
+// h3: semibold at 110%, nothing else; no color (color means a role), no rule, no box
+.reveal .slide h3 { font-size: 1.1em; color: $fb-text; margin: 1.1em 0 .25em; }
 .reveal .slide h4 { font-size: 1em; color: $fb-muted; margin: .8em 0 .35em; }
 .reveal .slide :is(h3, h4):first-child { margin-top: 0; }
 .reveal .slide h5, .reveal .slide h6 { font-size: .8em; color: $fb-muted; margin: 0 0 .4em; }
-.reveal pre { box-shadow: none; border: 1px solid $fb-border; border-radius: 6px; font-size: .765em; }
+.reveal pre { box-shadow: none; border: 1px solid $fb-border; border-radius: 6px; font-size: .88em; }  // as Typst: 88% of the body text
 .reveal code { font-family: $fb-font-mono; }
 .reveal pre code { font-weight: $fb-code-weight; }
 .reveal :is(div.sourceCode, .code-copy-outer-scaffold, .code-with-filename, pre) + :is(div.sourceCode, .code-copy-outer-scaffold, .code-with-filename, pre) { margin-top: .6em; }
@@ -218,7 +220,7 @@ $mermaid-font-family: $fb-font-sans;
   }
 }
 .reveal .slides section.slide div.callout {
-  background: $fb-surface; border-radius: 0; box-shadow: none; padding: 0; font-size: .8em;
+  background: $fb-surface; border-radius: 0; box-shadow: none; padding: 0; font-size: .85em;
   .callout-title { background: transparent !important; border: 0 !important; }
   .callout-title, .callout-title *, .callout-icon::before { opacity: 1 !important; }
   .callout-body, .callout-content { background: transparent; border: 0; }
@@ -240,44 +242,32 @@ $mermaid-font-family: $fb-font-sans;
 }
 
 // ── Math environments: Quarto's #def-, #thm-, #lem-, #cor-, #exm- and .proof, .remark
-// The same box as a callout; the kind shows in the bar and the title, which gets a line of its own.
-.reveal .slides div.theorem {
-  background: $fb-surface; border-left: 6px solid $fb-orange-bright; padding: .45em .6em;
-  margin: .7em 0; font-size: .9em;
-  > p:first-child > .theorem-title { display: block; margin-bottom: .35em; }
-  .theorem-title, .theorem-title strong { color: $fb-orange; font-weight: $fb-bold; }
+// Content, not comments, so no color: an orange theorem next to an orange caution suggests a link
+// that is not there. The kind shows in the word, theorems are in italics, and the box is narrower
+// than the paragraph, like displayed math; callouts keep the full width and the colored line.
+// Quarto already puts the title in the first paragraph, run-in as in amsthm.
+.reveal .slides div.theorem, .reveal .slides div.proof.remark {
+  background: $fb-surface; padding: .45em .7em; margin: .7em $fb-math-indent;  // paragraph size: content, not a comment
+  .theorem-title, .theorem-title strong, .proof-title, .proof-title em { color: $fb-text; font-weight: $fb-bold; font-style: normal; }
+  .theorem-title, .proof-title { margin-right: .3em; }
   > :first-child { margin-top: 0; }
   > :last-child { margin-bottom: 0; }
   :not(pre) > code { background: $fb-bg; }
 }
-@each $kind, $color, $bright in
-  (definition, $fb-blue, $fb-blue-bright),
-  (example, $fb-green, $fb-green-bright),
-  (exercise, $fb-green, $fb-green-bright) {
-  .reveal .slides div.theorem.#{$kind} {
-    border-left-color: $bright;
-    .theorem-title, .theorem-title strong { color: $color; }
-  }
-}
-// proof: no box, a thin line continuing the theorem above, a square at the end
+// Quarto gives every environment the class theorem (a definition is div.theorem.definition),
+// so the statements in italics are the ones that are not definitions or examples
+.reveal .slides div.theorem:not(.definition, .example, .exercise) { font-style: italic; }
+// Quarto writes "Theorem 1 (Regev)" without the period that amsthm and the Typst theme put there
+.reveal .slides div.theorem .theorem-title > strong::after { content: "."; }
+// proof: no box, the text lines up with the environment above; "Proof." in gray italics, a square at the end
 .reveal .slides div.proof:not(.remark) {
-  border-left: 2px solid $fb-border; padding: .1em 0 .1em calc(.6em + 4px);
-  margin: -.3em 0 .7em; font-size: .9em;
+  margin: -.2em calc(#{$fb-math-indent} + .7em) .7em;
   > :last-child { margin-bottom: 0; }
   > :last-child::after {
     content: ""; display: inline-block; width: .5em; height: .5em; background: $fb-muted;
     margin-left: .6em; vertical-align: baseline; float: right; margin-top: .45em;
   }
-}
-.reveal .slides div.proof .proof-title, .reveal .slides div.proof .proof-title em {
-  color: $fb-muted; font-style: normal; font-weight: $fb-bold;
-}
-// remark: a neutral box
-.reveal .slides div.proof.remark {
-  background: $fb-surface; border-left: 6px solid $fb-border; padding: .45em .6em; margin: .7em 0; font-size: .9em;
-  > p:first-child > .proof-title { display: block; margin-bottom: .35em; }
-  .proof-title, .proof-title em { color: $fb-text-2; }
-  > :last-child { margin-bottom: 0; }
+  .proof-title, .proof-title em { color: $fb-muted; font-style: italic; font-weight: normal; }
 }
 
 .reveal .panel-tabset > ul { font-size: .765em; }
@@ -313,15 +303,27 @@ $mermaid-font-family: $fb-font-sans;
 .reveal .chapter-design .eyebrow { color: #{$fb-fox-badge}; }
 .reveal .chapter-design .chapter-lead { font-size: 1.1em; max-width: 30em; }
 .reveal .chapter-design .chapter-trail { color: #{$fb-blue-badge}; font-size: .8em; border-top: 1px solid #{$fb-blue-bright}; padding-top: .6em; margin-top: 2em; }
+// a centered break: the chapter color (a title is structure, not a link) and, as in Typst, in the middle of the slide.
+// Reveal centers a slide only for the class center, from JavaScript; on the current slide flexbox does the same.
+// display needs !important against Reveal's inline style, so it is limited to .present.
 .reveal .section-slide { text-align: center; }
-.reveal .section-slide h2 { color: $fb-accent; border: 0; font-size: 1.7em; }
+.reveal .slides section.section-slide.present { display: flex !important; flex-direction: column; justify-content: center; height: 100%; }
+.reveal .section-slide h2 { color: $fb-chapter; border: 0; font-size: 2em; }
+
+// screenshots and photos: thin frame and rounded corners, no margin, as screenshot in Typst
+.reveal img.screenshot, .reveal .screenshot img { border: 1px solid $fb-border; border-radius: 6px; }
+// a gray panel for figures side by side, as figure-panel in Typst
+.reveal .figure-panel { background: $fb-surface; border-radius: 6px; padding: .5em; text-align: center; }
 
 // Cards
 .reveal .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 1em 0; }
 .reveal .card-grid.two-cards, .reveal .two-cards .card-grid { grid-template-columns: repeat(2, 1fr); }
+// equal cards look equal: one blue bar for all, the information color (as note);
+// the color never depends on the position, since the order of cards means nothing.
+// .pro and .con mark arguments for and against, in the callout colors (tip green, important red).
 .reveal .concept-card { background: $fb-surface; padding: .8em; border-top: 6px solid $fb-blue-bright; border-radius: 0 0 10px 10px; font-size: .85em; }
-.reveal .concept-card:nth-child(3n+2) { border-color: $fb-fox-bright; }
-.reveal .concept-card:nth-child(3n+3) { border-color: $fb-green-bright; }
+.reveal .concept-card.pro { border-color: $fb-green-bright; }
+.reveal .concept-card.con { border-color: $fb-red-bright; }
 .reveal .concept-card strong { display: block; margin-bottom: .5em; color: $fb-text; }
 .reveal .concept-card p { margin: 0; }
 .reveal .map-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: chapter; }
@@ -333,7 +335,7 @@ $mermaid-font-family: $fb-font-sans;
 .reveal .takeaway, .reveal .control-band, .reveal .scenario-intro, .reveal .note-band, .reveal .fox-band {
   padding: .55em .8em; margin: .8em 0; border-left: 6px solid; color: $fb-text;
 }
-.reveal .takeaway      { background: mix($fb-blue-badge, $fb-bg, $fb-band-mix);   border-color: $fb-blue-bright; }
+.reveal .takeaway      { background: $fb-surface; border-color: $fb-blue-bright; }  // as Typst: the gray of callouts and cards
 .reveal .control-band  { background: mix($fb-green-badge, $fb-bg, $fb-band-mix);  border-color: $fb-green-bright; }
 .reveal .scenario-intro{ background: mix($fb-orange-badge, $fb-bg, $fb-band-mix); border-color: $fb-orange-bright; }
 .reveal .note-band     { background: mix($fb-yellow-badge, $fb-bg, $fb-band-mix); border-color: $fb-yellow-bright; }
