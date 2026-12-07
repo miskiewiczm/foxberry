@@ -34,7 +34,7 @@
 // ── Building blocks ──────────────────────────────────────────────────────
 #let callout(color, bright, title, body) = block(
   width: 100%, above: 1.15em, fill: surface, stroke: (left: 4.5pt + bright), inset: (x: .7em, y: .6em),
-  text(.8em, { set par(leading: .75em); if title != none { block(below: 1.1em, text(color, weight: 600, title)) }; body }),
+  text(.85em, { set par(leading: .75em); if title != none { block(below: 1.1em, text(color, weight: 600, title)) }; body }),
 )
 #let note = callout.with(blue, blue-bright)
 #let tip = callout.with(green, green-bright)
@@ -86,8 +86,8 @@
   if label != none [#metadata(kind)#label]
   block(width: 100%, above: 1.15em, below: 1.15em, breakable: false, pad(x: math-indent, block(
     width: 100%, fill: surface, inset: (x: math-inset, y: .55em),
-    text(.9em, {
-      set par(leading: .72em)
+    // the size and leading of a paragraph: an environment is content, not a comment
+    {
       // run-in title, as in amsthm: "Theorem 2 (Regev). Let …"
       text(weight: 600, {
         thm-name(kind)
@@ -97,7 +97,7 @@
       })
       h(.4em)
       if kind in ("theorem", "lemma", "corollary") { emph(body) } else { body }
-    }),
+    },
   )))
 }
 // reference to a labelled environment, linked to the block: "Theorem 2", or "2" with name: false
@@ -117,13 +117,12 @@
 // proof: no box, as in amsthm; the text lines up with the text of the environment above,
 // "Proof." in gray italics at the start and a square at the end of the last line
 #let proof(title: none, body) = block(width: 100%, above: .7em, below: 1.15em,
-  pad(x: math-indent + math-inset, text(.9em, {
-    set par(leading: .72em)
+  pad(x: math-indent + math-inset, {
     text(muted, style: "italic", { thm-name("proof"); if title != none [ (#title)]; [.] })
     h(.4em)
     body
     [#h(1fr)#box(width: .5em, height: .5em, fill: muted)]
-  })),
+  }),
 )
 
 // ── Slides ───────────────────────────────────────────────────────────────
@@ -165,7 +164,7 @@
   config: config,
   setting: it => { set par(justify: false); align(horizon, it) },
   {
-    block(below: 1.6em, text(2.5em, fox, weight: 600, utils.display-current-heading(level: 1)))
+    block(below: 1.6em, text(2em, fox, weight: 600, utils.display-current-heading(level: 1)))
     block(width: 75%, text(1.1em, ink-2, body))
   },
 ))

@@ -148,7 +148,7 @@ $mermaid-font-family: $fb-font-sans;
 .reveal .slide h4 { font-size: 1em; color: $fb-muted; margin: .8em 0 .35em; }
 .reveal .slide :is(h3, h4):first-child { margin-top: 0; }
 .reveal .slide h5, .reveal .slide h6 { font-size: .8em; color: $fb-muted; margin: 0 0 .4em; }
-.reveal pre { box-shadow: none; border: 1px solid $fb-border; border-radius: 6px; font-size: .765em; }
+.reveal pre { box-shadow: none; border: 1px solid $fb-border; border-radius: 6px; font-size: .88em; }  // as Typst: 88% of the body text
 .reveal code { font-family: $fb-font-mono; }
 .reveal pre code { font-weight: $fb-code-weight; }
 .reveal :is(div.sourceCode, .code-copy-outer-scaffold, .code-with-filename, pre) + :is(div.sourceCode, .code-copy-outer-scaffold, .code-with-filename, pre) { margin-top: .6em; }
@@ -220,7 +220,7 @@ $mermaid-font-family: $fb-font-sans;
   }
 }
 .reveal .slides section.slide div.callout {
-  background: $fb-surface; border-radius: 0; box-shadow: none; padding: 0; font-size: .8em;
+  background: $fb-surface; border-radius: 0; box-shadow: none; padding: 0; font-size: .85em;
   .callout-title { background: transparent !important; border: 0 !important; }
   .callout-title, .callout-title *, .callout-icon::before { opacity: 1 !important; }
   .callout-body, .callout-content { background: transparent; border: 0; }
@@ -247,7 +247,7 @@ $mermaid-font-family: $fb-font-sans;
 // than the paragraph, like displayed math; callouts keep the full width and the colored line.
 // Quarto already puts the title in the first paragraph, run-in as in amsthm.
 .reveal .slides div.theorem, .reveal .slides div.proof.remark {
-  background: $fb-surface; padding: .45em .7em; margin: .7em $fb-math-indent; font-size: .9em;
+  background: $fb-surface; padding: .45em .7em; margin: .7em $fb-math-indent;  // paragraph size: content, not a comment
   .theorem-title, .theorem-title strong, .proof-title, .proof-title em { color: $fb-text; font-weight: $fb-bold; font-style: normal; }
   .theorem-title, .proof-title { margin-right: .3em; }
   > :first-child { margin-top: 0; }
@@ -261,7 +261,7 @@ $mermaid-font-family: $fb-font-sans;
 .reveal .slides div.theorem .theorem-title > strong::after { content: "."; }
 // proof: no box, the text lines up with the environment above; "Proof." in gray italics, a square at the end
 .reveal .slides div.proof:not(.remark) {
-  margin: -.2em calc(#{$fb-math-indent} + .7em) .7em; font-size: .9em;
+  margin: -.2em calc(#{$fb-math-indent} + .7em) .7em;
   > :last-child { margin-bottom: 0; }
   > :last-child::after {
     content: ""; display: inline-block; width: .5em; height: .5em; background: $fb-muted;
@@ -303,8 +303,12 @@ $mermaid-font-family: $fb-font-sans;
 .reveal .chapter-design .eyebrow { color: #{$fb-fox-badge}; }
 .reveal .chapter-design .chapter-lead { font-size: 1.1em; max-width: 30em; }
 .reveal .chapter-design .chapter-trail { color: #{$fb-blue-badge}; font-size: .8em; border-top: 1px solid #{$fb-blue-bright}; padding-top: .6em; margin-top: 2em; }
+// a centered break: the chapter color (a title is structure, not a link) and, as in Typst, in the middle of the slide.
+// Reveal centers a slide only for the class center, from JavaScript; on the current slide flexbox does the same.
+// display needs !important against Reveal's inline style, so it is limited to .present.
 .reveal .section-slide { text-align: center; }
-.reveal .section-slide h2 { color: $fb-accent; border: 0; font-size: 1.7em; }
+.reveal .slides section.section-slide.present { display: flex !important; flex-direction: column; justify-content: center; height: 100%; }
+.reveal .section-slide h2 { color: $fb-chapter; border: 0; font-size: 2em; }
 
 // Cards
 .reveal .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 1em 0; }

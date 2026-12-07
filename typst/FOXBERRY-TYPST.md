@@ -88,7 +88,7 @@ Treść slajdu.
 
 - Twierdzenie, lemat i wniosek mają **wspólną numerację** (jak w LaTeX-u z amsthm). Definicje i przykłady mają osobne liczniki. `numbered: false` wyłącza numer.
 - Liczniki nie przyrastają przy krokach `#pause`.
-- **Środowiska nie mają koloru.** To szare pudełko, węższe od akapitu, z tytułem w pierwszym wierszu („**Twierdzenie 1 (Regev).**”); twierdzenia, lematy i wnioski są kursywą, a dowód nie ma pudełka. Nie koloruj ich i nie zamieniaj na callouty: kolory należą do calloutów (komentarzy), a kolorowe twierdzenie obok calloutu w tym samym kolorze sugeruje związek, którego nie ma.
+- **Środowiska nie mają koloru.** To szare pudełko, węższe od akapitu, z tekstem w rozmiarze akapitu (to treść, nie komentarz) i z tytułem w pierwszym wierszu („**Twierdzenie 1 (Regev).**”); twierdzenia, lematy i wnioski są kursywą, a dowód nie ma pudełka. Nie koloruj ich i nie zamieniaj na callouty: kolory należą do calloutów (komentarzy), a kolorowe twierdzenie obok calloutu w tym samym kolorze sugeruje związek, którego nie ma.
 - Odsyłacz: nadaj środowisku `label: <thm-regev>`, a w tekście napisz `#thm-ref(<thm-regev>)`. Wynik: „Twierdzenie 2” jako link.
 - **Polska odmiana:** `#thm-ref(<x>)` daje zawsze mianownik. W zdaniu odmieniaj rzeczownik sam i bierz tylko numer: `na mocy twierdzenia #thm-ref(<thm-regev>, name: false)`.
 - Wzory: `$…$` w linii, `$ … $` (ze spacjami) jako osobny wiersz. Wzory są fioletowe; tak ma być.

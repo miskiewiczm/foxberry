@@ -126,7 +126,7 @@ Klasa `.bar-X` zmienia kolor ramki lub paska dowolnego bloku (np. `.concept-card
 - `.eyebrow`: mała etykieta nad tytułem.
 - `.question-band`: pytanie do sali.
 
-**Callouty Quarto** mają kolory palety: `note` niebieski, `tip` zielony, `warning` brąz, `caution` pomarańczowy, `important` czerwony. Wszystkie mają to samo tło co blok kodu (`$fb-surface`) i zwykły kolor tekstu; rodzaj widać tylko w krawędzi, ikonie i tytule. Kod wewnątrz leży na tle slajdu. Tekst ma .8em. Warianty `appearance="simple"` i `"minimal"` mają te same odstępy.
+**Callouty Quarto** mają kolory palety: `note` niebieski, `tip` zielony, `warning` brąz, `caution` pomarańczowy, `important` czerwony. Wszystkie mają to samo tło co blok kodu (`$fb-surface`) i zwykły kolor tekstu; rodzaj widać tylko w krawędzi, ikonie i tytule. Kod wewnątrz leży na tle slajdu. Tekst ma .85em, jak karty i tabele. Warianty `appearance="simple"` i `"minimal"` mają te same odstępy.
 
 **Wzory** są fioletowe (`$fb-math`), numer równania szary. W nagłówkach (także tabel i calloutów), odnośnikach, plakietkach, pasach, klasach `.fb-*`, w `.source` i na ciemnych slajdach wzór ma kolor otoczenia. Wyłączenie koloru: `$fb-math: #2E3440;` w `scss:defaults` własnego pliku.
 
@@ -177,7 +177,7 @@ Rozwiązanie LWE jest co najmniej tak trudne jak …
 | uwaga | `.remark` | szare pudełko, treść prostym krojem, bez numeru |
 | dowód | `.proof` | bez pudełka, „*Dowód.*” na szaro, kwadrat na końcu |
 
-Pudełka środowisk są węższe od akapitu o `$fb-math-indent` (1,6em) z każdej strony, jak wzór wystawiony, i nie mają linii ani koloru. Tytuł („**Twierdzenie 1 (Regev).**”) stoi w pierwszym wierszu, jak w amsthm. Callouty zostają na pełną szerokość z kolorową linią: szerokość odróżnia treść od komentarza.
+Pudełka środowisk są węższe od akapitu o `$fb-math-indent` (1,6em) z każdej strony, jak wzór wystawiony, i nie mają linii ani koloru. Tekst ma rozmiar akapitu, bo to treść wykładu; callouty, czyli komentarze, mają .85em. Tytuł („**Twierdzenie 1 (Regev).**”) stoi w pierwszym wierszu, jak w amsthm. Callouty zostają na pełną szerokość z kolorową linią: szerokość odróżnia treść od komentarza.
 
 Tytuł środowiska to nagłówek `##` wewnątrz bloku, pokazany w nawiasie po numerze. Quarto numeruje każde środowisko osobno (Twierdzenie 1, Lemat 1), a motyw Typst prowadzi wspólną numerację twierdzeń, lematów i wniosków. Po polsku Quarto nazywa uwagę „Komentarz”; zmienisz to w nagłówku dokumentu: `language: { environment-remark-title: "Uwaga" }`.
 
