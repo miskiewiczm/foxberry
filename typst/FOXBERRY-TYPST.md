@@ -114,6 +114,7 @@ Zasady:
 1. **Nigdy nie wpisuj kolorów szesnastkowo** (`rgb("#88C0D0")` i podobne). Pastelowe kolory Nord mają na jasnym tle kontrast poniżej 2:1. Używaj nazw z tabeli.
 2. **Kolor niesie znaczenie, strukturę tworzy typografia.** Pudełko oznacza zawartość z rolą (callout, środowisko). Nagłówki `===` i `====` to sama typografia; nie otaczaj ich ramkami. Znaczniki list są szare z tego samego powodu: to struktura, nie znaczenie. Karty mają domyślnie jeden kolor, niebieski (informacja), bo równorzędne warianty mają wyglądać równo; zielony i czerwony dostają tylko „za” i „przeciw” (`tones`).
 3. Znaczenia trzymaj w całym wykładzie: niebieski to informacja, zielony to dobra praktyka, czerwony to atak, błąd lub zagrożenie, brązowy (`yellow`) to ostrzeżenie. Foxberry to kolor marki (tytuł, rozdziały); w treści używaj go oszczędnie.
+   **Lisi kolor w strukturze to jedyny wyjątek od zasady 2.** Linia pod tytułem slajdu, tytuł i kreska strony tytułowej, tytuły rozdziałów i pole z numerem strony są w kolorze foxberry. To podpis wykładu, a nie znaczenie: pokazuje, że slajdy należą do jednej całości, i nie mówi nic o treści. Dlatego motyw ustawia je sam, a w treści lisi kolor nie zastępuje żadnego innego (callouty, karty i odznaki mają swoje kolory). Nie dodawaj lisich linii ani ramek do własnych elementów.
 4. Na jednym slajdzie najwyżej 2–3 akcenty.
 5. Nie przekazuj informacji **wyłącznie** kolorem. Dodaj słowo, etykietę albo kształt.
 

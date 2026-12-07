@@ -42,7 +42,7 @@ Reguły:
 
 1. **Nigdy nie wpisuj szesnastkowych kolorów Nord (`#88C0D0`, `#8FBCBB`, `#EBCB8B`, …) jako koloru tekstu na jasnym tle.** Te pastele mają na `#ECEFF4` kontrast poniżej 2:1. W wariancie jasnym tekst ma zawsze kolor z kolumny „tekst”.
 2. Kolory wybieraj przez zmienne `$fb-*` albo klasy z sekcji 5, nie przez kody hex. Wtedy zmiana palety nic nie psuje.
-3. Na slajdzie używaj **najwyżej 2–3 akcentów**. Główny akcent to **niebieski (nord9)**. Foxberry to kolor marki: slajd tytułowy i rozdziały (`#`), w jaśniejszym odcieniu linia pod tytułem slajdu. W treści używaj go oszczędnie.
+3. Na slajdzie używaj **najwyżej 2–3 akcentów**. Główny akcent to **niebieski (nord9)**. Foxberry to kolor marki: slajd tytułowy i rozdziały (`#`), w jaśniejszym odcieniu linia pod tytułem slajdu. W treści używaj go oszczędnie. Lisi kolor w strukturze to jedyny wyjątek od zasady, że strukturę tworzy typografia: linia pod tytułem, tytuły rozdziałów, pasek postępu i pole z numerem slajdu są podpisem wykładu, a nie znaczeniem. Ustawia je motyw; nie dodawaj lisich linii ani ramek do własnych elementów.
 4. Kolor niesie znaczenie, więc trzymaj je w całym wykładzie:
    - czerwony: zagrożenie, błąd, atak
    - zielony: dobra praktyka, zabezpieczenie
