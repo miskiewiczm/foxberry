@@ -48,10 +48,15 @@
 // list bullet; not called `dot`, which would hide the math symbol in $a dot b$
 #let list-dot(..args) = box(baseline: -.16em, circle(radius: .17em, ..args))
 #let source(body) = block(above: 1.1em, text(.55em, muted, { set par(justify: false); body }))
-#let cards(..items) = grid(
+// cards are equal by default: one blue bar for all, the information color (as note);
+// the color never depends on the position, since the order of cards means nothing.
+// tones: ("pro", "con", none, …) for arguments for and against, in the callout
+// colors: pro as tip (green), con as important (red).
+#let card-bars = (pro: green-bright, con: red-bright)
+#let cards(tones: (), ..items) = grid(
   columns: (1fr,) * items.pos().len(), gutter: 16pt,
   ..items.pos().enumerate().map(((i, body)) => grid.cell(
-    fill: surface, inset: .68em, stroke: (top: 4.5pt + (blue-bright, fox-bright, green-bright).at(calc.rem(i, 3))),
+    fill: surface, inset: .68em, stroke: (top: 4.5pt + { let t = tones.at(i, default: none); if t == none { blue-bright } else { card-bars.at(t) } }),
     text(.85em, { set par(justify: false); show strong: it => block(below: 1.15em, it); body }),
   )),
 )

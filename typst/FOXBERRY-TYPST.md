@@ -75,7 +75,8 @@ Treść slajdu.
 | `caution` | ryzyko, ograniczenie | `#caution([Tytuł])[…]` |
 | `important` | zagrożenie, atak, rzecz krytyczna | `#important([Tytuł])[…]` |
 | `takeaway` | jedno zdanie do zapamiętania, na końcu slajdu | `#takeaway[…]` |
-| `cards` | 2–3 równoległe pojęcia obok siebie | `#cards([*Tytuł*\ treść], [*Tytuł*\ treść])` |
+| `cards` | 2–3 równoległe pojęcia, warianty, opcje obok siebie (wszystkie paski niebieskie) | `#cards([*Tytuł* treść], [*Tytuł* treść])` |
+| `cards(tones:)` | za i przeciw: zielony pasek „za”, czerwony „przeciw” | `#cards(tones: ("pro", "con"), [*Za* …], [*Przeciw* …])` |
 | `source` | źródło, przypis bibliograficzny, na dole slajdu | `#source[…]` |
 | `figure-full` | rysunek na całą wolną wysokość slajdu | `#figure-full(image("x.svg"))` |
 | tabela | zestawienie | zwykłe `#table(columns: …, table.header(…), …)`; motyw nadaje styl (85% tekstu). Domyślnie kolumny `auto` (`columns: 3`): tabela ma szerokość treści i jest wyśrodkowana. Kolumny `fr` (`columns: (1fr, 1.4fr)`) rozciągają ją na szerokość akapitu; tylko gdy w komórkach są zdania, które muszą się zawijać. Za wysoką tabelę zmniejsz punktowo: `#text(.8em, table(…))` |
@@ -108,7 +109,7 @@ Import motywu udostępnia nazwy kolorów. **Nazwy `blue`, `green`, `red`, `orang
 Zasady:
 
 1. **Nigdy nie wpisuj kolorów szesnastkowo** (`rgb("#88C0D0")` i podobne). Pastelowe kolory Nord mają na jasnym tle kontrast poniżej 2:1. Używaj nazw z tabeli.
-2. **Kolor niesie znaczenie, strukturę tworzy typografia.** Pudełko oznacza zawartość z rolą (callout, środowisko). Nagłówki `===` i `====` to sama typografia; nie otaczaj ich ramkami. Znaczniki list są szare z tego samego powodu: to struktura, nie znaczenie.
+2. **Kolor niesie znaczenie, strukturę tworzy typografia.** Pudełko oznacza zawartość z rolą (callout, środowisko). Nagłówki `===` i `====` to sama typografia; nie otaczaj ich ramkami. Znaczniki list są szare z tego samego powodu: to struktura, nie znaczenie. Karty mają domyślnie jeden kolor, niebieski (informacja), bo równorzędne warianty mają wyglądać równo; zielony i czerwony dostają tylko „za” i „przeciw” (`tones`).
 3. Znaczenia trzymaj w całym wykładzie: niebieski to informacja, zielony to dobra praktyka, czerwony to atak, błąd lub zagrożenie, brązowy (`yellow`) to ostrzeżenie. Foxberry to kolor marki (tytuł, rozdziały); w treści używaj go oszczędnie.
 4. Na jednym slajdzie najwyżej 2–3 akcenty.
 5. Nie przekazuj informacji **wyłącznie** kolorem. Dodaj słowo, etykietę albo kształt.

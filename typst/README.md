@@ -72,7 +72,7 @@ On Linux the folder is `~/.local/share/typst/packages/local/foxberry`. Then `#im
 |---|---|
 | `note`, `tip`, `warning`, `caution`, `important` | callouts: `#note([Title])[text]`, title may be `none` |
 | `takeaway[…]` | the one sentence to remember, at the end of a slide |
-| `cards([…], […], …)` | side-by-side cards; a `*bold*` first line is the card title |
+| `cards([…], […], …)` | side-by-side cards with blue bars; a `*bold*` first line is the card title; `tones: ("pro", "con")` colors the bars green and red |
 | `source[…]` | small gray source line |
 | `figure-full(image(…))` | a figure that fills the free height of the slide |
 | `definition`, `theorem`, `lemma`, `corollary`, `example`, `remark` | math environments; `title:`, `label:` and `numbered: false` optional |

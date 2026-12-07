@@ -313,9 +313,12 @@ $mermaid-font-family: $fb-font-sans;
 // Cards
 .reveal .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 1em 0; }
 .reveal .card-grid.two-cards, .reveal .two-cards .card-grid { grid-template-columns: repeat(2, 1fr); }
+// equal cards look equal: one blue bar for all, the information color (as note);
+// the color never depends on the position, since the order of cards means nothing.
+// .pro and .con mark arguments for and against, in the callout colors (tip green, important red).
 .reveal .concept-card { background: $fb-surface; padding: .8em; border-top: 6px solid $fb-blue-bright; border-radius: 0 0 10px 10px; font-size: .85em; }
-.reveal .concept-card:nth-child(3n+2) { border-color: $fb-fox-bright; }
-.reveal .concept-card:nth-child(3n+3) { border-color: $fb-green-bright; }
+.reveal .concept-card.pro { border-color: $fb-green-bright; }
+.reveal .concept-card.con { border-color: $fb-red-bright; }
 .reveal .concept-card strong { display: block; margin-bottom: .5em; color: $fb-text; }
 .reveal .concept-card p { margin: 0; }
 .reveal .map-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: chapter; }
