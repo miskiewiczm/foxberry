@@ -116,6 +116,8 @@ Klasa `.bar-X` zmienia kolor ramki lub paska dowolnego bloku (np. `.concept-card
 
 **Układy:**
 - `.card-grid` z `.concept-card`: siatka 3 kart; dodaj `.two-cards` dla 2. Pierwsze zdanie w karcie jako `**Tytuł**`. Paski wszystkich kart są niebieskie (informacja): równorzędne warianty wyglądają równo. Za i przeciw: `::: {.concept-card .pro}` (zielony pasek, jak `tip`) i `::: {.concept-card .con}` (czerwony, jak `important`).
+- `.screenshot`: zrzut ekranu albo zdjęcie z białym tłem, `![](login.png){.screenshot}`: cienka ramka i zaokrąglenie, bez marginesu.
+- `.figure-panel`: szare tło pod rysunkiem, gdy kilka rysunków stoi obok siebie (np. w `.columns`); pojedynczy rysunek w kolorach motywu nie ma tła ani ramki.
 - `.map-grid` z `.map-item`: mapa wykładu, numerowana automatycznie (01, 02, …).
 - `.layer-stack` z `.layer-item`: do 4 warstw, schodkowo (np. model warstwowy).
 - `.chapter-design` na slajdzie (`## Tytuł {.chapter-design}`): ciemny slajd rozdziału; wewnątrz `.eyebrow`, `.chapter-lead`, `.chapter-trail`.

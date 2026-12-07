@@ -72,9 +72,12 @@ On Linux the folder is `~/.local/share/typst/packages/local/foxberry`. Then `#im
 |---|---|
 | `note`, `tip`, `warning`, `caution`, `important` | callouts: `#note([Title])[text]`, title may be `none` |
 | `takeaway[…]` | the one sentence to remember, at the end of a slide |
+| `badge(tone: none)[…]` | inline label at the paragraph size, semibold, rounded 3pt; `tone: "green"` and the other accent names pick the badge background |
 | `cards([…], […], …)` | side-by-side cards with blue bars; a `*bold*` first line is the card title; `tones: ("pro", "con")` colors the bars green and red |
 | `source[…]` | small gray source line |
 | `figure-full(image(…))` | a figure that fills the free height of the slide |
+| `screenshot(image(…))` | a screenshot or photo: thin frame, rounded corners, no margin |
+| `figure-panel(…)` | a gray panel behind a figure, for figures side by side |
 | `definition`, `theorem`, `lemma`, `corollary`, `example`, `remark` | math environments; `title:`, `label:` and `numbered: false` optional |
 | `thm-ref(<label>)` | reference to an environment: “Theorem 2”, or just “2” with `name: false` |
 | `proof[…]` | proof, ends with a square |

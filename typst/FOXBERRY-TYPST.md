@@ -77,8 +77,11 @@ Treść slajdu.
 | `takeaway` | jedno zdanie do zapamiętania, na końcu slajdu | `#takeaway[…]` |
 | `cards` | 2–3 równoległe pojęcia, warianty, opcje obok siebie (wszystkie paski niebieskie) | `#cards([*Tytuł* treść], [*Tytuł* treść])` |
 | `cards(tones:)` | za i przeciw: zielony pasek „za”, czerwony „przeciw” | `#cards(tones: ("pro", "con"), [*Za* …], [*Przeciw* …])` |
+| `badge` | etykieta w linii tekstu: status, wersja, norma | `#badge[beta]`, `#badge(tone: "green")[FIDO2]`; `tone`: `blue`, `green`, `yellow`, `orange`, `red`, `purple`, `fox` |
 | `source` | źródło, przypis bibliograficzny, na dole slajdu | `#source[…]` |
 | `figure-full` | rysunek na całą wolną wysokość slajdu | `#figure-full(image("x.svg"))` |
+| `screenshot` | zrzut ekranu albo zdjęcie z białym tłem: cienka ramka i zaokrąglenie, bez marginesu | `#screenshot(image("login.png", width: 80%))` |
+| `figure-panel` | szare tło pod rysunkiem, gdy kilka rysunków stoi obok siebie | `#grid(columns: (1fr, 1fr), gutter: 1em, figure-panel(cetz.canvas(…)), figure-panel(cetz.canvas(…)))` |
 | tabela | zestawienie | zwykłe `#table(columns: …, table.header(…), …)`; motyw nadaje styl (85% tekstu). Domyślnie kolumny `auto` (`columns: 3`): tabela ma szerokość treści i jest wyśrodkowana. Kolumny `fr` (`columns: (1fr, 1.4fr)`) rozciągają ją na szerokość akapitu; tylko gdy w komórkach są zdania, które muszą się zawijać. Za wysoką tabelę zmniejsz punktowo: `#text(.8em, table(…))` |
 
 - Na jednym slajdzie **najwyżej dwa pudełka** (callout, środowisko, takeaway). Więcej pudełek to już kakofonia; podziel slajd.
@@ -104,7 +107,7 @@ Import motywu udostępnia nazwy kolorów. **Nazwy `blue`, `green`, `red`, `orang
 | `bg`, `surface`, `surface-2`, `border` | tło slajdu, tło pudełek, tło nagłówka tabeli, linie |
 | `blue`, `green`, `yellow`, `orange`, `red`, `purple`, `fox` | tekst w kolorze akcentu (kontrast ≥ 4.5:1) |
 | `blue-bright`, `green-bright`, `yellow-bright`, `orange-bright`, `red-bright`, `fox-bright` | linie, strzałki, punkty, krawędzie (nie tekst) |
-| `fox-badge` | jasne tło z ciemnym tekstem |
+| `fox-badge`, `blue-badge`, `green-badge`, `yellow-badge`, `orange-badge`, `red-badge`, `purple-badge` | jasne tło z ciemnym tekstem (odznaki) |
 
 Zasady:
 
@@ -151,6 +154,7 @@ Każdy krok to osobna strona PDF. Używaj kroków tam, gdzie kolejność odsłan
 - Kolejność kolorów serii danych: `blue-bright`, `fox-bright`, `green-bright`, `orange-bright`, `purple`, `yellow-bright`, `red-bright`. Czerwień zostaw na koniec albo na „złe” wartości.
 - **Pułapka:** `#text(blue)[$x$]` zostawia wzór fioletowym, bo motyw koloruje wzory regułą `show`. Wzór w innym kolorze: `#{ show math.equation: set text(fill: blue); $x$ }`.
 - Rysunek ma stały rozmiar: przytnij punkty do okna, jak wyżej, i dobierz `length` tak, żeby rysunek zmieścił się pod tytułem (wolne jest około 540 pt wysokości).
+- **Tło i ramka.** Pojedynczy rysunek w kolorach motywu stoi bez ramki i bez tła: osie, punkty i wektory są w kolorach palety, więc należą do slajdu. Gdy dwa lub trzy rysunki stoją obok siebie (np. dobra i zła baza), każdy dostaje `figure-panel`; bez tła zlałyby się w jeden rysunek. Nie łącz `figure-panel` z rysunkiem, który ma własną ramkę (np. kwadrat $ZZ_q^2$). Zrzuty ekranu i zdjęcia (obce obrazy z białym tłem) idą przez `screenshot`; bez ramki ich biała krawędź tnie slajd.
 - Rysunek liczony z parametrów (jak krata powyżej) jest lepszy od rysowanego punkt po punkcie: zmiana bazy w jednym miejscu zmienia cały rysunek.
 
 ## 9. Typografia

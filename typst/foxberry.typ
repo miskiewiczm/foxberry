@@ -25,6 +25,13 @@
 #let fox = rgb("#A35E75")
 #let fox-bright = rgb("#BC7890")
 #let fox-badge = rgb("#DEC0CC")
+// badge backgrounds (dark text on top), the same as $fb-X-badge in Reveal
+#let blue-badge = rgb("#A7BDD4")
+#let green-badge = rgb("#AAC396")
+#let yellow-badge = rgb("#E5C4A1")
+#let orange-badge = rgb("#DEAB9B")
+#let red-badge = rgb("#D5989E")
+#let purple-badge = rgb("#CAB0C6")
 #let fox-line = color.mix(fox-bright, fox-badge, space: rgb)
 
 #let sans = "Fira Sans" // the Condensed width is selected with stretch: 75%
@@ -45,8 +52,20 @@
 #let takeaway(body) = block(width: 100%, fill: surface, stroke: (left: 4.5pt + blue-bright), inset: (x: .8em, y: .6em), body)
 // a figure that takes all the free height of the slide
 #let figure-full(img) = block(width: 100%, height: 1fr, align(center + horizon, img))
+// a gray panel for drawings side by side, so they read as separate pictures;
+// a single drawing in the theme colors needs no frame
+// screenshots and photos have their own white background: a thin frame and rounded
+// corners, no margin, so the picture keeps its size; the frame color is that of code blocks
+#let screenshot(img) = block(stroke: .75pt + border, radius: 4pt, clip: true, img)
+#let figure-panel(body) = block(width: 100%, fill: surface, radius: 4pt, inset: .5em, align(center, body))
 // list bullet; not called `dot`, which would hide the math symbol in $a dot b$
 #let list-dot(..args) = box(baseline: -.16em, circle(radius: .17em, ..args))
+// inline label at the paragraph size; outset, not inset, so the line spacing stays the same
+#let badge-fills = (blue: blue-badge, green: green-badge, yellow: yellow-badge, orange: orange-badge,
+  red: red-badge, purple: purple-badge, fox: fox-badge)
+#let badge(tone: none, body) = box(
+  fill: if tone == none { surface-2 } else { badge-fills.at(tone) },
+  radius: 3pt, inset: (x: .3em), outset: (y: .18em), text(ink, weight: 600, body))
 #let source(body) = block(above: 1.1em, text(.55em, muted, { set par(justify: false); body }))
 // cards are equal by default: one blue bar for all, the information color (as note);
 // the color never depends on the position, since the order of cards means nothing.

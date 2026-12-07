@@ -310,6 +310,11 @@ $mermaid-font-family: $fb-font-sans;
 .reveal .slides section.section-slide.present { display: flex !important; flex-direction: column; justify-content: center; height: 100%; }
 .reveal .section-slide h2 { color: $fb-chapter; border: 0; font-size: 2em; }
 
+// screenshots and photos: thin frame and rounded corners, no margin, as screenshot in Typst
+.reveal img.screenshot, .reveal .screenshot img { border: 1px solid $fb-border; border-radius: 6px; }
+// a gray panel for figures side by side, as figure-panel in Typst
+.reveal .figure-panel { background: $fb-surface; border-radius: 6px; padding: .5em; text-align: center; }
+
 // Cards
 .reveal .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 1em 0; }
 .reveal .card-grid.two-cards, .reveal .two-cards .card-grid { grid-template-columns: repeat(2, 1fr); }
@@ -330,7 +335,7 @@ $mermaid-font-family: $fb-font-sans;
 .reveal .takeaway, .reveal .control-band, .reveal .scenario-intro, .reveal .note-band, .reveal .fox-band {
   padding: .55em .8em; margin: .8em 0; border-left: 6px solid; color: $fb-text;
 }
-.reveal .takeaway      { background: mix($fb-blue-badge, $fb-bg, $fb-band-mix);   border-color: $fb-blue-bright; }
+.reveal .takeaway      { background: $fb-surface; border-color: $fb-blue-bright; }  // as Typst: the gray of callouts and cards
 .reveal .control-band  { background: mix($fb-green-badge, $fb-bg, $fb-band-mix);  border-color: $fb-green-bright; }
 .reveal .scenario-intro{ background: mix($fb-orange-badge, $fb-bg, $fb-band-mix); border-color: $fb-orange-bright; }
 .reveal .note-band     { background: mix($fb-yellow-badge, $fb-bg, $fb-band-mix); border-color: $fb-yellow-bright; }
