@@ -55,7 +55,21 @@ typst watch --root . lecture.typ
 Options of `foxberry.with(…)`:
 
 - `lang: "pl"` (default) or `"en"`: names of the math environments and the Polish non-breaking space after one-letter words;
-- `aspect: "16-9"` (default) or `"16-10"`: the height stays 600 pt and only the width changes, so text sizes are the same in both.
+- `aspect: "16-9"` (default) or `"16-10"`: the height stays 600 pt and only the width changes, so text sizes are the same in both;
+- `style: "quiet"` (default) or `"vivid"`: see [Styles](#styles).
+
+## Styles
+
+![The example deck in the vivid style: title slide with the palette stripe, a section slide, callouts with icons, identity-colored cards and numbers, colored math environments](../docs/img/typst-vivid.png)
+
+`quiet` is the lecture style: color only for meaning, typography for structure. `vivid` is for popular talks: tinted boxes with rounded corners, icons in callout titles, blue `===` headings and list markers, a foxberry section slide, a palette stripe on the title slide, a color for each kind of math environment, and identity colors for variants in `cards`. Both styles share the functions, text sizes and spacing, so switching a deck from one to the other moves nothing on any slide.
+
+```sh
+typst compile example.typ                                       # quiet
+typst compile --input style=vivid example.typ example-vivid.pdf   # vivid
+```
+
+The vivid style exists only in Typst; the Reveal theme follows the quiet style.
 
 ### As a local package
 
@@ -73,7 +87,8 @@ On Linux the folder is `~/.local/share/typst/packages/local/foxberry`. Then `#im
 | `note`, `tip`, `warning`, `caution`, `important` | callouts: `#note([Title])[text]`, title may be `none` |
 | `takeaway[…]` | the one sentence to remember, at the end of a slide |
 | `badge(tone: none)[…]` | inline label at the paragraph size, semibold, rounded 3pt; `tone: "green"` and the other accent names pick the badge background |
-| `cards([…], […], …)` | side-by-side cards with blue bars; a `*bold*` first line is the card title; `tones: ("pro", "con")` colors the bars green and red |
+| `cards([…], […], …)` | side-by-side cards with blue bars; a `*bold*` first line is the card title; `tones: ("pro", "con")` colors the bars green and red; palette names (`"blue"`, `"frost"`, `"purple"`, `"fox"`, …) give variants an identity color, shown in vivid only |
+| `stats((tone, [value], [caption]), …)` | big numbers with short captions in boxes of equal height; the tone shows in vivid only |
 | `source[…]` | small gray source line |
 | `figure-full(image(…))` | a figure that fills the free height of the slide |
 | `screenshot(image(…))` | a screenshot or photo: thin frame, rounded corners, no margin |
