@@ -72,12 +72,16 @@
 // tones: ("pro", "con", none, …) for arguments for and against, in the callout
 // colors: pro as tip (green), con as important (red).
 #let card-bars = (pro: green-bright, con: red-bright)
+// The bar is a block inside the cell, not a top stroke: a stroke is centered on the edge, so its
+// ends stuck out past the fill by half its width. Grid cells keep the cards at equal height.
 #let cards(tones: (), ..items) = grid(
   columns: (1fr,) * items.pos().len(), gutter: 16pt,
-  ..items.pos().enumerate().map(((i, body)) => grid.cell(
-    fill: surface, inset: .68em, stroke: (top: 4.5pt + { let t = tones.at(i, default: none); if t == none { blue-bright } else { card-bars.at(t) } }),
-    text(.85em, { set par(justify: false); show strong: it => block(below: 1.15em, it); body }),
-  )),
+  ..items.pos().enumerate().map(((i, body)) => grid.cell(fill: surface, inset: 0pt, {
+    let t = tones.at(i, default: none)
+    block(width: 100%, height: 4.5pt, below: 0pt, fill: if t == none { blue-bright } else { card-bars.at(t) })
+    block(width: 100%, inset: .68em,
+      text(.85em, { set par(justify: false); show strong: it => block(below: 1.15em, it); body }))
+  })),
 )
 
 // ── Math environments ────────────────────────────────────────────────────
