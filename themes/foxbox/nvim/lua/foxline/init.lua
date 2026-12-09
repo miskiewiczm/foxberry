@@ -282,11 +282,14 @@ end
 
 local function theme()
   local c = COLORS[variant()]
+  -- z (the clock, at the right end) is given its own quiet color; left out, lualine would mirror
+  -- a, and the clock would change color with the mode
   local function mode(color)
     return {
       a = { fg = color, bg = "NONE", gui = "bold" },
       b = { fg = c.b, bg = "NONE" },
       c = { fg = c.c, bg = "NONE" },
+      z = { fg = c.c, bg = "NONE" },
     }
   end
   return {
