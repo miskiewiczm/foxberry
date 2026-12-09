@@ -165,6 +165,16 @@ source /path/to/foxberry/themes/shell/foxberry.zsh
 It sets `LS_COLORS`, `EZA_COLORS`, fzf colors and the autosuggestion color, loads the fast-syntax-highlighting styles, and wraps `htop` (htop has no themes; its bars are black text on cyan, which is unreadable on a light background, so the wrapper lightens ANSI 0 while htop runs).
 </details>
 
+<details><summary><b>foxbox</b>: the prompt and the Neovim status line in a rounded box with a shadow</summary>
+
+The terminal itself draws the box, with the kitty graphics protocol, under an ordinary Starship prompt and under lualine. It works in Ghostty, kitty and terminals built on libghostty, but not inside tmux. For the zsh prompt:
+```sh
+source /path/to/foxberry/themes/foxbox/foxbox.plugin.zsh   # in ~/.zshrc, after starship init
+foxbox on
+```
+For Neovim, copy `themes/foxbox/nvim/lua/` into `~/.config/nvim/lua/`. Details, settings and limits are in [themes/foxbox/README.md](themes/foxbox/README.md).
+</details>
+
 <details><summary><b>btop</b></summary>
 
 ```sh

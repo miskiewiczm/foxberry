@@ -1,0 +1,118 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# foxbox: the Starship prompt that goes in the box. The terminal draws the box itself (kitty
+# graphics protocol), so nothing here has a background: colored text on the box. The first
+# line goes in the box, the second (the ❯) gets its shadow. Keep two spaces at both ends of
+# the first line: one column of margin and one inside the box.
+# foxbox picks the palette for the variant (zstyle ':foxbox:' palettes dark-name light-name).
+
+command_timeout = 2000
+
+# foxbox prints the blank line itself, before it draws the box
+add_newline = false
+
+# set by foxbox for the variant; this value is only the default
+palette = 'foxbox_dark'
+
+format = """
+  [ ⌘](fg:logo bold)\
+$directory\
+$git_branch\
+$git_status\
+$nodejs\
+$bun\
+$rust\
+$golang\
+$php\
+$python\
+$conda\
+$fill\
+${custom.clock}  \
+\n $character"""
+
+[fill]
+symbol = " "
+
+[directory]
+style = "fg:dir bold"
+format = "[  $path]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+[git_branch]
+symbol = ""
+style = "fg:git"
+format = '[   $symbol $branch]($style)'
+
+[git_status]
+style = "fg:git"
+format = '[( $all_status$ahead_behind)]($style)'
+
+[nodejs]
+symbol = ""
+style = "fg:lang"
+format = '[   $symbol ($version)]($style)'
+
+[bun]
+symbol = ""
+style = "fg:lang"
+format = '[   $symbol ($version)]($style)'
+
+[rust]
+symbol = ""
+style = "fg:lang"
+format = '[   $symbol ($version)]($style)'
+
+[golang]
+symbol = ""
+style = "fg:lang"
+format = '[   $symbol ($version)]($style)'
+
+[php]
+symbol = ""
+style = "fg:lang"
+format = '[   $symbol ($version)]($style)'
+
+[python]
+symbol = ""
+style = "fg:lang"
+format = '[   $symbol( $version)(\(#$virtualenv\))]($style)'
+
+[conda]
+symbol = " "
+style = "fg:lang"
+format = '[   $symbol$environment]($style)'
+ignore_base = false
+
+[custom.clock]
+# the clock face icon shows the current full hour (nf-md-clock_time_*)
+command = "h=$(date +%l | tr -d ' '); case $h in 1) i=󱑋;; 2) i=󱑌;; 3) i=󱑍;; 4) i=󱑎;; 5) i=󱑏;; 6) i=󱑐;; 7) i=󱑑;; 8) i=󱑒;; 9) i=󱑓;; 10) i=󱑔;; 11) i=󱑕;; 12) i=󱑖;; esac; printf '%s %s' $i $(date +%R)"
+when = true
+shell = ["sh"]
+style = ""
+format = '[$output](fg:clock)'
+
+# ── Palettes ──────────────────────────────────────────────────────────────
+# Dark: the box is nord1 #3B4252 on the terminal background #2E3440.
+[palettes.foxbox_dark]
+logo = "#d8dee9"
+# the folder in frost (nord7), as the folders in the Zed tree
+dir = "#8fbcbb"
+git = "#aeb7c6"
+lang = "#81a1c1"
+clock = "#aeb7c6"
+
+# Light: the box is the slide window paper #EFF2F6 on the terminal background #E5E9F0.
+[palettes.foxbox_light]
+logo = "#2e3440"
+# the folder in Foxberry frost, as the folders in the Zed tree
+dir = "#36816f"
+git = "#6a7488"
+lang = "#5374b3"
+clock = "#6a7488"
