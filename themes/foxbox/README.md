@@ -79,15 +79,21 @@ vim.g.foxbox_dir = "~/path/to/foxbox"
 - **lualine:** colored text with no backgrounds and no separators, with a column of margin at both ends.
 - **`laststatus = 3`:** one status line for the whole window.
 - **Backgrounds removed:** `StatusLine`, `StatusLineNC`, Trouble's status line groups and `NoiceCmdline`. Any background in the status line hides the box, even one in the terminal's own color.
-- **noice:** the bottom search line (LazyVim's `bottom_search`) moves inside the box. This touches noice internals. If a noice update breaks it, the search line simply stays at the left edge. To set it yourself instead, use `views = { cmdline = { position = { col = 2 } } }` in noice's options.
+- **noice:** its bottom command line (LazyVim's `bottom_search`, or `cmdline.view = "cmdline"`) lines up with lualine's text. It goes on the command line row when there is one, else over the status line. This touches noice internals. If a noice update breaks it, the line simply stays at the left edge.
 
 The colorscheme must have a transparent background (`Normal` with no `bg`), or the box lies hidden under it.
 
 **The shadow.**
 
-- **With a command line** (`cmdheight` ≥ 1): the shadow lies on it.
+- **With a command line** (`cmdheight` ≥ 1): the shadow lies on it, in every terminal.
 - **With `cmdheight = 0`:** the shadow hangs into the window padding below the last row. Give it room with `window-padding-y = 5,12` in Ghostty.
-- **In kitty:** no shadow, because kitty clips images to the cell grid.
+- **In kitty and Rex with `cmdheight = 0`:** no shadow. kitty clips images to the cell grid, and Rex clips them to the pane.
+
+noice sets `cmdheight` to 0 when it takes over the messages. To keep the command line row for the shadow, and still have noice's command line in it, use this in noice's options (lazy.nvim):
+
+```lua
+{ "folke/noice.nvim", opts = { cmdline = { view = "cmdline" }, messages = { enabled = false } } }
+```
 
 ## How it works
 
@@ -121,4 +127,5 @@ python3 render.py --cell 18x40 --cols 100 --png /tmp/foxbox
 - After a resize, the box fits the new width at the next prompt; earlier prompts keep their width.
 - A change of the variant or of the font size sends new caps, so earlier prompts lose their boxes.
 - The prompt box covers the first prompt line and the shadow the second. A one-line or three-line prompt needs changes.
+- foxline follows `cmdheight` changes, but not a status line other than the global one (`laststatus = 3`).
 - Tested in Ghostty, kitty and Rex on macOS.

@@ -12,7 +12,7 @@
 -- How it works. With laststatus = 3 there is one status line, on a known row, as wide as the
 -- terminal. The box lies on it, under the cell backgrounds. The shadow lies on the command line
 -- below, under its text; with cmdheight = 0 it hangs from the status line into the window padding
--- (Ghostty draws there; kitty clips images to the cell grid, so there is no shadow in kitty).
+-- (Ghostty draws there; kitty and Rex clip images to the cell grid, so there is no shadow there).
 --
 -- Neovim does not know about the images, and some redraws clear the screen and the images with
 -- it, so every draw sends the images again and places them. Sending an image under an id the
@@ -70,8 +70,10 @@ local function supported()
     or vim.env.FOXBOX_FORCE ~= nil
 end
 
-local function clips_to_grid() -- kitty does not draw images outside the cell grid
-  return vim.env.KITTY_WINDOW_ID ~= nil or vim.env.TERM == "xterm-kitty"
+-- kitty does not draw images outside the cell grid, and Rex keeps them inside the pane (panes sit
+-- side by side), so a shadow cannot hang below the last row there; Ghostty draws into the padding
+local function clips_to_grid()
+  return vim.env.KITTY_WINDOW_ID ~= nil or vim.env.TERM == "xterm-kitty" or vim.env.TERM_PROGRAM == "rex"
 end
 
 -- The terminal device. Since Neovim 0.10 the server, which runs this code, is a child of the TUI
@@ -218,9 +220,9 @@ end
 
 -- ── noice ─────────────────────────────────────────────────────────────────────
 
--- noice shows the search line (LazyVim's bottom_search preset) on the last row, over the status
--- line, from its first column, which is the margin left of the box: foxline moves it inside the
--- box, where lualine's text begins. noice makes its views once, at setup, and rebuilds a view's
+-- noice shows its bottom command line (LazyVim's bottom_search preset, or cmdline.view = "cmdline")
+-- from the first column, which is the margin left of the box: foxline moves it in line with
+-- lualine's text, on the command line row when there is one. noice makes its views once, at setup, and rebuilds a view's
 -- options from a copy it keeps in the view, so the config, the views and their copies all change.
 -- These are noice internals, so every step is guarded; at worst the search line stays where it
 -- was. (Without foxline's help: views = { cmdline = { position = { col = 2 } } } in noice's opts.)
@@ -258,7 +260,10 @@ local function noice_fit()
   for _, t in ipairs(tables) do
     state.noice[t.opts] = state.noice[t.opts]
       or { position = vim.deepcopy(t.opts.position), size = vim.deepcopy(t.opts.size) }
-    t.opts.position = vim.tbl_extend("force", t.opts.position or {}, { col = 2 })
+    -- with a command line below the status line, on the command line (noice's "100%" is the
+    -- bottom of the editor area, which ends at the status line); else over the status line
+    local row = vim.o.cmdheight > 0 and vim.o.lines - 1 or "100%"
+    t.opts.position = vim.tbl_extend("force", t.opts.position or {}, { row = row, col = 2 })
     t.opts.size = vim.tbl_extend("force", t.opts.size or {}, { width = math.max(vim.o.columns - 4, 1) })
   end
   state.noice_count = #tables
@@ -394,6 +399,8 @@ function M.on(opts)
       M.draw()
     end,
   })
+  -- the status line moves with cmdheight, and the shadow's place with it
+  vim.api.nvim_create_autocmd("OptionSet", { group = group, pattern = "cmdheight", callback = M.draw })
   vim.api.nvim_create_autocmd("VimLeavePre", { group = group, callback = M.off })
   M.draw()
 end
