@@ -537,7 +537,9 @@
   set table(
     inset: (x: .7em, y: .5em), align: left + horizon,
     // vivid: a blue header row
-    fill: (_, y) => if desk { if y == 0 { chrome } else if calc.even(y) { color.mix(paper, chrome) } else { paper } } else if y == 0 { if vivid { tint(blue-badge, 80%) } else { surface-2 } } else if calc.even(y) { surface },
+    // desk: the header shades the first row, as the title bar shades the slide (a gradient fill,
+    // so it takes no room; it starts at the ink of drop-shadow and fades within the row's top third)
+    fill: (_, y) => if desk { if y == 0 { chrome } else if y == 1 { gradient.linear((color.mix((ink, 12%), (paper, 88%)), 0%), (paper, 32%), (paper, 100%), dir: ttb) } else if calc.even(y) { color.mix(paper, chrome) } else { paper } } else if y == 0 { if vivid { tint(blue-badge, 80%) } else { surface-2 } } else if calc.even(y) { surface },
     stroke: (_, y) => (bottom: if desk { .75pt + border } else if y == 0 { 1.5pt + blue-bright } else { .75pt + border }),
   )
   // tables at 85% of the body text, like cards; columns: (1fr, …) fills the width,
