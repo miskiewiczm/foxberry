@@ -90,15 +90,19 @@
 #let paper = rgb("#EFF2F6")  // Zed / VS Code editor
 #let chrome = rgb("#DFE3EA") // Zed / VS Code tab bar, panels
 #let rail = rgb("#C9D0DC")   // lualine section B, separators
+#let desk-text = rgb("#434C5E") // Nord 2: the text, ### headings and pills, a step lighter than ink;
+                                // slide titles stay in ink
 #let desk-radius = 8pt
-// Typst has no blur: two transparent layers under the window, wider only at the bottom (outset),
-// make the shadow. Outset takes no room, so a window is as tall as the box it replaces, and nothing
+// Typst has no blur: three transparent layers under the window, wider only at the bottom (outset),
+// make the shadow, in three even steps (about 11.5%, 7.8% and 4% ink) of 1.125pt, counted from the
+// outer edge of the .75pt frame, which covers .375pt of the first layer. Outset takes no room, so a window is as tall as the box it replaces, and nothing
 // is measured, so a show rule can wrap its own element. fit: true for tables and pictures, which
 // are narrower than the slide (a box takes the width of its content, a block the full width).
 #let shadowed(radius: desk-radius, fit: false, body) = {
   let layer = if fit { box } else { block }
-  layer(fill: ink.transparentize(95%), radius: radius, outset: (bottom: 3pt, x: .3pt),
-    layer(fill: ink.transparentize(93%), radius: radius, outset: (bottom: 1.2pt), body))
+  layer(fill: ink.transparentize(96%), radius: radius, outset: (bottom: 3.75pt, x: .35pt),
+    layer(fill: ink.transparentize(96%), radius: radius, outset: (bottom: 2.625pt),
+      layer(fill: ink.transparentize(96%), radius: radius, outset: (bottom: 1.5pt), body)))
 }
 #let win-dots = box(height: .5em, align(horizon, stack(dir: ltr, spacing: 4.5pt,
   ..range(3).map(_ => circle(radius: 3.8pt, fill: rgb("#BCC4D1"))))))
@@ -134,7 +138,11 @@
       if title != none {
         block(width: 100%, below: 0pt, fill: tint(badge, 25%), stroke: (bottom: .75pt + tint(badge, 45%)), inset: (x: .7em, top: .6em, bottom: half),
           small(grid(columns: (auto, 1fr), column-gutter: .45em, align: horizon, glyph-dot(glyph, bright), text(c, weight: 700, title))))
-        block(width: 100%, inset: (x: .7em, top: half, bottom: .6em), small(body))
+        // the title bar shades the body, as it does the slide (place takes no room)
+        block(width: 100%, inset: (x: .7em, top: half, bottom: .6em), {
+          place(top + left, dx: -.7em, dy: -half, drop-shadow(width: 100% + 1.4em, height: 6pt))
+          small(body)
+        })
       } else {
         grid(columns: (4.5pt, 1fr), grid.cell(fill: bright)[], block(width: 100%, inset: (left: .7em - 4.5pt, right: .7em, y: .6em), small(body)))
       })))
@@ -162,10 +170,11 @@
 
 // vivid: the loudest box on the slide, a strong blue tint and semibold text, at the same size
 #let takeaway(body) = context if fb-style.get() == "desk" {
-  // the loudest window: a light blue tint and semibold text. The left inset adds the width of
+  // the loudest window: a light blue tint and medium text (semibold stood out too much next to the
+  // tint, the frame and the shadow). The left inset adds the width of
   // the quiet line, so the text keeps exactly the same width
   shadowed(block(width: 100%, fill: tint(blue-badge, 30%), stroke: .75pt + border, radius: desk-radius,
-    inset: (left: .8em + 4.5pt, right: .8em, y: .6em), text(weight: 600, body)))
+    inset: (left: .8em + 4.5pt, right: .8em, y: .6em), text(weight: 500, body)))
 } else if fb-style.get() == "vivid" {
   block(width: 100%, fill: tint(blue-badge, 75%), radius: vivid-radius, inset: (x: .8em, y: .6em), text(weight: 600, body))
 } else {
@@ -216,7 +225,7 @@
   red: red-badge, purple: purple-badge, fox: fox-badge)
 #let badge(tone: none, body) = box(
   fill: if tone == none { surface-2 } else { badge-fills.at(tone) },
-  radius: 3pt, inset: (x: .3em), outset: (y: .18em), text(ink, weight: 600, body))
+  radius: 3pt, inset: (x: .3em), outset: (y: .18em), context text(if fb-style.get() == "desk" { desk-text } else { ink }, weight: 600, body))
 #let source(body) = block(above: 1.1em, text(.55em, muted, { set par(justify: false); body }))
 // cards are equal by default: one blue bar for all, the information color (as note);
 // the color never depends on the position, since the order of cards means nothing.
@@ -239,7 +248,8 @@
       shadowed(block(width: 100%, height: h, fill: paper, stroke: .75pt + border, radius: desk-radius, clip: true, {
         v(4.5pt)
         block(width: 100%, inset: .68em, text(.85em, { set par(justify: false)
-          show strong: it => block(below: 1.15em, box(fill: badge, radius: 4pt, inset: (x: .45em), outset: (y: .3em), text(ink, weight: 700, it.body)))
+          // the pill at 60% of the badge color: the full color was heavy next to the pastel callout bars
+          show strong: it => block(below: 1.15em, box(fill: tint(badge, 60%), radius: 4pt, inset: (x: .45em), outset: (y: .3em), text(desk-text, weight: 700, it.body)))
           body }))
       }))
     }))
@@ -372,7 +382,7 @@
       columns: (1fr, auto, auto), rows: desk-bar-h, align: left + horizon, inset: (x: 14pt),
       utils.display-current-heading(level: 1),
       text(muted, [#calc.round(100 * n / total)%]),
-      grid.cell(inset: (left: 0pt, right: 8pt), box(fill: blue-badge, radius: 99pt, inset: (x: 9pt), outset: (y: 3.5pt), text(ink, str(n)))),
+      grid.cell(inset: (left: 0pt, right: 8pt), box(fill: blue-badge, radius: 99pt, inset: (x: 9pt), outset: (y: 3.5pt), text(desk-text, str(n)))),
     )
   }
 }))
@@ -486,7 +496,8 @@
   let page-width = if aspect == "16-10" { 960pt } else if aspect == "16-9" { 600pt * 16 / 9 } else {
     panic("aspect must be \"16-9\" or \"16-10\"")
   }
-  set text(font: sans, stretch: 75%, size: base, fill: ink, lang: lang, hyphenate: false)
+  // desk: the text a step lighter than ink, as everything around it is pale; titles keep ink
+  set text(font: sans, stretch: 75%, size: base, fill: if desk { desk-text } else { ink }, lang: lang, hyphenate: false)
   set par(leading: .69em, spacing: 1.4em, justify: true,
     justification-limits: (spacing: (min: 75%, max: 130%), tracking: (min: -.008em, max: .012em)))
   // .9em between items: a little more than the .69em between lines, so wrapped items stay apart.
@@ -509,14 +520,18 @@
   // does not stick to the first item.
   // vivid: ### in blue and bold, at the same size
   show heading.where(level: 3): it => block(above: 1.4em, below: .9em,
-    text(1.1em, if vivid { blue } else { ink }, weight: if vivid or desk { 700 } else { 600 }, it.body))
+    text(1.1em, if vivid { blue } else if desk { desk-text } else { ink }, weight: if vivid or desk { 700 } else { 600 }, it.body))
   // ####: Condensed like the body text, gray semibold
   show heading.where(level: 4): it => block(above: 1em, below: .5em, text(1em, muted, weight: 600, it.body))
 
   // code: inline in green and never bold, blocks at weight 500
   set raw(theme: "Foxberry.tmTheme")
-  show raw.where(block: false): set text(font: mono, size: 1.25em, weight: 400, fill: green)
-  show raw.where(block: false): it => box(fill: surface, outset: (y: .22em), inset: (x: .25em), radius: 3pt, it)
+  // desk: inline code is heavier, as it has no background to set it apart, and 4% larger, so its
+  // x-height meets Fira Sans Condensed's (measured on the rendered page: 75 px against 78 px)
+  show raw.where(block: false): set text(font: mono, size: if desk { 1.3em } else { 1.25em }, weight: if desk { 500 } else { 400 }, fill: green)
+  // desk: inline code without a background (on the paper it barely shows, and in a takeaway it
+  // breaks the band); the mono font and the color set it apart
+  show raw.where(block: false): it => if desk { it } else { box(fill: surface, outset: (y: .22em), inset: (x: .25em), radius: 3pt, it) }
   // 1.1em of the 0.8em Typst gives raw text: code blocks at 88% of the body text
   show raw.where(block: true): set text(font: mono, size: 1.1em, weight: 500)
   // desk: a code block is an editor pane. Its language sits in a tab in the top right corner,
