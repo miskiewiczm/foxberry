@@ -36,7 +36,7 @@ typst watch   wyklad.typ   # przebudowa przy każdym zapisie
 #show: foxberry.with(
   lang: "pl",                          // "pl" (domyślnie) albo "en": nazwy środowisk, twarde spacje
   aspect: "16-9",                      // albo "16-10"
-  style: "quiet",                      // "quiet" (domyślnie, wykład) albo "vivid" (wystąpienie popularnonaukowe)
+  style: "quiet",                      // "quiet" (domyślnie, wykład), "vivid" (wystąpienie popularnonaukowe) albo "desk" (okna jak na pulpicie)
   config-info(
     title: [Kryptografia postkwantowa],
     subtitle: [Kraty i problem LWE],
@@ -68,7 +68,14 @@ Treść slajdu.
 - środowiska mają kolor według rodzaju (definicja niebieska, twierdzenie fioletowe, przykład zielony, uwaga brązowa);
 - karty pokazują kolory tożsamości z `tones` (patrz zasada 2 w rozdziale 6).
 
-Oba style mają te same funkcje, rozmiary tekstu i odstępy, więc zmiana stylu nie przesuwa żadnego slajdu. Treść piszesz tak samo; zmieniasz tylko `style`.
+`style: "desk"` przenosi na slajdy wygląd pulpitu Foxberry: zamiast linii są powierzchnie.
+- każde pudełko jest oknem: jaśniejszy papier, cienka ramka, zaokrąglone rogi i miękki cień;
+- tytuł slajdu stoi na szarym pasku tytułu, pasek stanu ma numer strony w pigułce;
+- callouty mają przyciemniony pasek tytułu w kolorze roli, tytuły kart i autor są pigułkami, kod ma numery wierszy i zakładkę języka;
+- nazwy środowisk mają kolor według rodzaju (definicja frost, twierdzenie niebieskie, przykład zielony, uwaga foxberry), wzory wystawione zostają gołe;
+- strona tytułowa i slajd rozdziału mają trzy szare kropki okna.
+
+Wszystkie trzy style mają te same funkcje, rozmiary tekstu i odstępy, więc zmiana stylu nie przesuwa żadnego slajdu. Treść piszesz tak samo; zmieniasz tylko `style`.
 
 ## 4. Elementy
 

@@ -83,12 +83,62 @@
 #let palette-stripe(height: 14pt) = grid(columns: (1fr,) * 7, rows: height,
   ..(blue-bright, frost-bright, green-bright, yellow-bright, orange-bright, red-bright, fox-bright).map(c => rect(width: 100%, height: 100%, fill: c)))
 
+// ── desk ─────────────────────────────────────────────────────────────
+// the language of the Foxberry showcase: surfaces instead of lines. Boxes are windows: lighter
+// paper (the editor background), a thin frame, rounded corners, a soft shadow, and a title bar
+// in the tab-bar color. Color comes in pastel patches (pills, title bars), never in lines.
+#let paper = rgb("#EFF2F6")  // Zed / VS Code editor
+#let chrome = rgb("#DFE3EA") // Zed / VS Code tab bar, panels
+#let rail = rgb("#C9D0DC")   // lualine section B, separators
+#let desk-radius = 8pt
+// Typst has no blur: two transparent layers under the window, wider only at the bottom (outset),
+// make the shadow. Outset takes no room, so a window is as tall as the box it replaces, and nothing
+// is measured, so a show rule can wrap its own element. fit: true for tables and pictures, which
+// are narrower than the slide (a box takes the width of its content, a block the full width).
+#let shadowed(radius: desk-radius, fit: false, body) = {
+  let layer = if fit { box } else { block }
+  layer(fill: ink.transparentize(95%), radius: radius, outset: (bottom: 3pt, x: .3pt),
+    layer(fill: ink.transparentize(93%), radius: radius, outset: (bottom: 1.2pt), body))
+}
+#let win-dots = box(height: .5em, align(horizon, stack(dir: ltr, spacing: 4.5pt,
+  ..range(3).map(_ => circle(radius: 3.8pt, fill: rgb("#BCC4D1"))))))
+// a window: title bar with three dots and an optional title, then the body on paper
+#let window(title: none, inset: (x: .7em, y: .55em), fill: paper, body) = shadowed(
+  block(width: 100%, radius: desk-radius, stroke: .75pt + border, fill: fill, clip: true, {
+    block(width: 100%, fill: chrome, inset: (x: .65em, y: .42em), below: 0pt,
+      grid(columns: (auto, 1fr), column-gutter: .8em, align: horizon, win-dots,
+        text(.72em, muted, font: mono, if title != none { title } else { [] })))
+    block(width: 100%, inset: inset, body)
+  }))
+// a rounded label, as the PL / EN switch of the showcase
+#let pill(fill: chrome, fg: ink, body) = box(fill: fill, radius: 99pt, inset: (x: .75em, y: .42em), text(fg, weight: 600, body))
+// the three window dots, larger, as a quiet mark on the title and section slides
+// a soft shadow cast downward: a gradient from a faint ink to nothing. Light comes from above,
+// so the title bar shades the slide and the slide shades the status bar
+#let drop-shadow(width: 100%, height: 7pt) = rect(width: width, height: height, stroke: none,
+  fill: gradient.linear(ink.transparentize(88%), ink.transparentize(100%), dir: ttb))
+#let big-dots = stack(dir: ltr, spacing: 9pt, ..range(3).map(_ => circle(radius: 7pt, fill: rgb("#BCC4D1"))))
+
 // ── Building blocks ──────────────────────────────────────────────────────
 // quiet: a gray box with a line on the left. vivid: a tinted rounded box, the line clipped to its
 // corners, and a round glyph before the title. Same sizes and insets in both.
 #let callout(tone, glyph, title, body) = context {
   let (c, bright, badge) = tone-of(tone)
-  if fb-style.get() == "vivid" {
+  if fb-style.get() == "desk" {
+    // a window whose title bar takes the meaning color. The gap between the title and the body
+    // (1.1em of the small text in quiet) is split between the bar and the body: the same height.
+    let small(x) = text(.85em, { set par(leading: .75em); x })
+    let half = .85 * 1.1em / 2
+    // a window like the others, but quiet: a light wash in the title bar and a frame in the same hue
+    block(width: 100%, above: 1.15em, shadowed(block(width: 100%, radius: desk-radius, stroke: .75pt + tint(badge, 75%), fill: paper, clip: true,
+      if title != none {
+        block(width: 100%, below: 0pt, fill: tint(badge, 25%), stroke: (bottom: .75pt + tint(badge, 45%)), inset: (x: .7em, top: .6em, bottom: half),
+          small(grid(columns: (auto, 1fr), column-gutter: .45em, align: horizon, glyph-dot(glyph, bright), text(c, weight: 700, title))))
+        block(width: 100%, inset: (x: .7em, top: half, bottom: .6em), small(body))
+      } else {
+        grid(columns: (4.5pt, 1fr), grid.cell(fill: bright)[], block(width: 100%, inset: (left: .7em - 4.5pt, right: .7em, y: .6em), small(body)))
+      })))
+  } else if fb-style.get() == "vivid" {
     block(width: 100%, above: 1.15em, fill: tint(badge, 45%), radius: vivid-radius, clip: true,
       // the line is a column here, so the inset is smaller by its width: the text gets the same width as in quiet
       grid(columns: (4.5pt, 1fr), grid.cell(fill: bright)[], block(width: 100%, inset: (left: .7em - 4.5pt, right: .7em, y: .6em),
@@ -111,7 +161,12 @@
 #let important = callout.with("red", "!")
 
 // vivid: the loudest box on the slide, a strong blue tint and semibold text, at the same size
-#let takeaway(body) = context if fb-style.get() == "vivid" {
+#let takeaway(body) = context if fb-style.get() == "desk" {
+  // the loudest window: a light blue tint and semibold text. The left inset adds the width of
+  // the quiet line, so the text keeps exactly the same width
+  shadowed(block(width: 100%, fill: tint(blue-badge, 30%), stroke: .75pt + border, radius: desk-radius,
+    inset: (left: .8em + 4.5pt, right: .8em, y: .6em), text(weight: 600, body)))
+} else if fb-style.get() == "vivid" {
   block(width: 100%, fill: tint(blue-badge, 75%), radius: vivid-radius, inset: (x: .8em, y: .6em), text(weight: 600, body))
 } else {
   block(width: 100%, fill: surface, stroke: (left: 4.5pt + blue-bright), inset: (x: .8em, y: .6em), body)
@@ -121,6 +176,17 @@
 // The tone is an identity color, so quiet draws the number in ink with a blue rule.
 #let stats(..items) = context {
   let vivid = fb-style.get() == "vivid"
+  if fb-style.get() == "desk" {
+    // a window per number: a dark number, a short pill in the identity color
+    return equal-row(items.pos().map(((tone, value, caption)) => h => {
+      let (c, bright, badge) = tone-of(tone)
+      shadowed(block(width: 100%, height: h, fill: paper, stroke: .75pt + border, radius: desk-radius, inset: (x: .8em, y: .9em), {
+        block(below: .9em, text(3em, ink, weight: 700, value))
+        block(width: 2.6em, height: 4pt, radius: 2pt, fill: bright, below: .55em)
+        text(.85em, ink-2, caption)
+      }))
+    }))
+  }
   equal-row(items.pos().map(((tone, value, caption)) => h => {
     let (c, bright, badge) = if vivid { tone-of(tone) } else { (ink, blue-bright, none) }
     block(width: 100%, height: h, fill: if vivid { tint(badge, 35%) } else { surface },
@@ -137,8 +203,12 @@
 // a single drawing in the theme colors needs no frame
 // screenshots and photos have their own white background: a thin frame and rounded
 // corners, no margin, so the picture keeps its size; the frame color is that of code blocks
-#let screenshot(img) = context block(stroke: .75pt + border, radius: if fb-style.get() == "vivid" { vivid-radius } else { 4pt }, clip: true, img)
-#let figure-panel(body) = context block(width: 100%, fill: surface, radius: if fb-style.get() == "vivid" { vivid-radius } else { 4pt }, inset: .5em, align(center, body))
+#let screenshot(img) = context if fb-style.get() == "desk" {
+  shadowed(fit: true, block(stroke: .75pt + border, radius: desk-radius, clip: true, img))
+} else { block(stroke: .75pt + border, radius: if fb-style.get() == "vivid" { vivid-radius } else { 4pt }, clip: true, img) }
+#let figure-panel(body) = context if fb-style.get() == "desk" {
+  shadowed(block(width: 100%, fill: paper, stroke: .75pt + border, radius: desk-radius, inset: .5em, align(center, body)))
+} else { block(width: 100%, fill: surface, radius: if fb-style.get() == "vivid" { vivid-radius } else { 4pt }, inset: .5em, align(center, body)) }
 // list bullet; not called `dot`, which would hide the math symbol in $a dot b$
 #let list-dot(..args) = box(baseline: -.16em, circle(radius: .17em, ..args))
 // inline label at the paragraph size; outset, not inset, so the line spacing stays the same
@@ -159,9 +229,21 @@
   let vivid = fb-style.get() == "vivid"
   let card-tone(i) = {
     let t = tones.at(i, default: none)
-    if t == none { tone-of("blue") } else if vivid or t in ("pro", "con") { tone-of(t) } else { let _ = tone-of(t); tone-of("blue") }
+    if t == none { tone-of("blue") } else if vivid or fb-style.get() == "desk" or t in ("pro", "con") { tone-of(t) } else { let _ = tone-of(t); tone-of("blue") }
   }
-  if vivid {
+  if fb-style.get() == "desk" {
+    // windows; the bold title becomes a pastel pill, like a prompt segment. The pill uses outset,
+    // so the line is as tall as in quiet, and the space of the quiet bar stays empty.
+    equal-row(items.pos().enumerate().map(((i, body)) => h => {
+      let (c, bright, badge) = card-tone(i)
+      shadowed(block(width: 100%, height: h, fill: paper, stroke: .75pt + border, radius: desk-radius, clip: true, {
+        v(4.5pt)
+        block(width: 100%, inset: .68em, text(.85em, { set par(justify: false)
+          show strong: it => block(below: 1.15em, box(fill: badge, radius: 4pt, inset: (x: .45em), outset: (y: .3em), text(ink, weight: 700, it.body)))
+          body }))
+      }))
+    }))
+  } else if vivid {
     // rounded, tinted cards; the title takes the tone's text color
     equal-row(items.pos().enumerate().map(((i, body)) => h => {
       let (c, bright, badge) = card-tone(i)
@@ -206,6 +288,10 @@
 // remark yellow), a tinted rounded box and a top bar, so environments do not look like callouts
 #let env-tones = (definition: "blue", theorem: "purple", lemma: "purple", corollary: "purple",
   example: "green", remark: "yellow")
+// desk: a definition in frost (a new term), theorems in blue (a claim), a remark in foxberry
+// (an aside from the author; the bronze yellow reads weakest as text); math itself stays purple
+#let desk-env-tones = (definition: "frost", theorem: "blue", lemma: "blue", corollary: "blue",
+  example: "green", remark: "fox")
 #let math-indent = 1.6em
 #let math-inset = .7em
 
@@ -217,11 +303,14 @@
   if label != none [#metadata(kind)#label]
   context {
     let vivid = fb-style.get() == "vivid"
-    let (tc, tbright, tbadge) = tone-of(env-tones.at(kind))
+    // desk colors the run-in title like vivid (definition blue, theorems purple, example green,
+    // remark yellow); the window itself stays neutral
+    let colored = vivid or fb-style.get() == "desk"
+    let (tc, tbright, tbadge) = tone-of((if fb-style.get() == "desk" { desk-env-tones } else { env-tones }).at(kind))
     // the size and leading of a paragraph: an environment is content, not a comment
     let content = {
       // run-in title, as in amsthm: "Theorem 2 (Regev). Let …"
-      text(fill: if vivid { tc } else { ink }, weight: if vivid { 700 } else { 600 }, {
+      text(fill: if colored { tc } else { ink }, weight: if colored { 700 } else { 600 }, {
         thm-name(kind)
         if c != none { [ #c.display()] }
         if title != none { [ (#title)] }
@@ -230,7 +319,9 @@
       h(.4em)
       if kind in ("theorem", "lemma", "corollary") { emph(body) } else { body }
     }
-    block(width: 100%, above: 1.15em, below: 1.15em, breakable: false, pad(x: math-indent, if vivid {
+    block(width: 100%, above: 1.15em, below: 1.15em, breakable: false, pad(x: math-indent, if fb-style.get() == "desk" {
+      shadowed(block(width: 100%, fill: paper, stroke: .75pt + border, radius: desk-radius, inset: (x: math-inset, y: .55em), content))
+    } else if vivid {
       block(width: 100%, fill: tint(tbadge, 35%), radius: vivid-radius, clip: true, {
         // the bar takes its height from the top inset, so the box is as tall as in quiet
         block(width: 100%, height: 4pt, fill: tbright, below: 0pt)
@@ -267,7 +358,25 @@
 )
 
 // ── Slides ───────────────────────────────────────────────────────────────
-#let bar(self) = align(bottom, block(width: 100%, height: 22pt, fill: surface-2, {
+// desk: the status bar of the window. The same darker field as the title bar, a hairline above,
+// the section in gray, and the page number in a blue pill
+#let desk-bar-h = 28pt
+#let desk-bar(self) = align(bottom, block(width: 100%, height: desk-bar-h, fill: chrome, stroke: (top: .75pt + border), {
+  // the slide lies above the status bar and shades its top
+  place(top + left, drop-shadow(height: 6pt))
+  set text(13pt, ink-2, weight: 600)
+  context {
+    let n = utils.slide-counter.get().first()
+    let total = calc.max(utils.last-slide-counter.final().first(), 1)
+    grid(
+      columns: (1fr, auto, auto), rows: desk-bar-h, align: left + horizon, inset: (x: 14pt),
+      utils.display-current-heading(level: 1),
+      text(muted, [#calc.round(100 * n / total)%]),
+      grid.cell(inset: (left: 0pt, right: 8pt), box(fill: blue-badge, radius: 99pt, inset: (x: 9pt), outset: (y: 3.5pt), text(ink, str(n)))),
+    )
+  }
+}))
+#let bar(self) = if self.store.style == "desk" { desk-bar(self) } else { align(bottom, block(width: 100%, height: 22pt, fill: surface-2, {
   set text(13pt, ink-2, weight: 600)
   context {
     let n = utils.slide-counter.get().first()
@@ -279,11 +388,25 @@
       grid.cell(fill: fox-badge, inset: 0pt, align: center + horizon, text(ink, str(n))),
     )
   }
-}))
+})) }
 
 #let slide(config: (:), repeat: auto, setting: body => body, composer: auto, ..bodies) = touying-slide-wrapper(self => {
   let self = utils.merge-dicts(self, config-page(footer: bar), config-common(
-    subslide-preamble: if self.store.style == "vivid" {
+    subslide-preamble: if self.store.style == "desk" {
+      // the title bar of the window: a darker field from edge to edge (outset, so it takes no room)
+      // with a hairline under it. The section is in the status bar only. The title sits in the
+      // middle of the bar: as much room above the capitals as below the baseline (`pad`). It is
+      // moved up by the difference from the top margin, and the bar ends that much higher; `below`
+      // gives it back, so the slide content starts where the quiet heading leaves it (checked).
+      let pad = .8185em          // room above and below the title
+      let lift = 24pt - pad      // the top margin is 24pt
+      block(width: 100%, below: 1.4em + lift, fill: chrome, stroke: (bottom: .75pt + border),
+        outset: (x: 48pt, top: 24pt), inset: (bottom: pad - lift), {
+          move(dy: -lift, text(1.4em, weight: 700, utils.display-current-heading(level: 2)))
+          // the bar shades the top of the slide; placed, so it takes no room
+          place(bottom + left, dx: -48pt, dy: pad - lift + 7pt, drop-shadow(width: 100% + 96pt))
+        })
+    } else if self.store.style == "vivid" {
       // a bold, larger title and a short thick foxberry bar instead of a full rule; the same height
       block(width: 100%, below: 1.4em, {
         block(below: .5em, text(1.45em, weight: 700, utils.display-current-heading(level: 2)))
@@ -301,7 +424,16 @@
 
 #let title-slide() = touying-slide-wrapper(self => touying-slide(
   self: utils.merge-dicts(self, config-common(freeze-slide-counter: true)),
-  if self.store.style == "vivid" {
+  if self.store.style == "desk" {
+    // the showcase header: window dots, a big bold title, a gray lead, author and date as pills
+    align(horizon, {
+      block(below: 1.4em, big-dots)
+      block(below: 1.05em, text(2.6em, ink, weight: 700, par(leading: .45em, self.info.title)))
+      if self.info.subtitle != none { block(below: 1.8em, text(1.25em, muted, self.info.subtitle)) }
+      pill(fill: blue-badge, self.info.author)
+      if self.info.date != none { h(.5em); pill(fg: ink-2, utils.display-info-date(self)) }
+    })
+  } else if self.store.style == "vivid" {
     // the subtitle as a small foxberry eyebrow above a big dark title, the palette along the bottom edge
     place(bottom + left, dx: -48pt, dy: 34pt, box(width: 100% + 96pt, palette-stripe()))
     align(horizon, {
@@ -327,7 +459,12 @@
       config-common(subslide-preamble: none)),
     config: config,
     setting: it => { set par(justify: false); align(horizon, it) },
-    if vivid {
+    if self.store.style == "desk" {
+      // the window dots over a big bold title and a gray lead
+      block(below: 1.3em, big-dots)
+      block(below: 1.2em, text(2.6em, ink, weight: 700, par(leading: .45em, utils.display-current-heading(level: 1))))
+      block(width: 75%, text(1.15em, muted, body))
+    } else if vivid {
       place(left + horizon, dx: -48pt, rect(width: 18pt, height: 46%, radius: (right: 9pt), fill: fox-bright))
       block(below: 1.2em, text(2.6em, ink, weight: 700, par(leading: .45em, utils.display-current-heading(level: 1))))
       block(width: 75%, text(1.15em, ink-2, body))
@@ -343,8 +480,9 @@
 // so text sizes and spacing are the same in both formats.
 // style: "quiet" (lectures, the default) or "vivid" (popular talks); see Styles above.
 #let foxberry(lang: "pl", aspect: "16-9", style: "quiet", ..args, body) = {
-  if style not in ("quiet", "vivid") { panic("style must be \"quiet\" or \"vivid\"") }
+  if style not in ("quiet", "vivid", "desk") { panic("style must be \"quiet\", \"vivid\" or \"desk\"") }
   let vivid = style == "vivid"
+  let desk = style == "desk"
   let page-width = if aspect == "16-10" { 960pt } else if aspect == "16-9" { 600pt * 16 / 9 } else {
     panic("aspect must be \"16-9\" or \"16-10\"")
   }
@@ -355,10 +493,11 @@
   // Markers are gray: they are structure, and color means a role. Numbers are text, so darker.
   // vivid: markers and numbers in the structure accent
   let marker-color = if vivid { blue-bright } else { subtle }
+  // desk: frost dots; numbers as gray line numbers
   set list(indent: .15em, body-indent: .5em, spacing: .9em,
-    marker: (list-dot(fill: marker-color), list-dot(stroke: 1.2pt + marker-color)))
+    marker: if desk { (list-dot(fill: frost-bright), list-dot(stroke: 1.2pt + frost-bright)) } else { (list-dot(fill: marker-color), list-dot(stroke: 1.2pt + marker-color)) })
   set enum(indent: 0em, body-indent: .35em, spacing: .9em,
-    numbering: n => text(if vivid { blue } else { muted }, weight: if vivid { 700 } else { 600 }, [#n.]))
+    numbering: n => if desk { text(font: mono, .95em, subtle, weight: 600, str(n)) } else { text(if vivid { blue } else { muted }, weight: if vivid { 700 } else { 600 }, [#n.]) })
   set strong(delta: 0)
   show strong: set text(weight: 600)
   show heading: set text(weight: 600)
@@ -370,7 +509,7 @@
   // does not stick to the first item.
   // vivid: ### in blue and bold, at the same size
   show heading.where(level: 3): it => block(above: 1.4em, below: .9em,
-    text(1.1em, if vivid { blue } else { ink }, weight: if vivid { 700 } else { 600 }, it.body))
+    text(1.1em, if vivid { blue } else { ink }, weight: if vivid or desk { 700 } else { 600 }, it.body))
   // ####: Condensed like the body text, gray semibold
   show heading.where(level: 4): it => block(above: 1em, below: .5em, text(1em, muted, weight: 600, it.body))
 
@@ -380,22 +519,34 @@
   show raw.where(block: false): it => box(fill: surface, outset: (y: .22em), inset: (x: .25em), radius: 3pt, it)
   // 1.1em of the 0.8em Typst gives raw text: code blocks at 88% of the body text
   show raw.where(block: true): set text(font: mono, size: 1.1em, weight: 500)
-  show raw.where(block: true): it => block(width: 100%, fill: surface, stroke: .75pt + border, radius: if vivid { vivid-radius } else { 4pt }, inset: (x: .6em, y: .45em), above: .85em, below: .95em, it)
+  // desk: a code block is an editor pane. Its language sits in a tab in the top right corner,
+  // placed over the empty end of the first line, so the block is exactly as tall as in quiet.
+  // Line numbers take a gray gutter: width, not height
+  show raw.where(block: true): it => if desk { block(width: 100%, above: .85em, below: .95em,
+    shadowed(block(width: 100%, fill: paper, stroke: .75pt + border, radius: desk-radius, clip: true, inset: (x: .6em, y: .45em), {
+      if it.lang != none { place(top + right, dx: .6em + .4pt, dy: -.45em - .4pt,
+        box(fill: chrome, radius: (bottom-left: desk-radius), inset: (x: .6em, y: .3em),
+          stack(dir: ltr, spacing: .6em, win-dots, text(.72em, muted, weight: 400, it.lang)))) }
+      show raw.line: l => box(width: 1.4em, align(right, text(subtle, weight: 400, str(l.number)))) + h(.9em) + l
+      it
+    }))) } else { block(width: 100%, fill: surface, stroke: .75pt + border, radius: if vivid { vivid-radius } else { 4pt }, inset: (x: .6em, y: .45em), above: .85em, below: .95em, it) }
 
   show math.equation: set text(font: "Fira Math", fill: purple)
+  // displayed formulas stay bare in all styles: they are part of the sentence (desk tried a sheet and a window)
 
   set table(
     inset: (x: .7em, y: .5em), align: left + horizon,
     // vivid: a blue header row
-    fill: (_, y) => if y == 0 { if vivid { tint(blue-badge, 80%) } else { surface-2 } } else if calc.even(y) { surface },
-    stroke: (_, y) => (bottom: if y == 0 { 1.5pt + blue-bright } else { .75pt + border }),
+    fill: (_, y) => if desk { if y == 0 { chrome } else if calc.even(y) { color.mix(paper, chrome) } else { paper } } else if y == 0 { if vivid { tint(blue-badge, 80%) } else { surface-2 } } else if calc.even(y) { surface },
+    stroke: (_, y) => (bottom: if desk { .75pt + border } else if y == 0 { 1.5pt + blue-bright } else { .75pt + border }),
   )
   // tables at 85% of the body text, like cards; columns: (1fr, …) fills the width,
   // auto columns give a narrower table, which is centered
   show table: set text(.85em)
   // vivid: the table clipped to a box rounded at the top only, so the header gets the corners
   // and the bottom rule stays whole
-  show table: it => align(center, if vivid { block(radius: (top: vivid-radius), clip: true, it) } else { it })
+  // desk: a window with all corners rounded; the frame closes it, so no rule is cut
+  show table: it => align(center, if desk { shadowed(fit: true, block(radius: desk-radius, stroke: .75pt + border, clip: true, it)) } else if vivid { block(radius: (top: vivid-radius), clip: true, it) } else { it })
   show table: set par(leading: .5em, justify: false)
   show table.cell.where(y: 0): set text(weight: 600)
 
