@@ -90,8 +90,8 @@
 #let paper = rgb("#EFF2F6")  // Zed / VS Code editor
 #let chrome = rgb("#DFE3EA") // Zed / VS Code tab bar, panels
 #let rail = rgb("#C9D0DC")   // lualine section B, separators
-#let desk-text = rgb("#434C5E") // Nord 2: the text, ### headings and pills, a step lighter than ink;
-                                // slide titles stay in ink
+#let fb-list-depth = state("fb-list-depth", 0) // how deep in nested lists (see show list)
+#let desk-text = rgb("#434C5E") // Nord 2: all text in desk, titles included, a step lighter than ink
 #let desk-radius = 8pt
 // Typst has no blur: three transparent layers under the window, wider only at the bottom (outset),
 // make the shadow, in three even steps (about 11.5%, 7.8% and 4% ink) of 1.125pt, counted from the
@@ -121,7 +121,8 @@
 // so the title bar shades the slide and the slide shades the status bar
 #let drop-shadow(width: 100%, height: 7pt) = rect(width: width, height: height, stroke: none,
   fill: gradient.linear(ink.transparentize(88%), ink.transparentize(100%), dir: ttb))
-#let big-dots = stack(dir: ltr, spacing: 9pt, ..range(3).map(_ => circle(radius: 7pt, fill: rgb("#BCC4D1"))))
+// in foxberry, between bright and badge: the one brand accent of desk, a color with no other role there
+#let big-dots = stack(dir: ltr, spacing: 9pt, ..range(3).map(_ => circle(radius: 7pt, fill: color.mix(fox-bright, fox-badge))))
 
 // ── Building blocks ──────────────────────────────────────────────────────
 // quiet: a gray box with a line on the left. vivid: a tinted rounded box, the line clipped to its
@@ -144,7 +145,11 @@
           small(body)
         })
       } else {
-        grid(columns: (4.5pt, 1fr), grid.cell(fill: bright)[], block(width: 100%, inset: (left: .7em - 4.5pt, right: .7em, y: .6em), small(body)))
+        // no title: the paper of a titled callout without its bar, the glyph dot before the text
+        // (desk draws no colored lines). Also good, kept as an option: the whole body in the
+        // title bar's wash, without the dot:
+        //   block(width: 100%, fill: tint(badge, 25%), inset: (x: .7em, y: .6em), small(body))
+        block(width: 100%, inset: (x: .7em, y: .6em), small(grid(columns: (auto, 1fr), column-gutter: .55em, glyph-dot(glyph, bright), body)))
       })))
   } else if fb-style.get() == "vivid" {
     block(width: 100%, above: 1.15em, fill: tint(badge, 45%), radius: vivid-radius, clip: true,
@@ -435,13 +440,15 @@
 #let title-slide() = touying-slide-wrapper(self => touying-slide(
   self: utils.merge-dicts(self, config-common(freeze-slide-counter: true)),
   if self.store.style == "desk" {
-    // the showcase header: window dots, a big bold title, a gray lead, author and date as pills
+    // the showcase header: window dots, a big bold title, a gray lead
+    // (the title in the text color, as the slide titles: big enough without the darkest ink)
+    // the author (and date) in gray pills in the bottom right corner, like a signature: the
+    // title block on the left, the signature opposite, at any length of the title
+    place(bottom + right, { pill(fg: desk-text, self.info.author); if self.info.date != none { h(.5em); pill(fg: desk-text, utils.display-info-date(self)) } })
     align(horizon, {
       block(below: 1.4em, big-dots)
-      block(below: 1.05em, text(2.6em, ink, weight: 700, par(leading: .45em, self.info.title)))
-      if self.info.subtitle != none { block(below: 1.8em, text(1.25em, muted, self.info.subtitle)) }
-      pill(fill: blue-badge, self.info.author)
-      if self.info.date != none { h(.5em); pill(fg: ink-2, utils.display-info-date(self)) }
+      block(below: 1.05em, text(2.6em, desk-text, weight: 700, par(leading: .45em, self.info.title)))
+      if self.info.subtitle != none { text(1.25em, muted, self.info.subtitle) }
     })
   } else if self.store.style == "vivid" {
     // the subtitle as a small foxberry eyebrow above a big dark title, the palette along the bottom edge
@@ -470,10 +477,11 @@
     config: config,
     setting: it => { set par(justify: false); align(horizon, it) },
     if self.store.style == "desk" {
-      // the window dots over a big bold title and a gray lead
+      // the window dots over a big bold title and the lead in the text color; text the author
+      // grays (keywords, #text(muted)[…]) stays gray, a step below the lead
       block(below: 1.3em, big-dots)
-      block(below: 1.2em, text(2.6em, ink, weight: 700, par(leading: .45em, utils.display-current-heading(level: 1))))
-      block(width: 75%, text(1.15em, muted, body))
+      block(below: 1.2em, text(2.6em, desk-text, weight: 700, par(leading: .45em, utils.display-current-heading(level: 1))))
+      block(width: 75%, text(1.15em, desk-text, body))
     } else if vivid {
       place(left + horizon, dx: -48pt, rect(width: 18pt, height: 46%, radius: (right: 9pt), fill: fox-bright))
       block(below: 1.2em, text(2.6em, ink, weight: 700, par(leading: .45em, utils.display-current-heading(level: 1))))
@@ -496,7 +504,7 @@
   let page-width = if aspect == "16-10" { 960pt } else if aspect == "16-9" { 600pt * 16 / 9 } else {
     panic("aspect must be \"16-9\" or \"16-10\"")
   }
-  // desk: the text a step lighter than ink, as everything around it is pale; titles keep ink
+  // desk: the text a step lighter than ink, as everything around it is pale (titles too)
   set text(font: sans, stretch: 75%, size: base, fill: if desk { desk-text } else { ink }, lang: lang, hyphenate: false)
   set par(leading: .69em, spacing: 1.4em, justify: true,
     justification-limits: (spacing: (min: 75%, max: 130%), tracking: (min: -.008em, max: .012em)))
@@ -507,6 +515,25 @@
   // desk: frost dots; numbers as gray line numbers
   set list(indent: .15em, body-indent: .5em, spacing: .9em,
     marker: if desk { (list-dot(fill: frost-bright), list-dot(stroke: 1.2pt + frost-bright)) } else { (list-dot(fill: marker-color), list-dot(stroke: 1.2pt + marker-color)) })
+  // nested lists: inside a list, paragraphs are as far apart as items, so a blank line before a
+  // sublist (a "wide" list) does not push it away from its item; after a sublist a little more
+  // room, so the next item does not stick to the last subitem. The depth is counted in a state,
+  // since a show rule set inside a list would also match the list itself. A list whose last item
+  // ends with a sublist takes that room back, so the paragraph after it keeps its usual distance
+  // (in an item's body, a sublist is still a run of loose items; Typst groups them into a list later).
+  let ends-with-list(it) = {
+    let body = it.children.last().body
+    let parts = if body.has("children") { body.children.filter(c => c != [ ] and c.func() != parbreak) } else { (body,) }
+    parts.len() > 0 and parts.last().func() in (list, enum, list.item, enum.item)
+  }
+  let nested(it) = {
+    fb-list-depth.update(d => d + 1)
+    { set par(spacing: .9em); it }
+    fb-list-depth.update(d => d - 1)
+    context if fb-list-depth.get() > 0 { v(.3em) } else if ends-with-list(it) { v(-.3em) }
+  }
+  show list: nested
+  show enum: nested
   set enum(indent: 0em, body-indent: .35em, spacing: .9em,
     numbering: n => if desk { text(font: mono, .95em, subtle, weight: 600, str(n)) } else { text(if vivid { blue } else { muted }, weight: if vivid { 700 } else { 600 }, [#n.]) })
   set strong(delta: 0)
@@ -521,8 +548,12 @@
   // vivid: ### in blue and bold, at the same size
   show heading.where(level: 3): it => block(above: 1.4em, below: .9em,
     text(1.1em, if vivid { blue } else if desk { desk-text } else { ink }, weight: if vivid or desk { 700 } else { 600 }, it.body))
-  // ####: Condensed like the body text, gray semibold
-  show heading.where(level: 4): it => block(above: 1em, below: .5em, text(1em, muted, weight: 600, it.body))
+  // ####: Condensed like the body text, gray semibold.
+  // desk: a label as in an editor's side panel (EXPLORER, OUTLINE): smaller capitals,
+  // tracked, muted; a different texture from ###, so it reads as another level
+  show heading.where(level: 4): it => if desk {
+    block(above: 1.4em, below: .7em, text(.8em, muted, weight: 600, tracking: .06em, upper(it.body)))
+  } else { block(above: 1em, below: .5em, text(1em, muted, weight: 600, it.body)) }
 
   // code: inline in green and never bold, blocks at weight 500
   set raw(theme: "Foxberry.tmTheme")
