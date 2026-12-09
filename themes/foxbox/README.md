@@ -7,6 +7,8 @@ A rounded box with a soft shadow, drawn by the terminal itself, in two places:
 
 The box is the window of the [Foxberry showcase](../../docs/img/showcase.png): light paper, a thin frame, rounded corners and a shadow. The text over it is ordinary text: a [Starship](https://starship.rs) prompt and lualine. Copying and selecting work as usual.
 
+![foxbox in Rex: the prompt on the left, Neovim with foxline on the right](../../docs/img/foxbox.png)
+
 ## Requirements
 
 - A terminal with the [kitty graphics protocol](https://sw.kovidgoyal.net/kitty/graphics-protocol/) that reports its size in pixels:
