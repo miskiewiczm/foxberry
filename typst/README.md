@@ -55,7 +55,26 @@ typst watch --root . lecture.typ
 Options of `foxberry.with(…)`:
 
 - `lang: "pl"` (default) or `"en"`: names of the math environments and the Polish non-breaking space after one-letter words;
-- `aspect: "16-9"` (default) or `"16-10"`: the height stays 600 pt and only the width changes, so text sizes are the same in both.
+- `aspect: "16-9"` (default) or `"16-10"`: the height stays 600 pt and only the width changes, so text sizes are the same in both;
+- `style: "quiet"` (default), `"vivid"` or `"desk"`: see [Styles](#styles).
+
+## Styles
+
+![The example deck in the vivid style: title slide with the palette stripe, a section slide, callouts with icons, identity-colored cards and numbers, colored math environments](../docs/img/typst-vivid.png)
+
+`quiet` is the lecture style: color only for meaning, typography for structure. `vivid` is for popular talks: tinted boxes with rounded corners, icons in callout titles, blue `===` headings and list markers, a foxberry section slide, a palette stripe on the title slide, a color for each kind of math environment, and identity colors for variants in `cards`. ![The example deck in the desk style: title and section slides with window dots, slide titles in a title bar, callouts, cards, numbers and a table as windows with soft shadows, math environment names colored by kind](../docs/img/typst-desk.png)
+
+`desk` brings the Foxberry desktop to the slides, as in the [showcase](../docs/img/showcase.png): surfaces instead of lines. Every box is a window: lighter paper, a thin frame, rounded corners and a soft shadow. The slide title sits in a gray title bar that shades the slide below it, and the status bar carries the page number in a pill. Callouts get a tinted title bar that shades their body (without a title, only the glyph marks the role), cards a pill (badges share its 60% tint), code blocks line numbers and a language tab, tables a gray header row that shades the first row. As everything around it is pale, the text is a step lighter than ink (Nord 2), inline code has no background, and `####` is a small label in tracked capitals, as in an editor's side panel. The title slide puts the author in a gray pill in the bottom right corner; the title and section slides carry the three window dots in foxberry, the one brand accent. The names of math environments are colored by kind: definition frost, theorem blue, example green, remark foxberry. Display equations stay bare.
+
+All three styles share the functions, text sizes and spacing, so switching a deck from one to another moves almost nothing. Two exceptions in desk can rewrap a line: inline code is 4% larger, to match the x-height of Fira Sans Condensed, and `####` is smaller.
+
+```sh
+typst compile example.typ                                       # quiet
+typst compile --input style=vivid example.typ example-vivid.pdf   # vivid
+typst compile --input style=desk example.typ example-desk.pdf     # desk
+```
+
+The vivid and desk styles exist only in Typst; the Reveal theme follows the quiet style.
 
 ### As a local package
 
@@ -73,7 +92,8 @@ On Linux the folder is `~/.local/share/typst/packages/local/foxberry`. Then `#im
 | `note`, `tip`, `warning`, `caution`, `important` | callouts: `#note([Title])[text]`, title may be `none` |
 | `takeaway[…]` | the one sentence to remember, at the end of a slide |
 | `badge(tone: none)[…]` | inline label at the paragraph size, semibold, rounded 3pt; `tone: "green"` and the other accent names pick the badge background |
-| `cards([…], […], …)` | side-by-side cards with blue bars; a `*bold*` first line is the card title; `tones: ("pro", "con")` colors the bars green and red |
+| `cards([…], […], …)` | side-by-side cards with blue bars; a `*bold*` first line is the card title; `tones: ("pro", "con")` colors the bars green and red; palette names (`"blue"`, `"frost"`, `"purple"`, `"fox"`, …) give variants an identity color, shown in vivid only |
+| `stats((tone, [value], [caption]), …)` | big numbers with short captions in boxes of equal height; the tone shows in vivid only |
 | `source[…]` | small gray source line |
 | `figure-full(image(…))` | a figure that fills the free height of the slide |
 | `screenshot(image(…))` | a screenshot or photo: thin frame, rounded corners, no margin |

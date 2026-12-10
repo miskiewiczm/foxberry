@@ -223,6 +223,10 @@ Copy `typst/foxberry.typ` and `typst/Foxberry.tmTheme` next to your deck:
 #import "foxberry.typ": *
 #show: foxberry.with(config-info(title: [Title], author: [Author]))
 ```
+Two styles share the same functions and sizes: `quiet` (the default, for lectures) and `vivid` (for popular talks), chosen with `style: "vivid"`:
+
+<p align="center"><img src="docs/img/typst-vivid.png" width="100%" alt="Foxberry Typst slides in the vivid style: title slide with a palette stripe, a foxberry section slide, callouts with icons, identity-colored cards and numbers, colored math environments"></p>
+
 Math environments, callouts, fonts and a Pandoc route from Quarto: [`typst/README.md`](typst/README.md). Rules for slide authors and agents: [`typst/FOXBERRY-TYPST.md`](typst/FOXBERRY-TYPST.md) (Polish).
 </details>
 

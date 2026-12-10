@@ -36,6 +36,7 @@ typst watch   wyklad.typ   # przebudowa przy każdym zapisie
 #show: foxberry.with(
   lang: "pl",                          // "pl" (domyślnie) albo "en": nazwy środowisk, twarde spacje
   aspect: "16-9",                      // albo "16-10"
+  style: "quiet",                      // "quiet" (domyślnie, wykład), "vivid" (wystąpienie popularnonaukowe) albo "desk" (okna jak na pulpicie)
   config-info(
     title: [Kryptografia postkwantowa],
     subtitle: [Kraty i problem LWE],
@@ -60,6 +61,26 @@ Treść slajdu.
 - `===` to nagłówek wewnątrz slajdu (półgruby, o 10% większy od tekstu, bez koloru, linii i tła), `====` to szary półgruby wiersz. Nie koloruj nagłówków i nie zamykaj ich w pudełkach: kolor oznacza rolę, a pudełko treść. Używaj ich do podziału treści slajdu, nie do tytułów slajdów.
 - Slajd ma stałą wysokość 600 pt. Szerokość: 1067 pt (16:9) albo 960 pt (16:10).
 
+**Styl.** `style: "quiet"` to styl wykładu i wszystkie zasady poniżej opisują przede wszystkim jego. `style: "vivid"` jest na wystąpienia popularnonaukowe:
+- pudełka mają przyciemnione tło w kolorze roli i zaokrąglone rogi, callouty mają okrągłą ikonę przed tytułem;
+- `===`, znaczniki list i numery są niebieskie, tytuły slajdów grube, z krótką lisią kreską;
+- slajd rozdziału ma lisie tło, a strona tytułowa pasek palety u dołu;
+- środowiska mają kolor według rodzaju (definicja niebieska, twierdzenie fioletowe, przykład zielony, uwaga brązowa);
+- karty pokazują kolory tożsamości z `tones` (patrz zasada 2 w rozdziale 6).
+
+`style: "desk"` przenosi na slajdy wygląd pulpitu Foxberry: zamiast linii są powierzchnie.
+- każde pudełko jest oknem: jaśniejszy papier, cienka ramka, zaokrąglone rogi i miękki cień;
+- tytuł slajdu stoi na szarym pasku tytułu, pasek stanu ma numer strony w pigułce;
+- callouty mają przyciemniony pasek tytułu w kolorze roli, który rzuca cień na treść; callout bez tytułu ma tylko kółko z ikoną przed tekstem;
+- tytuły kart są pigułkami, a one i plakietki (`badge`) mają kolory rozjaśnione do 60%;
+- kod ma numery wierszy i zakładkę języka, nagłówek tabeli rzuca cień na pierwszy wiersz;
+- tekst jest o stopień jaśniejszy niż w quiet (Nord 2), kod w tekście nie ma tła, a `####` to mała etykieta z rozstrzelonych wersalików, jak w panelu bocznym edytora;
+- nazwy środowisk mają kolor według rodzaju (definicja frost, twierdzenie niebieskie, przykład zielony, uwaga foxberry), wzory wystawione zostają gołe;
+- strona tytułowa i slajd rozdziału mają trzy kropki okna w kolorze foxberry (jedyny akcent marki), a autor stoi w szarej pigułce w prawym dolnym rogu strony tytułowej;
+- na slajdzie rozdziału opis jest w kolorze tekstu, więc hasła, które autor wyszarza (`#text(muted)[…]`), stoją stopień niżej.
+
+Wszystkie trzy style mają te same funkcje, rozmiary tekstu i odstępy, więc zmiana stylu prawie niczego nie przesuwa. Dwa wyjątki w desk mogą złamać wiersz inaczej: kod w tekście jest o 4% większy (żeby wysokość małych liter zgadzała się z Fira Sans Condensed), a `####` jest mniejszy. Treść piszesz tak samo; zmieniasz tylko `style`.
+
 ## 4. Elementy
 
 | Element | Kiedy | Składnia |
@@ -77,7 +98,9 @@ Treść slajdu.
 | `takeaway` | jedno zdanie do zapamiętania, na końcu slajdu | `#takeaway[…]` |
 | `cards` | 2–3 równoległe pojęcia, warianty, opcje obok siebie (wszystkie paski niebieskie) | `#cards([*Tytuł* treść], [*Tytuł* treść])` |
 | `cards(tones:)` | za i przeciw: zielony pasek „za”, czerwony „przeciw” | `#cards(tones: ("pro", "con"), [*Za* …], [*Przeciw* …])` |
-| `badge` | etykieta w linii tekstu: status, wersja, norma | `#badge[beta]`, `#badge(tone: "green")[FIDO2]`; `tone`: `blue`, `green`, `yellow`, `orange`, `red`, `purple`, `fox` |
+| `cards(tones:)` z nazwami palety | warianty z kolorem tożsamości: widać go w vivid, w quiet karty zostają niebieskie | `#cards(tones: ("blue", "frost", "purple"), [*Wiedza* …], [*Posiadanie* …], [*Cecha* …])` |
+| `stats` | slajd „w liczbach”: duże liczby z krótkim podpisem, pudełka równej wysokości | `#stats(("blue", [6], [cyfr w kodzie]), ("frost", [30 s], [ważności kodu]))`; kolor widać tylko w vivid |
+| `badge` | etykieta w linii tekstu: status, wersja, norma | `#badge[beta]`, `#badge(tone: "green")[FIDO2]`; `tone`: `blue`, `frost`, `green`, `yellow`, `orange`, `red`, `purple`, `fox` |
 | `source` | źródło, przypis bibliograficzny, na dole slajdu | `#source[…]` |
 | `figure-full` | rysunek na całą wolną wysokość slajdu | `#figure-full(image("x.svg"))` |
 | `screenshot` | zrzut ekranu albo zdjęcie z białym tłem: cienka ramka i zaokrąglenie, bez marginesu | `#screenshot(image("login.png", width: 80%))` |
@@ -105,14 +128,15 @@ Import motywu udostępnia nazwy kolorów. **Nazwy `blue`, `green`, `red`, `orang
 |---|---|
 | `ink`, `ink-2`, `muted`, `subtle` | tekst, tekst drugorzędny, szary opis, znaczniki list |
 | `bg`, `surface`, `surface-2`, `border` | tło slajdu, tło pudełek, tło nagłówka tabeli, linie |
-| `blue`, `green`, `yellow`, `orange`, `red`, `purple`, `fox` | tekst w kolorze akcentu (kontrast ≥ 4.5:1) |
-| `blue-bright`, `green-bright`, `yellow-bright`, `orange-bright`, `red-bright`, `fox-bright` | linie, strzałki, punkty, krawędzie (nie tekst) |
-| `fox-badge`, `blue-badge`, `green-badge`, `yellow-badge`, `orange-badge`, `red-badge`, `purple-badge` | jasne tło z ciemnym tekstem (odznaki) |
+| `blue`, `frost`, `green`, `yellow`, `orange`, `red`, `purple`, `fox` | tekst w kolorze akcentu (kontrast ≥ 4.5:1) |
+| `blue-bright`, `frost-bright`, `green-bright`, `yellow-bright`, `orange-bright`, `red-bright`, `purple-bright`, `fox-bright` | linie, strzałki, punkty, krawędzie (nie tekst) |
+| `fox-badge`, `blue-badge`, `frost-badge`, `green-badge`, `yellow-badge`, `orange-badge`, `red-badge`, `purple-badge` | jasne tło z ciemnym tekstem (odznaki) |
 
 Zasady:
 
 1. **Nigdy nie wpisuj kolorów szesnastkowo** (`rgb("#88C0D0")` i podobne). Pastelowe kolory Nord mają na jasnym tle kontrast poniżej 2:1. Używaj nazw z tabeli.
 2. **Kolor niesie znaczenie, strukturę tworzy typografia.** Pudełko oznacza zawartość z rolą (callout, środowisko). Nagłówki `===` i `====` to sama typografia; nie otaczaj ich ramkami. Znaczniki list są szare z tego samego powodu: to struktura, nie znaczenie. Karty mają domyślnie jeden kolor, niebieski (informacja), bo równorzędne warianty mają wyglądać równo; zielony i czerwony dostają tylko „za” i „przeciw” (`tones`).
+   **Kolor tożsamości** (`tones` z nazwą palety) mówi, *które* to pojęcie, a nie jak je oceniać. Wybieraj go jawnie, nigdy według kolejności kart, i trzymaj dla tego samego pojęcia w całym wykładzie (np. „posiadanie” zawsze `frost`). Na warianty bierz kolory bez oceny: `blue`, `frost`, `purple`, `fox`. Zielony, czerwony, `yellow` i `orange` już coś znaczą (za, przeciw, ostrzeżenie). W quiet kolor tożsamości się nie pokazuje, więc można go wpisać zawczasu.
 3. Znaczenia trzymaj w całym wykładzie: niebieski to informacja, zielony to dobra praktyka, czerwony to atak, błąd lub zagrożenie, brązowy (`yellow`) to ostrzeżenie. Foxberry to kolor marki (tytuł, rozdziały); w treści używaj go oszczędnie.
    **Lisi kolor w strukturze to jedyny wyjątek od zasady 2.** Linia pod tytułem slajdu, tytuł i kreska strony tytułowej, tytuły rozdziałów i pole z numerem strony są w kolorze foxberry. To podpis wykładu, a nie znaczenie: pokazuje, że slajdy należą do jednej całości, i nie mówi nic o treści. Dlatego motyw ustawia je sam, a w treści lisi kolor nie zastępuje żadnego innego (callouty, karty i odznaki mają swoje kolory). Nie dodawaj lisich linii ani ramek do własnych elementów.
 4. Na jednym slajdzie najwyżej 2–3 akcenty.

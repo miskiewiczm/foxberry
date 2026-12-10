@@ -1,9 +1,11 @@
 // Foxberry for Typst: example deck. Build from this folder:
-//   typst compile example.typ   (fonts: see README.md)
+//   typst compile example.typ                                      (quiet, the lecture style)
+//   typst compile --input style=vivid example.typ example-vivid.pdf   (vivid, for popular talks)
+// (fonts: see README.md)
 // (after installing the local package, `#import "@local/foxberry:0.1.0": *` works the same)
 #import "foxberry.typ": *
 #import "@preview/cetz:0.4.2"
-#show: foxberry.with(lang: "en", config-info(
+#show: foxberry.with(lang: "en", style: sys.inputs.at("style", default: "quiet"), config-info(
   title: [Foxberry for Typst],
   subtitle: [An example deck],
   author: [Foxberry],
@@ -15,16 +17,32 @@
 
 A section slide can carry a short lead paragraph that sets up the chapter.
 
+#text(muted)[Headings · Lists · Callouts · Cards · Tables]
+
 == Headings, lists and callouts
 
 === Structure without boxes
 Typography builds the structure: a level 3 heading is semibold text, a little larger than the paragraph. Color is kept for meaning.
 
-- List markers are gray: they are structure, not meaning.
+- List markers are gray in quiet and blue in vivid.
 - A #badge(tone: "green")[badge] labels a term in the line, at the paragraph size.
 - *Bold* marks what the author wants to stress.
 
 #note([Callouts are comments])[They come in five colors, `note`, `tip`, `warning`, `caution` and `important`, and span the full width.]
+
+== Sublists, small headings and short remarks
+
+- A sublist stays close to its item:
+
+  - a blank line before it changes nothing,
+  - and the next item keeps its distance from the last subitem.
+
+- Numbered lists nest the same way.
+
+==== A level 4 heading
+A small label over a paragraph: gray text in quiet and vivid, tracked capitals in desk.
+
+#tip(none)[A callout without a title is one short remark, marked by its color alone.]
 
 == Cards, tables and the main point
 
@@ -42,6 +60,22 @@ Typography builds the structure: a level 3 heading is semibold text, a little la
 )
 
 #takeaway[A `takeaway` closes a slide with the one sentence students should remember.]
+
+== Variants and numbers
+
+#cards(tones: ("blue", "frost", "purple"),
+  [*Password* Something you know. Easy to share, easy to steal.],
+  [*Phone code* Something you have. A new code every 30 seconds.],
+  [*Passkey* A key bound to the site. A fake page gets nothing.],
+)
+
+Palette names in `tones` give variants an identity color: vivid shows it, quiet keeps the cards blue.
+
+#stats(
+  ("blue", [6], [digits in a typical phone code]),
+  ("frost", [30 s], [how long one code stays valid]),
+  ("purple", [0], [passwords a passkey sends to the server]),
+)
 
 = 2. Mathematics
 
