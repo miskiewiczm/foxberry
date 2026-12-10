@@ -1,23 +1,28 @@
 # Foxberry for Typst
 
-A slide theme for [Typst](https://typst.app) built on [Touying](https://touying-typ.github.io) 0.8: the Foxberry palette, Fira Sans Condensed, math environments and a Pandoc route from Quarto.
+Slides and documents for [Typst](https://typst.app) in the Foxberry palette: a slide theme built on [Touying](https://touying-typ.github.io) 0.8, a template for lecture notes and lab instructions, math environments shared by both, and a Pandoc route from Quarto.
 
 ![Slides from example.typ: title, section, headings and callouts, cards and a table, math environments, figures side by side](../docs/img/typst.png)
 
 | File | What it is |
 |---|---|
 | `foxberry.typ` | the theme |
+| `core.typ`     | the palette and the building blocks, shared by slides and documents |
+| `doc.typ`      | the document template: lecture notes and lab instructions |
 | `Foxberry.tmTheme` | code highlighting, the same file as `themes/bat/Foxberry.tmTheme` |
 | `example.typ` | an example deck that uses every building block |
+| `example-notes.typ` | example lecture notes                          |
+| `example-lab.typ` | example lab instructions, the sheet and the key from one source |
 | `typst.toml` | package manifest, for installing the theme as `@local/foxberry` |
 | `quarto/` | Pandoc filter, template and table fix for converting `.qmd` decks |
 | `FOXBERRY-TYPST.md` | rules for agents (and people) writing decks with the theme (Polish) |
 
 ## Fonts
 
-Fonts are not distributed with Foxberry. Install these (the Google Fonts releases, `.ttf`; with Homebrew: `font-fira-sans-condensed`, `font-iosevka-ss04`; Fira Math from its GitHub releases):
+Fonts are not distributed with Foxberry. Install these (the Google Fonts releases, `.ttf`; with Homebrew: `font-fira-sans-condensed`, `font-fira-sans`, `font-iosevka-ss04`; Fira Math from its GitHub releases):
 
-- Fira Sans Condensed: Regular, Italic, SemiBold, SemiBoldItalic (body text)
+- Fira Sans Condensed: Regular, Italic, SemiBold, SemiBoldItalic (slide text)
+- Fira Sans: Regular, Italic, SemiBold, SemiBoldItalic, Bold (document text)
 - [Fira Math](https://github.com/firamath/firamath) Regular
 - [Iosevka](https://github.com/be5invis/Iosevka) SS04 (code)
 
@@ -27,7 +32,7 @@ If you cannot change the installed fonts, put one symlink per file listed above 
 
 ## Use
 
-Copy `foxberry.typ` and `Foxberry.tmTheme` next to the deck:
+Copy `foxberry.typ`, `core.typ`, `doc.typ` and `Foxberry.tmTheme` next to the deck, or install the folder [as a local package](#as-a-local-package):
 
 ```typst
 #import "foxberry.typ": *
@@ -84,6 +89,48 @@ mkdir -p ~/Library/Application\ Support/typst/packages/local/foxberry
 ln -s "$PWD" ~/Library/Application\ Support/typst/packages/local/foxberry/0.1.0
 ```
 On Linux the folder is `~/.local/share/typst/packages/local/foxberry`. Then `#import "@local/foxberry:0.1.0": *` works from any folder.
+
+## Documents
+
+![Documents in the quiet and desk styles: lecture notes with a table of contents, math environments and a callout; lab instructions with tasks and solutions](../docs/img/typst-doc.png)
+
+`foxberry-doc` sets up an A4 document with the building blocks of the slides, for lecture notes, lab instructions and handouts. The same import gives both, so a fragment of a lecture moves into the notes unchanged.
+
+```typst
+#import "foxberry.typ": *
+#show: foxberry-doc.with(
+  title: [Hash functions],
+  subtitle: [Notes to lecture 4],
+  author: [Author],
+  date: [December 2026],
+  course: [Cybersecurity and cryptography],
+  toc: true,
+)
+
+= What a hash function is   // chapter, numbered 1
+== Requirements             // section, numbered 1.1
+```
+
+Options of `foxberry-doc.with(…)`, all optional:
+
+- `title`, `subtitle`, `author`, `date`, `course`: the title block at the top of the first page;
+- `lang: "pl"` (default) or `"en"`;
+- `style: "quiet"` (default), a white page for print, or `"desk"`, for the screen: the desk of the slides with off-white windows;
+- `toc: true`: a table of contents under the title block;
+- `chapter-break: true`: each `=` starts a new page;
+- `solutions: true`: see `answer` below.
+
+The text is Fira Sans at its normal width, 11 pt, justified and hyphenated, in a 150 mm column. `=` and `==` are numbered; `===` and `====` look as on the slides. The building blocks shrink with the text: bars, gaps and radii to 55%, frames and shadows only to 85%, so a window stays visible. Figures get small gray captions (tables on top), and the page header carries the title and the current chapter.
+
+For labs:
+
+| Function | Use |
+|---|---|
+| `lab-info((key, value), …)` | the facts of a lab at a glance: goal, time, what to bring |
+| `task(title: none, points: none)[…]` | a numbered task: "Task 1", a title and the points on the right |
+| `answer(lines: 3)[solution]` | ruled lines to write on; with `solutions: true`, the solution instead |
+
+One source gives the sheet and the key: put `solutions: sys.inputs.at("solutions", default: "false") == "true"` in the document and compile with `--input solutions=true` for the key (see `example-lab.typ`).
 
 ## Building blocks
 

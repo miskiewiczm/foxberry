@@ -1,6 +1,6 @@
-# Foxberry: motyw prezentacji dla Typst (Touying)
+# Foxberry dla Typst: prezentacje (Touying) i dokumenty
 
-Instrukcja dla agenta, który przygotowuje wykłady w Typst. Foxberry to jasny wariant palety Nord z akcentem marki **foxberry** (przygaszony róż). Motyw daje kolory, typografię, układ slajdu, callouty i środowiska matematyczne. Treść, strukturę i język określają osobne wytyczne (np. `wyklad-opowiesc`, `wytyczne-jazykowe`).
+Instrukcja dla agenta, który przygotowuje wykłady w Typst (sekcje 1–10) oraz skrypty i instrukcje laboratoryjne (sekcja 11). Foxberry to jasny wariant palety Nord z akcentem marki **foxberry** (przygaszony róż). Motyw daje kolory, typografię, układ slajdu, callouty i środowiska matematyczne. Treść, strukturę i język określają osobne wytyczne (np. `wyklad-opowiesc`, `wytyczne-jazykowe`).
 
 Jeśli źródłem wykładu jest `.qmd`, przeczytaj `reveal/FOXBERRY-REVEAL.md` i użyj konwertera z `typst/quarto/` (opis w `typst/README.md`). Ten przewodnik dotyczy pisania od razu w Typst.
 
@@ -12,7 +12,7 @@ Motyw jest zainstalowany jako lokalny pakiet. Nie kopiuj `foxberry.typ` do katal
 #import "@local/foxberry:0.1.0": *
 ```
 
-Jeśli pakietu nie ma (błąd `package not found`), skopiuj `foxberry.typ` i `Foxberry.tmTheme` obok wykładu i importuj `"foxberry.typ"`. Poprawki potrzebne tylko w jednym wykładzie wpisuj w pliku wykładu, nie w motywie.
+Jeśli pakietu nie ma (błąd `package not found`), skopiuj `foxberry.typ`, `core.typ`, `doc.typ` i `Foxberry.tmTheme` obok wykładu i importuj `"foxberry.typ"`. Poprawki potrzebne tylko w jednym wykładzie wpisuj w pliku wykładu, nie w motywie.
 
 ## 2. Kompilacja
 
@@ -197,3 +197,48 @@ Każdy krok to osobna strona PDF. Używaj kroków tam, gdzie kolejność odsłan
 - [ ] Twierdzenia mają etykiety tam, gdzie tekst się do nich odwołuje; odwołania w zdaniu mają odmieniony rzeczownik i `name: false`.
 - [ ] Rysunki używają nazw kolorów motywu.
 - [ ] Obejrzyj jako PNG każdy slajd z rysunkiem lub szeroką tabelą oraz kilka pozostałych (`typst compile --pages 3 wyklad.typ podglad.png`) i sprawdź, czy nic nie wychodzi za prawy margines ani się nie nakłada.
+
+## 11. Dokumenty: skrypty i instrukcje laboratoryjne
+
+Ten sam import daje szablon dokumentu A4. Klocki (callouty, środowiska matematyczne, `badge`, `cards`, `takeaway`, tabele, kod) działają tak samo jak na slajdach, więc fragment wykładu przenosisz do skryptu bez zmian.
+
+```typst
+#import "@local/foxberry:0.1.0": *
+#show: foxberry-doc.with(
+  title: [Funkcje skrótu],
+  subtitle: [Notatki do wykładu 4],
+  author: [Imię Nazwisko],
+  date: [grudzień 2026],
+  course: [Cyberbezpieczeństwo i kryptografia],
+  toc: true,
+)
+
+= Czym jest funkcja skrótu     // rozdział, numer 1
+== Trzy wymagania              // podrozdział, numer 1.1
+```
+
+- `style: "quiet"` (domyślny) to biała strona do druku, `style: "desk"` wersja na ekran. `toc: true` dodaje spis treści, `chapter-break: true` zaczyna każdy rozdział od nowej strony.
+- `=` i `==` są numerowane automatycznie: nie wpisuj numeru w tytuł (inaczej niż w rozdziałach slajdów, `= 1. Tytuł`).
+- Rysunki i tabele, do których odwołuje się tekst, opatruj podpisem: `#figure(table(…), caption: […])`. Źródła i dygresje dawaj w przypisach (`#footnote[…]`), nie w `#source`, który jest skrojony na slajd.
+- Funkcje slajdów nie działają w dokumencie: `title-slide`, `#pause` i pozostałe kroki, `figure-full`, `speaker-note`.
+- Nie zmieniaj rozmiaru tekstu ani marginesów: 11 pt i kolumna 150 mm to świadomy wybór (zwięzłe notatki, nie praca dyplomowa).
+
+Instrukcja laboratoryjna:
+
+```typst
+#show: foxberry-doc.with(
+  title: [Hasła i funkcje skrótu], subtitle: [Laboratorium 4],
+  solutions: sys.inputs.at("solutions", default: "false") == "true",
+)
+
+#lab-info(([Cel], […]), ([Czas], [90 minut]), ([Potrzebne], […]))
+
+#task(title: [Efekt lawinowy], points: 3)[
+  Polecenie…
+  #answer(lines: 3)[Rozwiązanie, widoczne tylko w kluczu.]
+]
+```
+
+- `task` numeruje zadania sam („Zadanie 1”); `points` jest opcjonalne.
+- `answer(lines: n)[…]` rysuje linie do pisania; rozwiązanie w nawiasach kwadratowych pojawia się zamiast nich w kluczu. Arkusz i klucz powstają z jednego pliku: `typst compile lab.typ` i `typst compile --input solutions=true lab.typ klucz.pdf`.
+- Polecenia do wpisania w terminalu dawaj w bloku kodu (```` ```sh ````), nie w tekście.
