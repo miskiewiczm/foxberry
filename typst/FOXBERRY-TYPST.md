@@ -71,11 +71,15 @@ Treść slajdu.
 `style: "desk"` przenosi na slajdy wygląd pulpitu Foxberry: zamiast linii są powierzchnie.
 - każde pudełko jest oknem: jaśniejszy papier, cienka ramka, zaokrąglone rogi i miękki cień;
 - tytuł slajdu stoi na szarym pasku tytułu, pasek stanu ma numer strony w pigułce;
-- callouty mają przyciemniony pasek tytułu w kolorze roli, tytuły kart i autor są pigułkami, kod ma numery wierszy i zakładkę języka;
+- callouty mają przyciemniony pasek tytułu w kolorze roli, który rzuca cień na treść; callout bez tytułu ma tylko kółko z ikoną przed tekstem;
+- tytuły kart są pigułkami, a one i plakietki (`badge`) mają kolory rozjaśnione do 60%;
+- kod ma numery wierszy i zakładkę języka, nagłówek tabeli rzuca cień na pierwszy wiersz;
+- tekst jest o stopień jaśniejszy niż w quiet (Nord 2), kod w tekście nie ma tła, a `####` to mała etykieta z rozstrzelonych wersalików, jak w panelu bocznym edytora;
 - nazwy środowisk mają kolor według rodzaju (definicja frost, twierdzenie niebieskie, przykład zielony, uwaga foxberry), wzory wystawione zostają gołe;
-- strona tytułowa i slajd rozdziału mają trzy szare kropki okna.
+- strona tytułowa i slajd rozdziału mają trzy kropki okna w kolorze foxberry (jedyny akcent marki), a autor stoi w szarej pigułce w prawym dolnym rogu strony tytułowej;
+- na slajdzie rozdziału opis jest w kolorze tekstu, więc hasła, które autor wyszarza (`#text(muted)[…]`), stoją stopień niżej.
 
-Wszystkie trzy style mają te same funkcje, rozmiary tekstu i odstępy, więc zmiana stylu nie przesuwa żadnego slajdu. Treść piszesz tak samo; zmieniasz tylko `style`.
+Wszystkie trzy style mają te same funkcje, rozmiary tekstu i odstępy, więc zmiana stylu prawie niczego nie przesuwa. Dwa wyjątki w desk mogą złamać wiersz inaczej: kod w tekście jest o 4% większy (żeby wysokość małych liter zgadzała się z Fira Sans Condensed), a `####` jest mniejszy. Treść piszesz tak samo; zmieniasz tylko `style`.
 
 ## 4. Elementy
 

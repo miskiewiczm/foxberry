@@ -17,6 +17,8 @@
 
 A section slide can carry a short lead paragraph that sets up the chapter.
 
+#text(muted)[Headings · Lists · Callouts · Cards · Tables]
+
 == Headings, lists and callouts
 
 === Structure without boxes
@@ -27,6 +29,20 @@ Typography builds the structure: a level 3 heading is semibold text, a little la
 - *Bold* marks what the author wants to stress.
 
 #note([Callouts are comments])[They come in five colors, `note`, `tip`, `warning`, `caution` and `important`, and span the full width.]
+
+== Sublists, small headings and short remarks
+
+- A sublist stays close to its item:
+
+  - a blank line before it changes nothing,
+  - and the next item keeps its distance from the last subitem.
+
+- Numbered lists nest the same way.
+
+==== A level 4 heading
+A small label over a paragraph: gray text in quiet and vivid, tracked capitals in desk.
+
+#tip(none)[A callout without a title is one short remark, marked by its color alone.]
 
 == Cards, tables and the main point
 

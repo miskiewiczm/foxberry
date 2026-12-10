@@ -225,12 +225,19 @@
 } else { block(width: 100%, fill: surface, radius: if fb-style.get() == "vivid" { vivid-radius } else { 4pt }, inset: .5em, align(center, body)) }
 // list bullet; not called `dot`, which would hide the math symbol in $a dot b$
 #let list-dot(..args) = box(baseline: -.16em, circle(radius: .17em, ..args))
-// inline label at the paragraph size; outset, not inset, so the line spacing stays the same
+// inline label at the paragraph size; outset, not inset, so the line spacing stays the same.
+// The outset is asymmetric: the box of a text line ends at the baseline, so the bottom needs room
+// for descenders and Polish ogoneks (g, p, ą reach .26em), the top a little less to look centered.
+// desk: the colors tinted to 60%, as the card pills, so a label does not shout on pale paper
 #let badge-fills = (blue: blue-badge, frost: frost-badge, green: green-badge, yellow: yellow-badge, orange: orange-badge,
   red: red-badge, purple: purple-badge, fox: fox-badge)
-#let badge(tone: none, body) = box(
-  fill: if tone == none { surface-2 } else { badge-fills.at(tone) },
-  radius: 3pt, inset: (x: .3em), outset: (y: .18em), context text(if fb-style.get() == "desk" { desk-text } else { ink }, weight: 600, body))
+#let badge(tone: none, body) = context {
+  let desk = fb-style.get() == "desk"
+  let fill = if tone == none { surface-2 } else { badge-fills.at(tone) }
+  box(fill: if desk and tone != none { tint(fill, 60%) } else { fill },
+    radius: 3pt, inset: (x: .3em), outset: (top: .22em, bottom: .3em),
+    text(if desk { desk-text } else { ink }, weight: 600, body))
+}
 #let source(body) = block(above: 1.1em, text(.55em, muted, { set par(justify: false); body }))
 // cards are equal by default: one blue bar for all, the information color (as note);
 // the color never depends on the position, since the order of cards means nothing.
@@ -548,12 +555,13 @@
   // vivid: ### in blue and bold, at the same size
   show heading.where(level: 3): it => block(above: 1.4em, below: .9em,
     text(1.1em, if vivid { blue } else if desk { desk-text } else { ink }, weight: if vivid or desk { 700 } else { 600 }, it.body))
-  // ####: Condensed like the body text, gray semibold.
+  // ####: Condensed like the body text, gray semibold, with room above and below in every style,
+  // so it does not stick to its paragraph.
   // desk: a label as in an editor's side panel (EXPLORER, OUTLINE): smaller capitals,
   // tracked, muted; a different texture from ###, so it reads as another level
-  show heading.where(level: 4): it => if desk {
-    block(above: 1.4em, below: .7em, text(.8em, muted, weight: 600, tracking: .06em, upper(it.body)))
-  } else { block(above: 1em, below: .5em, text(1em, muted, weight: 600, it.body)) }
+  show heading.where(level: 4): it => block(above: 1.4em, below: .7em, if desk {
+    text(.8em, muted, weight: 600, tracking: .06em, upper(it.body))
+  } else { text(1em, muted, weight: 600, it.body) })
 
   // code: inline in green and never bold, blocks at weight 500
   set raw(theme: "Foxberry.tmTheme")
