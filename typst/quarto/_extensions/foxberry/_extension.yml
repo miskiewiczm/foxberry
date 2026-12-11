@@ -1,0 +1,17 @@
+title: Foxberry
+author: Foxberry
+version: 0.1.0
+quarto-required: ">=1.6.0"
+contributes:
+  formats:
+    typst:
+      syntax-highlighting: idiomatic
+      template-partials:
+        - typst-show.typ
+      filters:
+        - foxberry-quarto.lua
+      # copies of typst/core.typ, typst/doc.typ and typst/Foxberry.tmTheme
+      format-resources:
+        - core.typ
+        - doc.typ
+        - Foxberry.tmTheme
