@@ -218,7 +218,7 @@ Layout classes and color rules for slide authors: [`reveal/FOXBERRY-REVEAL.md`](
 
 <p align="center"><img src="docs/img/typst.png" width="100%" alt="Foxberry Typst slides: title, section, headings and callouts, cards and a table, math environments, figures side by side"></p>
 
-Copy `typst/foxberry.typ` and `typst/Foxberry.tmTheme` next to your deck:
+Copy `foxberry.typ`, `core.typ`, `doc.typ` and `Foxberry.tmTheme` from `typst/` next to your deck:
 ```typst
 #import "foxberry.typ": *
 #show: foxberry.with(config-info(title: [Title], author: [Author]))

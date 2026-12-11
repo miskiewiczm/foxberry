@@ -185,6 +185,7 @@ Każdy krok to osobna strona PDF. Używaj kroków tam, gdzie kolejność odsłan
 ## 9. Typografia
 
 - Tekst: Fira Sans Condensed 20.4 pt, wyjustowany. Wzory: Fira Math. Kod: Iosevka SS04; w blokach 88% tekstu, w linii zielony, w rozmiarze tekstu. Zielony kod w linii nie oznacza „dobrej praktyki”.
+- Blok PHP zaczynaj od `<?php` (bez zamykającego `?>`): wbudowana składnia koloruje kod dopiero po tym znaczniku, bez niego blok zostaje bez kolorów.
 - Dla `lang: "pl"` motyw sam wstawia twardą spację po jednoliterowych spójnikach i przyimkach (w, z, i, o, u, a).
 - Długi listing albo gęsty slajd: zmniejsz tylko ten fragment, `#[#set text(.9em) … ]`. Nie zmieniaj rozmiarów w motywie. Gdy nawet to nie wystarcza, podziel slajd.
 
