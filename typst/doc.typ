@@ -142,6 +142,9 @@
   set raw(theme: "Foxberry.tmTheme")
   show raw.where(block: false): set text(font: mono, size: 1.2em, weight: if desk { 500 } else { 400 }, fill: green)
   show raw.where(block: false): it => if desk { it } else { box(fill: surface, outset: (y: .2em), inset: (x: .2em), radius: 2pt, it) }
+  // a host template may style the code block itself (Quarto: a gray fill and an 8 pt inset);
+  // the code sits in the theme's own frame below, so the inner block stays bare
+  show raw.where(block: true): set block(fill: none, stroke: none, inset: 0pt, radius: 0pt)
   show raw.where(block: true): set text(font: mono, size: 1.1em, weight: 500)
   show raw.where(block: true): it => if desk { block(width: 100%, above: .9em, below: 1em,
     shadowed(block(width: 100%, fill: paper, stroke: doc-edge + border, radius: doc-radius, clip: true, inset: (x: .7em, y: .55em), {

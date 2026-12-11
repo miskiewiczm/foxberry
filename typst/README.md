@@ -4,17 +4,17 @@ Slides and documents for [Typst](https://typst.app) in the Foxberry palette: a s
 
 ![Slides from example.typ: title, section, headings and callouts, cards and a table, math environments, figures side by side](../docs/img/typst.png)
 
-| File | What it is |
-|---|---|
-| `foxberry.typ` | the theme |
-| `core.typ`     | the palette and the building blocks, shared by slides and documents |
-| `doc.typ`      | the document template: lecture notes and lab instructions |
-| `Foxberry.tmTheme` | code highlighting, the same file as `themes/bat/Foxberry.tmTheme` |
-| `example.typ` | an example deck that uses every building block |
-| `example-notes.typ` | example lecture notes                          |
-| `example-lab.typ` | example lab instructions, the sheet and the key from one source |
-| `typst.toml` | package manifest, for installing the theme as `@local/foxberry` |
-| `quarto/` | Pandoc filter, template and table fix for converting `.qmd` decks |
+| File                | What it is                                                          |
+|---------------------|---------------------------------------------------------------------|
+| `foxberry.typ`      | the theme                                                           |
+| `core.typ`          | the palette and the building blocks, shared by slides and documents |
+| `doc.typ`           | the document template: lecture notes and lab instructions           |
+| `Foxberry.tmTheme`  | code highlighting, the same file as `themes/bat/Foxberry.tmTheme`   |
+| `example.typ`       | an example deck that uses every building block                      |
+| `example-notes.typ` | example lecture notes                                               |
+| `example-lab.typ`   | example lab instructions, the sheet and the key from one source     |
+| `typst.toml`        | package manifest, for installing the theme as `@local/foxberry`     |
+| `quarto/`           | Pandoc filters and templates (decks, documents), a Quarto extension |
 | `FOXBERRY-TYPST.md` | rules for agents (and people) writing decks with the theme (Polish) |
 
 ## Fonts
@@ -134,20 +134,20 @@ One source gives the sheet and the key: put `solutions: sys.inputs.at("solutions
 
 ## Building blocks
 
-| Function | Use |
-|---|---|
-| `note`, `tip`, `warning`, `caution`, `important` | callouts: `#note([Title])[text]`, title may be `none` |
-| `takeaway[…]` | the one sentence to remember, at the end of a slide |
-| `badge(tone: none)[…]` | inline label at the paragraph size, semibold, rounded 3pt; `tone: "green"` and the other accent names pick the badge background |
-| `cards([…], […], …)` | side-by-side cards with blue bars; a `*bold*` first line is the card title; `tones: ("pro", "con")` colors the bars green and red; palette names (`"blue"`, `"frost"`, `"purple"`, `"fox"`, …) give variants an identity color, shown in vivid only |
-| `stats((tone, [value], [caption]), …)` | big numbers with short captions in boxes of equal height; the tone shows in vivid only |
-| `source[…]` | small gray source line |
-| `figure-full(image(…))` | a figure that fills the free height of the slide |
-| `screenshot(image(…))` | a screenshot or photo: thin frame, rounded corners, no margin |
-| `figure-panel(…)` | a gray panel behind a figure, for figures side by side |
-| `definition`, `theorem`, `lemma`, `corollary`, `example`, `remark` | math environments; `title:`, `label:` and `numbered: false` optional |
-| `thm-ref(<label>)` | reference to an environment: “Theorem 2”, or just “2” with `name: false` |
-| `proof[…]` | proof, ends with a square |
+| Function                                                           | Use                                                                                                                                                                                                                                                 |
+|--------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `note`, `tip`, `warning`, `caution`, `important`                   | callouts: `#note([Title])[text]`, title may be `none`                                                                                                                                                                                               |
+| `takeaway[…]`                                                      | the one sentence to remember, at the end of a slide                                                                                                                                                                                                 |
+| `badge(tone: none)[…]`                                             | inline label at the paragraph size, semibold, rounded 3pt; `tone: "green"` and the other accent names pick the badge background                                                                                                                     |
+| `cards([…], […], …)`                                               | side-by-side cards with blue bars; a `*bold*` first line is the card title; `tones: ("pro", "con")` colors the bars green and red; palette names (`"blue"`, `"frost"`, `"purple"`, `"fox"`, …) give variants an identity color, shown in vivid only |
+| `stats((tone, [value], [caption]), …)`                             | big numbers with short captions in boxes of equal height; the tone shows in vivid only                                                                                                                                                              |
+| `source[…]`                                                        | small gray source line                                                                                                                                                                                                                              |
+| `figure-full(image(…))`                                            | a figure that fills the free height of the slide                                                                                                                                                                                                    |
+| `screenshot(image(…))`                                             | a screenshot or photo: thin frame, rounded corners, no margin                                                                                                                                                                                       |
+| `figure-panel(…)`                                                  | a gray panel behind a figure, for figures side by side                                                                                                                                                                                              |
+| `definition`, `theorem`, `lemma`, `corollary`, `example`, `remark` | math environments; `title:`, `label:` and `numbered: false` optional                                                                                                                                                                                |
+| `thm-ref(<label>)`                                                 | reference to an environment: “Theorem 2”, or just “2” with `name: false`                                                                                                                                                                            |
+| `proof[…]`                                                         | proof, ends with a square                                                                                                                                                                                                                           |
 
 Theorem, lemma and corollary share one counter (as in LaTeX with amsthm); definitions and examples have their own. The counters do not advance on `#pause` steps.
 
@@ -165,6 +165,36 @@ python3 quarto/fix_tables.py lecture.typ
 ```
 
 `-V foxberry=` is the path to `foxberry.typ` as seen from `lecture.typ`. `fix_tables.py` removes the figure wrapper Pandoc puts around tables, because Touying requires a caption there.
+
+### Documents from Markdown or Quarto
+
+A `.md` or `.qmd` file becomes a document (`foxberry-doc`) by either route. The front matter takes `title`, `subtitle`, `author`, `date`, `course`, `lang`, `style` (`quiet` or `desk`) and `toc`.
+
+**Pandoc.** The same filter with the document template; `doc.typ`, `core.typ` and `Foxberry.tmTheme` must sit next to the output file, or `-V foxberry-doc=` gives the path to `doc.typ`:
+
+```sh
+pandoc notes.md -f markdown -t typst \
+  --lua-filter quarto/qmd2foxberry.lua --template quarto/template-doc.typ \
+  --syntax-highlighting=idiomatic -o notes.typ
+typst compile notes.typ
+```
+
+**Quarto.** Copy `quarto/_extensions/` next to the `.qmd` file and render with the `foxberry-typst` format:
+
+```yaml
+---
+title: Hash functions
+course: Cryptography
+style: desk
+format: foxberry-typst
+---
+```
+
+```sh
+quarto render notes.qmd
+```
+
+Quarto parses callouts and math environments into its own nodes before user filters run, so the extension has a filter of its own, `foxberry-quarto.lua`. Callouts, `#def-` / `#thm-` / `#lem-` / `#cor-` / `#exm-` environments, `.proof`, `.remark` and `@thm-x` / `-@thm-x` references become the Foxberry functions. A table caption needs a label (`: Caption {#tbl-name}`); without one Quarto drops it. The extension carries its own copies of `core.typ`, `doc.typ` and `Foxberry.tmTheme`; after changing the originals, copy them into `quarto/_extensions/foxberry/` again.
 
 ## Requirements
 

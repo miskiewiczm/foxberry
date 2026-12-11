@@ -242,3 +242,12 @@ Instrukcja laboratoryjna:
 - `task` numeruje zadania sam („Zadanie 1”); `points` jest opcjonalne.
 - `answer(lines: n)[…]` rysuje linie do pisania; rozwiązanie w nawiasach kwadratowych pojawia się zamiast nich w kluczu. Arkusz i klucz powstają z jednego pliku: `typst compile lab.typ` i `typst compile --input solutions=true lab.typ klucz.pdf`.
 - Polecenia do wpisania w terminalu dawaj w bloku kodu (```` ```sh ````), nie w tekście.
+
+### Dokument z Markdown lub Quarto
+
+Notatki pisane w `.md` lub `.qmd` stają się tym samym dokumentem. W nagłówku YAML: `title`, `subtitle`, `author`, `date`, `course`, `lang`, `style` (`quiet` albo `desk`), `toc`.
+
+- **Quarto:** skopiuj `quarto/_extensions/` obok pliku `.qmd`, w nagłówku `format: foxberry-typst`, potem `quarto render notatki.qmd`.
+- **Pandoc:** `pandoc notatki.md -t typst --lua-filter quarto/qmd2foxberry.lua --template quarto/template-doc.typ --syntax-highlighting=idiomatic -o notatki.typ`, z `doc.typ`, `core.typ` i `Foxberry.tmTheme` obok wyniku.
+- Callouty (`::: {.callout-note}`), środowiska (`::: {#def-x}`, `#thm-`, `#lem-`, `#cor-`, `#exm-`), `.proof`, `.remark` i odwołania `@thm-x` / `-@thm-x` zamieniają się w klocki Foxberry.
+- Tabela z podpisem potrzebuje etykiety: `: Podpis {#tbl-nazwa}`. Bez niej Quarto gubi podpis.
