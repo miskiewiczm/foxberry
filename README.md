@@ -213,11 +213,18 @@ Copy `typst/foxberry.typ` and `typst/Foxberry.tmTheme` next to your deck:
 #import "foxberry.typ": *
 #show: foxberry.with(config-info(title: [Title], author: [Author]))
 ```
-Two styles share the same functions and sizes: `quiet` (the default, for lectures) and `vivid` (for popular talks), chosen with `style: "vivid"`:
+Three styles share the same functions and sizes: `quiet` (the default, for lectures), `vivid` (for popular talks) and `desk` (every box a window, as on the Foxberry desktop), chosen with `style: "vivid"` or `style: "desk"`:
 
 <p align="center"><img src="docs/img/typst-vivid.png" width="100%" alt="Foxberry Typst slides in the vivid style: title slide with a palette stripe, a foxberry section slide, callouts with icons, identity-colored cards and numbers, colored math environments"></p>
 
 Math environments, callouts, fonts and a Pandoc route from Quarto: [`typst/README.md`](typst/README.md). Rules for slide authors and agents: [`typst/FOXBERRY-TYPST.md`](typst/FOXBERRY-TYPST.md) (Polish).
+</details>
+
+<details><summary><b>Typst documents</b> (lecture notes, lab instructions)</summary>
+
+<p align="center"><img src="docs/img/typst-doc.png" width="100%" alt="Foxberry Typst documents in the quiet and desk styles: lecture notes with a table of contents, math environments and a callout; lab instructions with tasks and solutions"></p>
+
+The same building blocks on A4 pages: `#show: foxberry-doc.with(title: [Title], style: "quiet")`, with `task` and `answer` for lab sheets (the answer key comes from the same file). Markdown and Quarto files get there through Pandoc or a Quarto extension: [`typst/README.md`](typst/README.md#documents).
 </details>
 
 ## Layout
@@ -225,7 +232,7 @@ Math environments, callouts, fonts and a Pandoc route from Quarto: [`typst/READM
 ```
 themes/        ready-to-use theme files, one folder per program
 reveal/        Reveal.js theme for Quarto and a guide for slide authors
-typst/         Typst slide theme (Touying) and a converter from Quarto
+typst/         Typst slides (Touying) and documents, routes from Markdown and Quarto
 site/          showcase page (index.html)
 docs/          palette specification and screenshot
 logo/          the fox
