@@ -219,7 +219,10 @@
     // desk: the header shades the first row, as the title bar shades the slide (a gradient fill,
     // so it takes no room; it starts at the ink of drop-shadow and fades within the row's top third)
     fill: (_, y) => if desk { if y == 0 { chrome } else if y == 1 { gradient.linear((color.mix((ink, 12%), (paper, 88%)), 0%), (paper, 32%), (paper, 100%), dir: ttb) } else if calc.even(y) { color.mix(paper, chrome) } else { paper } } else if y == 0 { if vivid { tint(blue-badge, 80%) } else { surface-2 } } else if calc.even(y) { surface },
-    stroke: (_, y) => (bottom: if desk { .75pt + border } else if y == 0 { 1.5pt + blue-bright } else { .75pt + border }),
+    // desk: vertical rules between body cells, not in the header (the title bar stays one piece);
+    // the window frame closes the outer edges
+    stroke: (x, y) => (bottom: if desk { .75pt + border } else if y == 0 { 1.5pt + blue-bright } else { .75pt + border },
+      left: if desk and x > 0 and y > 0 { .75pt + border } else { none }),
   )
   // tables at 85% of the body text, like cards; columns: (1fr, …) fills the width,
   // auto columns give a narrower table, which is centered
