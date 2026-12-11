@@ -141,13 +141,15 @@
   let (c, bright, badge) = tone-of(tone)
   if fb-style.get() == "desk" {
     // a window whose title bar takes the meaning color. The gap between the title and the body
-    // (1.1em of the small text in quiet) is split between the bar and the body: the same height.
+    // (1.1em of the small text in quiet) is split between the bar and the body. The bar takes the
+    // same half above the title, so the title sits in its middle (with .6em above, it sat ~1 pt low);
+    // the callout is ~1.3 pt shorter than in quiet. The body keeps its inset: the bar's shadow needs it.
     let small(x) = text(.85em, { set par(leading: .75em); x })
     let half = .85 * 1.1em / 2
     // a window like the others, but quiet: a light wash in the title bar and a frame in the same hue
     block(width: 100%, above: 1.15em, shadowed(block(width: 100%, radius: fb-u(desk-radius), stroke: fb-e(.75pt) + tint(badge, 75%), fill: paper, clip: true,
       if title != none {
-        block(width: 100%, below: 0pt, fill: tint(badge, 25%), stroke: (bottom: fb-e(.75pt) + tint(badge, 45%)), inset: (x: .7em, top: .6em, bottom: half),
+        block(width: 100%, below: 0pt, fill: tint(badge, 25%), stroke: (bottom: fb-e(.75pt) + tint(badge, 45%)), inset: (x: .7em, top: half, bottom: half),
           small(grid(columns: (auto, 1fr), column-gutter: .45em, align: horizon, glyph-dot(glyph, bright), text(c, weight: 700, title))))
         // the title bar shades the body, as it does the slide (place takes no room)
         block(width: 100%, inset: (x: .7em, top: half, bottom: .6em), {
