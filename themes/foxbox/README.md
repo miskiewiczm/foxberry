@@ -16,27 +16,34 @@ The box is the window of the [Foxberry showcase](../../docs/img/showcase.png): l
   - [kitty](https://sw.kovidgoyal.net/kitty/);
   - a terminal built on libghostty, such as Rex.
 
-  Not inside tmux or screen, which drop the images.
-- `python3`: the standard library only, so the one that comes with macOS is enough.
-- For the prompt: zsh and Starship. For the status line: Neovim 0.12 and lualine.
+  Not inside tmux or screen, which drop the images. Other terminals are not tested. Some implement only part of the protocol (Konsole, for example); foxbox places its images under the cell backgrounds, which they may not do, so it stays off there.
+- `python3`: the standard library only, so the one that comes with macOS or a Linux distribution is enough.
+- For the prompt: zsh and Starship. foxbox is a zsh plugin: fish and bash are not supported. For the status line: Neovim 0.12 and lualine, in any shell.
 - A Nerd Font for the icons in the bundled prompt.
 
 ## foxbox: the prompt
 
-Copy this folder, for example to `~/.config/zsh/foxbox`, and source the plugin at the end of `.zshrc`, after Starship:
+1. Copy this folder, for example to `~/.config/zsh/foxbox`. From a clone of the Foxberry repository, it is `themes/foxbox`.
+2. Source the plugin at the end of `~/.zshrc`, after Starship:
 
-```zsh
-eval "$(starship init zsh)"
-source ~/.config/zsh/foxbox/foxbox.plugin.zsh
-```
+   ```zsh
+   eval "$(starship init zsh)"
+   source ~/.config/zsh/foxbox/foxbox.plugin.zsh
+   ```
 
-Then:
+   Copying the folder is not enough: the `foxbox` command exists only after zsh reads the plugin.
+3. Open a new tab in a supported terminal, running zsh, and turn foxbox on:
 
-```zsh
-foxbox on       # here and in new shells
-foxbox off      # back to your usual prompt
-foxbox doctor   # what works and what does not
-```
+   ```zsh
+   foxbox on       # here and in new shells
+   foxbox off      # back to your usual prompt
+   foxbox doctor   # what works and what does not
+   ```
+
+If something does not work:
+
+- **`foxbox: command not found`:** zsh has not read the plugin. Check the `source` line, and that the tab runs zsh (`echo $0`), not another shell.
+- **`foxbox: needs a terminal with the kitty graphics protocol`:** the terminal is not one of the supported ones, or you are inside tmux. `foxbox doctor` shows what foxbox found.
 
 foxbox keeps your own Starship config. While it is on, it points `STARSHIP_CONFIG` at its own prompt; `foxbox off` sets it back.
 
@@ -52,7 +59,7 @@ zstyle ':foxbox:light' paper '#F3F5F9'                # box colors: paper, borde
 zstyle ':foxbox:dark'  paper '#3B4252'
 ```
 
-The variant comes from `$FOXBOX_VARIANT`, else `$NORD_VARIANT`, else `light`. `FOXBOX_FORCE=1` skips the terminal check, for trying another terminal.
+The variant comes from `$FOXBOX_VARIANT`, else `$NORD_VARIANT`, else `light`. `FOXBOX_FORCE=1` skips the terminal check, for trying another terminal: export it before the `source` line, so that new shells see it too.
 
 A prompt for the box follows two rules:
 
