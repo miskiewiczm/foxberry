@@ -5,7 +5,8 @@
 // (after installing the local package, `#import "@local/foxberry:0.1.0": *` works the same)
 #import "foxberry.typ": *
 #import "@preview/cetz:0.4.2"
-#show: foxberry.with(lang: "en", style: sys.inputs.at("style", default: "quiet"), config-info(
+#show: foxberry.with(lang: "en", style: sys.inputs.at("style", default: "quiet"),
+  shadow: sys.inputs.at("shadow", default: "soft"), config-info(
   title: [Foxberry for Typst],
   subtitle: [An example deck],
   author: [Foxberry],

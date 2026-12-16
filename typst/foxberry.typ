@@ -3,6 +3,19 @@
 #import "@preview/touying:0.8.0": *
 #import "core.typ": *
 #import "doc.typ": *
+#import "vendor/shadowed/lib.typ": shadow as blur-shadow
+
+// desk: windows cast a real, blurred shadow (vendor/shadowed) instead of the three layers of
+// shadowed in core.typ. Light from above: the shadow is moved down and pulled in at the top, so
+// the sides get a little and the bottom the most. A slide never breaks, so the unbreakable block
+// of the package costs nothing here. The shadow is an image in the PDF (PDF has no blur filter).
+// Black, not ink: Typst's SVG blur gets a colored, half-transparent fill wrong at the edge of the
+// shape (a lighter band under the window). 11.3% black darkens the desk as much as 14% ink.
+#let desk-shadow(radius, fit, body) = {
+  let s = blur-shadow(blur: 7pt, dy: 2.5pt, spread: (top: -1.5pt, x: -.5pt), radius: radius,
+    fill: black.transparentize(88.7%), body)
+  if fit { box(s) } else { s }
+}
 
 // ── Slides ───────────────────────────────────────────────────────────────
 // desk: the status bar of the window. The same darker field as the title bar, a hairline above,
@@ -129,8 +142,12 @@
 // aspect: "16-9" or "16-10". The height stays 600 pt and only the width changes,
 // so text sizes and spacing are the same in both formats.
 // style: "quiet" (lectures, the default) or "vivid" (popular talks); see Styles above.
-#let foxberry(lang: "pl", aspect: "16-9", style: "quiet", ..args, body) = {
+// shadow: "soft" (default) or "layers": the window shadows of desk, blurred or in three steps.
+#let foxberry(lang: "pl", aspect: "16-9", style: "quiet", shadow: "soft", ..args, body) = {
   if style not in ("quiet", "vivid", "desk") { panic("style must be \"quiet\", \"vivid\" or \"desk\"") }
+  // desk window shadows: "soft" blurs (vendor/shadowed), "layers" are the three steps of core.typ,
+  // kept as a fallback in case a Typst update breaks the package or its SVG blur
+  if shadow not in ("soft", "layers") { panic("shadow must be \"soft\" or \"layers\"") }
   let vivid = style == "vivid"
   let desk = style == "desk"
   let page-width = if aspect == "16-10" { 960pt } else if aspect == "16-9" { 600pt * 16 / 9 } else {
@@ -246,7 +263,7 @@
       // environment counters must not advance on every #pause step
       frozen-counters: (counter("fb-definition"), counter("fb-theorem"), counter("fb-example")),
       // the building blocks read the style from this state
-      preamble: fb-style.update(style)),
+      preamble: { fb-style.update(style); fb-soft-shadow.update(if desk and shadow == "soft" { (desk-shadow,) } else { none }) }),
     config-store(style: style),
     ..args,
   )

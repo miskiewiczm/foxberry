@@ -12,7 +12,7 @@ Motyw jest zainstalowany jako lokalny pakiet. Nie kopiuj `foxberry.typ` do katal
 #import "@local/foxberry:0.1.0": *
 ```
 
-Jeśli pakietu nie ma (błąd `package not found`), skopiuj `foxberry.typ`, `core.typ`, `doc.typ` i `Foxberry.tmTheme` obok wykładu i importuj `"foxberry.typ"`. Poprawki potrzebne tylko w jednym wykładzie wpisuj w pliku wykładu, nie w motywie.
+Jeśli pakietu nie ma (błąd `package not found`), skopiuj `foxberry.typ`, `core.typ`, `doc.typ`, `Foxberry.tmTheme` i katalog `vendor/` obok wykładu i importuj `"foxberry.typ"`. Poprawki potrzebne tylko w jednym wykładzie wpisuj w pliku wykładu, nie w motywie.
 
 ## 2. Kompilacja
 
@@ -37,6 +37,7 @@ typst watch   wyklad.typ   # przebudowa przy każdym zapisie
   lang: "pl",                          // "pl" (domyślnie) albo "en": nazwy środowisk, twarde spacje
   aspect: "16-9",                      // albo "16-10"
   style: "quiet",                      // "quiet" (domyślnie, wykład), "vivid" (wystąpienie popularnonaukowe) albo "desk" (okna jak na pulpicie)
+  shadow: "soft",                      // tylko desk: "soft" (domyślnie, rozmyty cień) albo "layers" (trzy stopnie, zapas)
   config-info(
     title: [Kryptografia postkwantowa],
     subtitle: [Kraty i problem LWE],
@@ -69,7 +70,7 @@ Treść slajdu.
 - karty pokazują kolory tożsamości z `tones` (patrz zasada 2 w rozdziale 6).
 
 `style: "desk"` przenosi na slajdy wygląd pulpitu Foxberry: zamiast linii są powierzchnie.
-- każde pudełko jest oknem: jaśniejszy papier, cienka ramka, zaokrąglone rogi i miękki cień;
+- każde pudełko jest oknem: jaśniejszy papier, cienka ramka, zaokrąglone rogi i miękki cień. Cień jest rozmyty (pakiet shadowed w `vendor/`); `shadow: "layers"` wraca do trzech przezroczystych stopni, gdyby nowa wersja Typst popsuła rozmycie;
 - tytuł slajdu stoi na szarym pasku tytułu, pasek stanu ma numer strony w pigułce;
 - callouty mają przyciemniony pasek tytułu w kolorze roli, który rzuca cień na treść; callout bez tytułu ma tylko kółko z ikoną przed tekstem;
 - tytuły kart są pigułkami, a one i plakietki (`badge`) mają kolory rozjaśnione do 60%;

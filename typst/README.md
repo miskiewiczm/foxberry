@@ -9,6 +9,7 @@ Slides and documents for [Typst](https://typst.app) in the Foxberry palette: a s
 | `foxberry.typ`      | the theme                                                           |
 | `core.typ`          | the palette and the building blocks, shared by slides and documents |
 | `doc.typ`           | the document template: lecture notes and lab instructions           |
+| `vendor/shadowed/`  | [shadowed](https://github.com/T1mVo/shadowed) 0.4.0, the blurred window shadows of desk |
 | `Foxberry.tmTheme`  | code highlighting, the same file as `themes/bat/Foxberry.tmTheme`   |
 | `example.typ`       | an example deck that uses every building block                      |
 | `example-notes.typ` | example lecture notes                                               |
@@ -32,7 +33,7 @@ If you cannot change the installed fonts, put one symlink per file listed above 
 
 ## Use
 
-Copy `foxberry.typ`, `core.typ`, `doc.typ` and `Foxberry.tmTheme` next to the deck, or install the folder [as a local package](#as-a-local-package):
+Copy `foxberry.typ`, `core.typ`, `doc.typ`, `Foxberry.tmTheme` and the `vendor/` folder next to the deck, or install the folder [as a local package](#as-a-local-package):
 
 ```typst
 #import "foxberry.typ": *
@@ -61,7 +62,8 @@ Options of `foxberry.with(…)`:
 
 - `lang: "pl"` (default) or `"en"`: names of the math environments and the Polish non-breaking space after one-letter words;
 - `aspect: "16-9"` (default) or `"16-10"`: the height stays 600 pt and only the width changes, so text sizes are the same in both;
-- `style: "quiet"` (default), `"vivid"` or `"desk"`: see [Styles](#styles).
+- `style: "quiet"` (default), `"vivid"` or `"desk"`: see [Styles](#styles);
+- `shadow: "soft"` (default) or `"layers"`: the window shadows of desk. `soft` is a real blur from the vendored [shadowed](https://github.com/T1mVo/shadowed) package (an image in the PDF); `layers` are three transparent steps drawn by Typst itself, the fallback if a Typst update breaks the blur. Documents always use the layers, as their windows must break across pages.
 
 ## Styles
 
