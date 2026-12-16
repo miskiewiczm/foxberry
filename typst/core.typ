@@ -107,8 +107,14 @@
 // outer edge of the .75pt frame, which covers .375pt of the first layer. Outset takes no room, so a window is as tall as the box it replaces, and nothing
 // is measured, so a show rule can wrap its own element. fit: true for tables and pictures, which
 // are narrower than the slide (a box takes the width of its content, a block the full width).
+// The desk slides swap this for a real blur (vendor/shadowed, set in foxberry.typ): the state holds
+// (function,) or none, so core.typ needs no import and the documents and Quarto keep the layers.
+// The function gets the radius, fit and body.
+#let fb-soft-shadow = state("fb-soft-shadow", none)
 #let shadowed(radius: auto, fit: false, body) = context {
   let radius = if radius == auto { fb-u(desk-radius) } else { radius }
+  let soft = fb-soft-shadow.get()
+  if soft != none { return (soft.first())(radius, fit, body) }
   let layer = if fit { box } else { block }
   layer(fill: ink.transparentize(96%), radius: radius, outset: (bottom: fb-e(3.75pt), x: fb-e(.35pt)),
     layer(fill: ink.transparentize(96%), radius: radius, outset: (bottom: fb-e(2.625pt)),
