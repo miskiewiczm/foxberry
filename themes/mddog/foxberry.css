@@ -1,0 +1,91 @@
+/* Foxberry for mddog (https://mddog.dev), light.
+   Copy both files next to ~/.config/mddog/config.toml and set
+   theme = "light:foxberry.css,dark:foxberry-dark.css"
+   Part of Foxberry, a light Nord theme. MIT license; see LICENSE and THIRD_PARTY_NOTICES.md. */
+
+/* Foxberry for mddog: a light Nord with one warm accent.
+   The page is the terminal background (#E5E9F0), so mddog's edges disappear in Ghostty and kitty;
+   code blocks are lighter panes (#EFF2F6, the editor background), as windows on the Foxberry desk.
+   Text colors are the Nord accents darkened to about 4:1, the same as in nvim, Zed and the
+   Typst theme; foxberry itself only marks the quote bar, done checkboxes and the text selection. */
+:root {
+  color-scheme: light;
+
+  /* The terminal chrome */
+  --mddog-bg: #e5e9f0;
+  --mddog-fg: #434c5e;
+  --mddog-fg-muted: #6a7488;
+  --mddog-fg-bright: #2e3440;
+  --mddog-selection-bg: #c9d0dc;
+  --mddog-bar-bg: #d8dee9;
+  --mddog-border: #c9d0dc;
+  --mddog-skeleton: #d8dee9;
+
+  /* The page */
+  /* text and headings as in the desk slides: Nord 2, a step lighter than ink */
+  --mddog-text: #434c5e;
+  --mddog-text-muted: #6a7488;
+  --mddog-heading: #434c5e;
+  --mddog-link: #287f92;
+  --mddog-accent: #a35e75;
+  /* inline code with no box, as in the desk slides: the page color hides it (mddog always draws
+     this background, opaque, so inside the tinted alerts it still shows as a lighter patch) */
+  --mddog-code-bg: #e5e9f0;
+  /* inline code in the string green, as text.literal in Zed and inline code in the Typst theme (mddog 1.16) */
+  --mddog-code-fg: #4e8044;
+  --mddog-pre-bg: #eff2f6;
+  --mddog-alt-bg: #eceff4;
+  --mddog-rule: #c9d0dc;
+  --mddog-mark-bg: #e5c4a1;
+  --mddog-match-bg: #e5c4a1;
+  --mddog-match-current-bg: #deab9b;
+  --mddog-match-fg: #2e3440;
+  --mddog-match-current-fg: #2e3440;
+  --mddog-hint-bg: #e5c4a1;
+  --mddog-hint-bg-end: #deab9b;
+  --mddog-hint-border: #b15e37;
+  --mddog-hint-fg: #2e3440;
+  --mddog-hint-fg-typed: #967044;
+  --mddog-text-selection: #d9bec6;
+  /* alerts as the Typst callouts: the text color for the title, the brighter one for the bar */
+  --mddog-alert-note: #5374b3;
+  --mddog-alert-tip: #4e8044;
+  --mddog-alert-important: #986393;
+  --mddog-alert-warning: #967044;
+  --mddog-alert-caution: #be525a;
+  --mddog-alert-note-bar: #658acd;
+  --mddog-alert-tip-bar: #619756;
+  --mddog-alert-important-bar: #b077ab;
+  --mddog-alert-warning-bar: #ad8455;
+  --mddog-alert-caution-bar: #da656d;
+  /* the green and red badges, 25% over the code pane */
+  --mddog-diff-add-bg: #dee6de;
+  --mddog-diff-del-bg: #e8dce0;
+  --mddog-button-bg: #dfe3ea;
+
+  /* Code: as Foxberry.tmTheme and the Zed theme */
+  --mddog-pl-comment: #6a7488;
+  --mddog-pl-keyword: #5374b3;
+  --mddog-pl-string: #4e8044;
+  --mddog-pl-constant: #986393;
+  --mddog-pl-entity: #287f92;
+  --mddog-pl-inserted: #4e8044;
+  --mddog-pl-deleted: #be525a;
+  --mddog-pl-variable: #3b4252;
+  --mddog-pl-tag: #5374b3;
+
+  /* Type: the Foxberry Typst fonts, then the terminal fonts */
+  --mddog-font-body: "Fira Sans Condensed", "Fira Sans", system-ui;
+  --mddog-font-code: "Iosevka SS04", "Berkeley Mono", "JetBrainsMono Nerd Font Mono", ui-monospace, Menlo;
+  --mddog-heading-scale: 1.8 1.45 1.2 1.05 1 0.9;
+  --mddog-heading-weight: 700 700 600 600 600 600;
+  --mddog-line-height: 1.5;
+  /* code blocks as in the Typst documents and slides: raw is 0.8em there, times 1.1em = 0.88;
+     inline code as large as the text around it (mddog 1.16) */
+  --mddog-code-size: 0.88;
+  --mddog-inline-code-size: 1;
+  --mddog-code-line-height: 1.45;
+
+  /* Layout: obsidian draws the quote bar and done checkboxes in the accent, with no heading lines */
+  --mddog-layout: obsidian;
+}

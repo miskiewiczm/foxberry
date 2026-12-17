@@ -1,0 +1,90 @@
+/* Foxberry for mddog (https://mddog.dev), dark.
+   Copy both files next to ~/.config/mddog/config.toml and set
+   theme = "light:foxberry.css,dark:foxberry-dark.css"
+   Part of Foxberry, a light Nord theme. MIT license; see LICENSE and THIRD_PARTY_NOTICES.md. */
+
+/* Foxberry dark for mddog: Nord with one warm accent, the pair of foxberry.css.
+   The page is the terminal background (#2E3440) and the text the dimmed #BFC5D2 of the Nord Dark
+   terminal themes, so mddog's edges disappear in Ghostty and kitty; code blocks are panes half a
+   step lighter. The rules of the light theme hold: inline code is green with no box, foxberry
+   marks only the quote bar, done checkboxes and the text selection, headings take no color. */
+:root {
+  color-scheme: dark;
+
+  /* The terminal chrome */
+  --mddog-bg: #2e3440;
+  --mddog-fg: #bfc5d2;
+  --mddog-fg-muted: #8e97a8;
+  --mddog-fg-bright: #eceff4;
+  --mddog-selection-bg: #434c5e;
+  --mddog-bar-bg: #3b4252;
+  --mddog-border: #434c5e;
+  --mddog-skeleton: #3b4252;
+
+  /* The page */
+  /* text as the Nord Dark terminals; headings Nord's own text color, a step brighter */
+  --mddog-text: #bfc5d2;
+  --mddog-text-muted: #8e97a8;
+  --mddog-heading: #d8dee9;
+  --mddog-link: #88c0d0;
+  --mddog-accent: #c68b9d;
+  /* inline code with no box: the page color hides it (mddog always draws this background) */
+  --mddog-code-bg: #2e3440;
+  --mddog-code-fg: #a3be8c;
+  --mddog-pre-bg: #343b49;
+  --mddog-alt-bg: #3b4252;
+  --mddog-rule: #4c566a;
+  /* marker: frost (nord8, 28% over the page), as Nord marks things in the dark; a dark yellow, the
+     only one light text stays readable on, turns brown. The light theme keeps the yellow marker */
+  --mddog-mark-bg: #475b68;
+  --mddog-match-bg: #ebcb8b;
+  --mddog-match-current-bg: #d08770;
+  --mddog-match-fg: #2e3440;
+  --mddog-match-current-fg: #2e3440;
+  --mddog-hint-bg: #ebcb8b;
+  --mddog-hint-bg-end: #d08770;
+  --mddog-hint-border: #b15e37;
+  --mddog-hint-fg: #2e3440;
+  --mddog-hint-fg-typed: #8a6a52;
+  /* text selection: foxberry 30% over the page, the text stays at 4.5:1 */
+  --mddog-text-selection: #5c4e5c;
+  /* alerts in the Nord accents; the bars the same colors */
+  --mddog-alert-note: #81a1c1;
+  --mddog-alert-tip: #a3be8c;
+  --mddog-alert-important: #b48ead;
+  --mddog-alert-warning: #ebcb8b;
+  --mddog-alert-caution: #bf616a;
+  --mddog-alert-note-bar: #81a1c1;
+  --mddog-alert-tip-bar: #a3be8c;
+  --mddog-alert-important-bar: #b48ead;
+  --mddog-alert-warning-bar: #ebcb8b;
+  --mddog-alert-caution-bar: #bf616a;
+  /* green 15% and red 12% over the code pane */
+  --mddog-diff-add-bg: #454f53;
+  --mddog-diff-del-bg: #45404d;
+  --mddog-button-bg: #3b4252;
+
+  /* Code: Nord, comments brightened to about 4:1 as in the light theme */
+  --mddog-pl-comment: #8e97a8;
+  --mddog-pl-keyword: #81a1c1;
+  --mddog-pl-string: #a3be8c;
+  --mddog-pl-constant: #b48ead;
+  --mddog-pl-entity: #88c0d0;
+  --mddog-pl-inserted: #a3be8c;
+  /* nord11 lightened: #BF616A gives only 2.5:1 on the red line */
+  --mddog-pl-deleted: #d57780;
+  --mddog-pl-variable: #d8dee9;
+  --mddog-pl-tag: #81a1c1;
+
+  /* Type: as foxberry.css */
+  --mddog-font-body: "Fira Sans Condensed", "Fira Sans", system-ui;
+  --mddog-font-code: "Iosevka SS04", "Berkeley Mono", "JetBrainsMono Nerd Font Mono", ui-monospace, Menlo;
+  --mddog-heading-scale: 1.8 1.45 1.2 1.05 1 0.9;
+  --mddog-heading-weight: 700 700 600 600 600 600;
+  --mddog-line-height: 1.5;
+  --mddog-code-size: 0.88;
+  --mddog-inline-code-size: 1;
+  --mddog-code-line-height: 1.45;
+
+  --mddog-layout: obsidian;
+}
