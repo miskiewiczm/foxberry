@@ -24,7 +24,8 @@ background = #e5e9f0
 foreground = #3b4252
 cursor-color = #a35e75
 cursor-text = #eceff4
-selection-background = #d8dee9
+# selection: pale foxberry with dark text
+selection-background = #d9bec6
 selection-foreground = #2e3440
 
 # font thickening strength (font-thicken in config): dark text on a light background looks thinner; same idea as kitty's text_composition_strategy

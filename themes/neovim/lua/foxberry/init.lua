@@ -146,6 +146,10 @@ function M.on_highlights(highlights)
   for group, hl in pairs(highlights) do
     highlights[group] = convert(hl)
   end
+  -- selection: pale foxberry with dark text, as in the terminal themes. The syntax colors
+  -- would drop to 2.7:1 on it, so the text turns #2E3440 (7.2:1).
+  highlights.Visual = { bg = "#D9BEC6", fg = "#2E3440" }
+  highlights.VisualNOS = { link = "Visual" }
   for i, c in ipairs(TERM) do
     vim.g["terminal_color_" .. (i - 1)] = c
   end
