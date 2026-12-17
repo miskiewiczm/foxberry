@@ -15,6 +15,7 @@ count_copied    = { fg = "#2E3440", bg = "#A3BE8C" }
 count_cut       = { fg = "#2E3440", bg = "#BF616A" }
 count_selected  = { fg = "#2E3440", bg = "#EBCB8B" }
 border_symbol   = "│"
+# borders at about 2.4:1 on the background in both flavors (dark #616E88, light #8E97A8)
 border_style    = { fg = "#8E97A8" }
 syntect_theme   = ""
 # from the nord.yazi flavor (keys not overridden below)
@@ -24,6 +25,15 @@ tab_active = { reversed = true }
 tab_inactive = { fg = "#8E97A8" } # nord3
 tab_width = 1
 
+
+# hovered file: straight ends, as the square-ended prompt and status bar. yazi draws the padding
+# glyph reversed, so the glyph itself shows in the highlight color: half blocks facing the name give
+# straight ends with half a cell of gap to the column borders (a space touched them)
+[indicator]
+parent  = { reversed = true }
+current = { reversed = true }
+preview = { underline = true }
+padding = { open = "▐", close = "▌" }
 
 # tab bar: the flavor lost its separators
 [tabs]
