@@ -152,6 +152,26 @@ dark = "foxberry"
 light = "foxberry"
 ```
 For [yatline.yazi](https://github.com/imsi32/yatline.yazi), copy `themes/yazi/yatline-foxberry.yazi` to `~/.config/yazi/plugins/` and use `theme = require("yatline-foxberry"):setup()` with `show_background = true`.
+Both bars are then one flat strip, with the mode as colored text. To keep the top bar as text
+only, with no strip, add this to `~/.config/yazi/init.lua` after `require("yatline"):setup(...)`
+(yatline has one set of styles for both bars, so they are swapped while the top bar is drawn):
+
+```lua
+local fb = require("yatline-foxberry")
+local top_b, top_c = fb.header_styles()
+local yatline_header = Header.redraw
+function Header:redraw()
+  local cfg = Yatline.config
+  local b, c, bg = cfg.style_b, cfg.style_c, cfg.show_background
+  cfg.style_b, cfg.style_c, cfg.show_background = top_b, top_c, false
+  fb.set_top(true)
+  local ok, res = pcall(yatline_header, self)
+  fb.set_top(false)
+  cfg.style_b, cfg.style_c, cfg.show_background = b, c, bg
+  if not ok then error(res) end
+  return res
+end
+```
 </details>
 
 <details><summary><b>Starship</b></summary>
