@@ -22,11 +22,11 @@
 				<key>lineHighlight</key>
 				<string>#E5E9F0</string>
 				<key>selection</key>
-				<string>#D8DEE9</string>
+				<string>#D9BEC6</string>
 				<key>selectionForeground</key>
 				<string>#2E3440</string>
 				<key>selectionBorder</key>
-				<string>#D8DEE9</string>
+				<string>#D9BEC6</string>
 				<key>guide</key>
 				<string>#C9D0DC</string>
 				<key>activeGuide</key>
