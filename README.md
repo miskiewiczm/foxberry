@@ -100,6 +100,15 @@ For darker syntax colors (5:1) at small font sizes, set `vim.g.foxberry_contrast
 The lualine theme is flat, one bar as the Starship prompt with the mode as bold colored text.
 In LazyVim the table above is merged into its lualine options, so its components stay.
 For the mode on a colored badge instead, use `theme = "foxberry"` and keep your separators.
+
+For [bufferline.nvim](https://github.com/akinsho/bufferline.nvim) (LazyVim's buffer tabs), text only, with no
+bar: the current buffer bold in the normal mode blue, the others grey:
+
+```lua
+{ "akinsho/bufferline.nvim", opts = {
+  highlights = function(defaults) return require("foxberry").bufferline_highlights(defaults) end,
+} },
+```
 </details>
 
 <details><summary><b>Vim</b></summary>

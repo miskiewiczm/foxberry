@@ -1,5 +1,6 @@
 -- Foxberry for gbprod/nord.nvim, which only ships a dark variant.
--- Active when 'background' is light; with a dark background nord.nvim stays as is.
+-- Active when 'background' is light; with a dark background nord.nvim stays as is,
+-- apart from the status line, which takes the color of the flat lualine bar.
 -- Setup: see the Neovim section in README.md.
 -- Part of Foxberry, a light Nord theme. MIT license; see LICENSE and THIRD_PARTY_NOTICES.md.
 
@@ -139,13 +140,40 @@ local TERM = {
   "#4C566A", "#DA656D", "#619756", "#AD8455", "#658ACD", "#B077AB", "#489784", "#8E97A8",
 }
 
+-- lualine, flat: one bar as the Starship prompt, the mode as bold colored text and no badges.
+-- The default lualine theme in Foxberry; pair it with empty separators (see README.md). With
+-- LazyVim a plain opts table is merged into its lualine options, so its components stay.
+local FLAT = {
+  light = {
+    bar = "#F3F5F9", -- Starship's paper: one step lighter than the terminal #E5E9F0
+    normal = "#5374B3", insert = "#36816F", visual = "#A3586F",
+    replace = "#B35D3A", command = "#8A5F86", b = "#2E3440", c = "#6A7488",
+  },
+  dark = {
+    bar = "#3B4252", -- Nord's own status line background
+    normal = "#88C0D0", insert = "#A3BE8C", visual = "#C68B9D",
+    replace = "#D08770", command = "#B48EAD", b = "#D8DEE9", c = "#AEB7C6",
+  },
+}
+
+-- the status line in the color of the flat lualine bar (lualine_flat_theme), light and dark. Cells
+-- drawn in the plain StatusLine group showed as a grey box in the bar: trouble's symbols in
+-- LazyVim's lualine end every piece with %*, which falls back to StatusLine.
+local function flat_statusline(highlights, bar)
+  for _, group in ipairs({ "StatusLine", "StatusLineNC" }) do
+    highlights[group] = vim.tbl_extend("force", highlights[group] or {}, { bg = bar })
+  end
+end
+
 function M.on_highlights(highlights)
   if not M.is_light() then
+    flat_statusline(highlights, FLAT.dark.bar)
     return
   end
   for group, hl in pairs(highlights) do
     highlights[group] = convert(hl)
   end
+  flat_statusline(highlights, FLAT.light.bar)
   -- selection: pale foxberry with dark text, as in the terminal themes. The syntax colors
   -- would drop to 2.7:1 on it, so the text turns #2E3440 (7.2:1).
   highlights.Visual = { bg = "#D9BEC6", fg = "#2E3440" }
@@ -182,22 +210,6 @@ function M.lualine_theme()
   }
 end
 
--- lualine, flat: one bar as the Starship prompt, the mode as bold colored text and no badges.
--- The default lualine theme in Foxberry; pair it with empty separators (see README.md). With
--- LazyVim a plain opts table is merged into its lualine options, so its components stay.
-local FLAT = {
-  light = {
-    bar = "#F3F5F9", -- Starship's paper: one step lighter than the terminal #E5E9F0
-    normal = "#5374B3", insert = "#36816F", visual = "#A3586F",
-    replace = "#B35D3A", command = "#8A5F86", b = "#2E3440", c = "#6A7488",
-  },
-  dark = {
-    bar = "#3B4252", -- Nord's own status line background
-    normal = "#88C0D0", insert = "#A3BE8C", visual = "#C68B9D",
-    replace = "#D08770", command = "#B48EAD", b = "#D8DEE9", c = "#AEB7C6",
-  },
-}
-
 function M.lualine_flat_theme()
   local c = FLAT[M.is_light() and "light" or "dark"]
   -- z (the right end) is set too: left out, lualine mirrors a, and it would change color with the mode
@@ -213,6 +225,51 @@ function M.lualine_flat_theme()
     normal = mode(c.normal), insert = mode(c.insert), visual = mode(c.visual),
     replace = mode(c.replace), command = mode(c.command), inactive = mode(c.c),
   }
+end
+
+-- bufferline as text only, as the top bar of yazi: no bar and no tab backgrounds, the current
+-- buffer bold in the normal mode blue of the flat lualine, the others grey. Tabs as blocks are left
+-- to the terminal (kitty), so the two rows never look alike. Separators and the side indicator take
+-- the background color. Pass it as a function, so bufferline asks again after a colorscheme or
+-- background change:
+--   opts = { highlights = function(d) return require("foxberry").bufferline_highlights(d) end }
+local BUFFERLINE = {
+  light = {
+    bar = "#E5E9F0", sel = "#E5E9F0", active = "#5374B3", inactive = "#6A7488",
+    modified = "#967044", error = "#BE525A", warning = "#967044", info = "#5374B3", hint = "#287F92",
+  },
+  dark = {
+    bar = "#2E3440", sel = "#2E3440", active = "#88C0D0", inactive = "#AEB7C6",
+    modified = "#EBCB8B", error = "#BF616A", warning = "#EBCB8B", info = "#81A1C1", hint = "#88C0D0",
+  },
+}
+
+function M.bufferline_highlights(defaults)
+  local c = BUFFERLINE[M.is_light() and "light" or "dark"]
+  local out = {}
+  for name in pairs(defaults and defaults.highlights or {}) do
+    local selected = name:match("_selected$") ~= nil
+    local bg = selected and c.sel or c.bar
+    local hl = { bg = bg, fg = selected and c.active or c.inactive, bold = false, italic = false }
+    if name:match("separator") or name:match("^indicator") then
+      hl.fg = bg -- no visible separator or side bar: the color change is the edge
+    elseif name:match("^modified") then
+      hl.fg = c.modified
+    elseif name:match("_diagnostic") and (name:match("^error") or name:match("^warning") or name:match("^info") or name:match("^hint")) then
+      hl.fg = c[name:match("^(%a+)")] -- the icon and count; the name keeps its own color below
+    elseif name:match("^pick") then
+      hl.fg, hl.bold = c.error, true
+    elseif name:match("^duplicate") then
+      hl.fg, hl.italic = c.inactive, true
+    elseif name:match("^close_button") then
+      hl.fg = c.inactive
+    elseif selected then
+      hl.bold = true -- buffer, numbers and diagnostic names of the current buffer
+    end
+    out[name] = hl
+  end
+  out.fill = { bg = c.bar }
+  return out
 end
 
 return M
