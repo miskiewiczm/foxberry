@@ -1,13 +1,10 @@
 # foxbox
 
-A rounded box with a soft shadow, drawn by the terminal itself, in two places:
+The zsh prompt in a rounded box with a soft shadow, drawn by the terminal itself, with the shadow on the line below.
 
-- **foxbox**: the zsh prompt in the box, with the shadow on the line below;
-- **foxline**: the Neovim status line (lualine) in the same box.
+The box is the window of the [Foxberry showcase](../../docs/img/showcase.png): light paper, a thin frame, rounded corners and a shadow. The text over it is ordinary text: a [Starship](https://starship.rs) prompt. Copying and selecting work as usual.
 
-The box is the window of the [Foxberry showcase](../../docs/img/showcase.png): light paper, a thin frame, rounded corners and a shadow. The text over it is ordinary text: a [Starship](https://starship.rs) prompt and lualine. Copying and selecting work as usual.
-
-![foxbox in Rex: the prompt on the left, Neovim with foxline on the right](../../docs/img/foxbox.png)
+![foxbox in Rex](../../docs/img/foxbox.png)
 
 ## Requirements
 
@@ -18,7 +15,7 @@ The box is the window of the [Foxberry showcase](../../docs/img/showcase.png): l
 
   Not inside tmux or screen, which drop the images. Other terminals are not tested. Some implement only part of the protocol (Konsole, for example); foxbox places its images under the cell backgrounds, which they may not do, so it stays off there.
 - `python3`: the standard library only, so the one that comes with macOS or a Linux distribution is enough.
-- For the prompt: zsh and Starship. foxbox is a zsh plugin: fish and bash are not supported. For the status line: Neovim 0.12 and lualine, in any shell.
+- For the prompt: zsh and Starship. foxbox is a zsh plugin: fish and bash are not supported.
 - A Nerd Font for the icons in the bundled prompt.
 
 ## foxbox: the prompt
@@ -68,42 +65,6 @@ A prompt for the box follows two rules:
 
 The bundled `starship.toml` is an example.
 
-## foxline: the status line
-
-Copy `nvim/lua/` into `~/.config/nvim/lua/`. With lazy.nvim (LazyVim, for example), `lua/plugins/foxline.lua` adds the `:Foxline` command and turns foxline on at startup in a supported terminal; elsewhere it stays quiet.
-
-foxline uses foxbox's `render.py`. It looks next to itself, as in this folder, and then in `~/.config/zsh/foxbox`. If you keep foxbox elsewhere, point to it:
-
-```lua
-vim.g.foxbox_dir = "~/path/to/foxbox"
-```
-
-```vim
-:Foxline on       " also: off, toggle
-:Foxline debug    " what foxline sees: terminal, tty, render.py, backgrounds on the status line
-```
-
-**What foxline changes while it is on.** `:Foxline off` gives all of it back.
-
-- **lualine:** colored text with no backgrounds and no separators, with a column of margin at both ends.
-- **`laststatus = 3`:** one status line for the whole window.
-- **Backgrounds removed:** `StatusLine`, `StatusLineNC`, Trouble's status line groups and `NoiceCmdline`. Any background in the status line hides the box, even one in the terminal's own color.
-- **noice:** its bottom command line (LazyVim's `bottom_search`, or `cmdline.view = "cmdline"`) lines up with lualine's text. It goes on the command line row when there is one, else over the status line. This touches noice internals. If a noice update breaks it, the line simply stays at the left edge.
-
-The colorscheme must have a transparent background (`Normal` with no `bg`), or the box lies hidden under it.
-
-**The shadow.**
-
-- **With a command line** (`cmdheight` ≥ 1): the shadow lies on it, in every terminal.
-- **With `cmdheight = 0`:** the shadow hangs into the window padding below the last row. Give it room with `window-padding-y = 5,12` in Ghostty.
-- **In kitty and Rex with `cmdheight = 0`:** no shadow. kitty clips images to the cell grid, and Rex clips them to the pane.
-
-noice sets `cmdheight` to 0 when it takes over the messages. To keep the command line row for the shadow, and still have noice's command line in it, use this in noice's options (lazy.nvim):
-
-```lua
-{ "folke/noice.nvim", opts = { cmdline = { view = "cmdline" }, messages = { enabled = false } } }
-```
-
 ## How it works
 
 `render.py` draws the images at the real cell size in pixels:
@@ -120,8 +81,6 @@ Some details that matter:
 - **Layers.** The box lies under the cell backgrounds (`z < -1073741824`), so a cell with any background hides it. The shadow lies under the text only (`z = -1`).
 - **No scaling.** Every piece is drawn at its final size. Terminals scale images with linear filtering, and a 1 px middle stretched over the line would darken toward its ends.
 - **Image ids.** Sending an image under an id the terminal already holds replaces it and deletes all its placements. That would strip the boxes from earlier prompts. So each window width has its own middle and shadow ids, and the prompt sends an image again only after `clear`, `reset` or Ctrl-L have wiped it.
-- **One terminal, two clients.** foxline's ids are foxbox's plus an offset (`--id-offset`), so the two never take each other's images.
-- **Neovim.** The Neovim server has no terminal of its own, so foxline finds the TUI's terminal device and writes there. It writes a moment after Neovim's redraw, in one `write()` call. (`nvim_ui_send` would be the clean way, but the TUI drops these sequences.)
 
 To look at the images without a terminal:
 
@@ -136,5 +95,4 @@ python3 render.py --cell 18x40 --cols 100 --png /tmp/foxbox
 - After a resize, the box fits the new width at the next prompt; earlier prompts keep their width.
 - A change of the variant or of the font size sends new caps, so earlier prompts lose their boxes.
 - The prompt box covers the first prompt line and the shadow the second. A one-line or three-line prompt needs changes.
-- foxline follows `cmdheight` changes, but not a status line other than the global one (`laststatus = 3`).
 - Tested in Ghostty, kitty and Rex on macOS.

@@ -170,10 +170,10 @@ def main():
         os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "foxbox"))
     ap.add_argument("--png", metavar="DIR", help="also write the images as PNG files")
     ap.add_argument("--id-offset", type=lambda v: int(v, 0), default=0,
-                    help="added to every image id, for a second user in the same terminal (foxline in Neovim)")
+                    help="added to every image id, for a second client in the same terminal")
     ap.add_argument("--probe", action="store_true", help="print the terminal size and exit")
     ap.add_argument("--tty", default="/dev/tty",
-                    help="the terminal to ask, for a caller with no terminal of its own (the Neovim server)")
+                    help="the terminal to ask, for a caller with no terminal of its own")
     args = ap.parse_args()
 
     if args.cell:
