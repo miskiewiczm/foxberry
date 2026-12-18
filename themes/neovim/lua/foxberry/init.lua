@@ -182,4 +182,37 @@ function M.lualine_theme()
   }
 end
 
+-- lualine, flat: one bar as the Starship prompt, the mode as bold colored text and no badges.
+-- The default lualine theme in Foxberry; pair it with empty separators (see README.md). With
+-- LazyVim a plain opts table is merged into its lualine options, so its components stay.
+local FLAT = {
+  light = {
+    bar = "#F3F5F9", -- Starship's paper: one step lighter than the terminal #E5E9F0
+    normal = "#5374B3", insert = "#36816F", visual = "#A3586F",
+    replace = "#B35D3A", command = "#8A5F86", b = "#2E3440", c = "#6A7488",
+  },
+  dark = {
+    bar = "#3B4252", -- Nord's own status line background
+    normal = "#88C0D0", insert = "#A3BE8C", visual = "#C68B9D",
+    replace = "#D08770", command = "#B48EAD", b = "#D8DEE9", c = "#AEB7C6",
+  },
+}
+
+function M.lualine_flat_theme()
+  local c = FLAT[M.is_light() and "light" or "dark"]
+  -- z (the right end) is set too: left out, lualine mirrors a, and it would change color with the mode
+  local function mode(color)
+    return {
+      a = { fg = color, bg = c.bar, gui = "bold" },
+      b = { fg = c.b, bg = c.bar },
+      c = { fg = c.c, bg = c.bar },
+      z = { fg = c.c, bg = c.bar },
+    }
+  end
+  return {
+    normal = mode(c.normal), insert = mode(c.insert), visual = mode(c.visual),
+    replace = mode(c.replace), command = mode(c.command), inactive = mode(c.c),
+  }
+end
+
 return M
