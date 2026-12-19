@@ -64,7 +64,7 @@
       // gives it back, so the slide content starts where the quiet heading leaves it (checked).
       let pad = .8185em          // room above and below the title
       let lift = 24pt - pad      // the top margin is 24pt
-      block(width: 100%, below: 1.4em + lift, fill: chrome, stroke: (bottom: .75pt + border),
+      block(width: 100%, below: 1.4em + lift, fill: titlebar, stroke: (bottom: .75pt + border),
         outset: (x: 48pt, top: 24pt), inset: (bottom: pad - lift), {
           move(dy: -lift, text(1.4em, weight: 700, utils.display-current-heading(level: 2)))
           // the bar shades the top of the slide; placed, so it takes no room

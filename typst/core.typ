@@ -98,6 +98,7 @@
 // projector and on an 11 pt page the windows faded into it; pure white was too literal and too bright
 #let paper = rgb("#F8F9FB")
 #let chrome = rgb("#DFE3EA") // Zed / VS Code tab bar, panels
+#let titlebar = rgb("#D1D6E0") // the title bar of a window, as in kitty, Zed and VS Code
 #let rail = rgb("#C9D0DC")   // lualine section B, separators
 #let fb-list-depth = state("fb-list-depth", 0) // how deep in nested lists (see show list)
 #let desk-text = rgb("#434C5E") // Nord 2: all text in desk, titles included, a step lighter than ink

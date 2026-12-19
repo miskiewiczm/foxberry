@@ -31,8 +31,9 @@ Status: palette version 2.4 (2026-11-13). All values are in the tables below.
   | ------------------------------------------------------------------------------ | ------------------------------------------------------------ | --------------------------------- |
   | Terminal background (Ghostty, kitty; terminal programs inherit it)             | `#2E3440`                                                    | `#E5E9F0`                         |
   | Zed, VS Code: editor and active tab / panels and tab bar / title bar, status bar (and activity bar) (since 2026-11-13) | `#2E3440` | `#EFF2F6` / `#DFE3EA` / `#D1D6E0` |
+  | kitty: title bar / tab bar; title bar of Typst desk slides                     | `#2E3440` / `#3B4252`                                        | `#D1D6E0`                         |
   | Panel, lualine section C, inactive tab, selection                              | `#3B4252` / `#434C5E`                                        | `#D8DEE9`                         |
-  | Lualine section B, kitty tab bar, lines, separators, empty parts of bars       | `#4C566A`                                                    | `#C9D0DC`                         |
+  | Lualine section B, lines, separators, empty parts of bars                      | `#4C566A`                                                    | `#C9D0DC`                         |
   | Base text                                                                      | `#BFC5D2`                                                    | `#3B4252`                         |
   | Strong text, headings                                                          | `#ECEFF4`                                                    | `#2E3440`                         |
   | Dimmed text (e.g. lualine section C, prompt clock)                             | —                                                            | `#4C566A`                         |
