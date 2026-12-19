@@ -20,7 +20,8 @@
 // ── Slides ───────────────────────────────────────────────────────────────
 // desk: the status bar of the window. A strip of paper with a hairline above, as the flat status
 // lines of the terminal themes: lighter than the slide, it closes the window without weighing on
-// it. The section in gray, the page number in bold blue text (it read weaker in a pill).
+// it. The section in frost, as the directory in the Starship prompt: both say where you are. The
+// page number in bold blue text (it read weaker in a pill).
 #let desk-bar-h = 28pt
 #let desk-bar(self) = align(bottom, block(width: 100%, height: desk-bar-h, fill: paper, stroke: (top: .75pt + border), {
   // the bar lies above the slide, as the title bar does: its shade goes up onto the slide, the
@@ -33,7 +34,7 @@
     let total = calc.max(utils.last-slide-counter.final().first(), 1)
     grid(
       columns: (1fr, auto, auto), rows: desk-bar-h, align: left + horizon, inset: (x: 14pt),
-      utils.display-current-heading(level: 1),
+      text(frost, utils.display-current-heading(level: 1)),
       text(muted, [#calc.round(100 * n / total)%]),
       grid.cell(inset: (left: 0pt, right: 14pt), text(blue, weight: 700, str(n))),
     )
