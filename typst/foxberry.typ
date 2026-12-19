@@ -18,12 +18,15 @@
 }
 
 // ── Slides ───────────────────────────────────────────────────────────────
-// desk: the status bar of the window. The same darker field as the title bar, a hairline above,
-// the section in gray, and the page number in a blue pill
+// desk: the status bar of the window. A strip of paper with a hairline above, as the flat status
+// lines of the terminal themes: lighter than the slide, it closes the window without weighing on
+// it. The section in gray, the page number in bold blue text (it read weaker in a pill).
 #let desk-bar-h = 28pt
-#let desk-bar(self) = align(bottom, block(width: 100%, height: desk-bar-h, fill: chrome, stroke: (top: .75pt + border), {
-  // the slide lies above the status bar and shades its top
-  place(top + left, drop-shadow(height: 6pt))
+#let desk-bar(self) = align(bottom, block(width: 100%, height: desk-bar-h, fill: paper, stroke: (top: .75pt + border), {
+  // the bar lies above the slide, as the title bar does: its shade goes up onto the slide, the
+  // mirror image of the one under the title bar (the same 12% ink, fading upward)
+  place(top + left, dy: -6pt, rect(width: 100%, height: 6pt, stroke: none,
+    fill: gradient.linear(ink.transparentize(100%), ink.transparentize(88%), dir: ttb)))
   set text(13pt, ink-2, weight: 600)
   context {
     let n = utils.slide-counter.get().first()
@@ -32,7 +35,7 @@
       columns: (1fr, auto, auto), rows: desk-bar-h, align: left + horizon, inset: (x: 14pt),
       utils.display-current-heading(level: 1),
       text(muted, [#calc.round(100 * n / total)%]),
-      grid.cell(inset: (left: 0pt, right: 8pt), box(fill: blue-badge, radius: 99pt, inset: (x: 9pt), outset: (y: 3.5pt), text(desk-text, str(n)))),
+      grid.cell(inset: (left: 0pt, right: 14pt), text(blue, weight: 700, str(n))),
     )
   }
 }))

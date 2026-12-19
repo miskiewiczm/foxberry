@@ -133,8 +133,8 @@
 // a rounded label, as the PL / EN switch of the showcase
 #let pill(fill: chrome, fg: ink, body) = box(fill: fill, radius: 99pt, inset: (x: .75em, y: .42em), text(fg, weight: 600, body))
 // the three window dots, larger, as a quiet mark on the title and section slides
-// a soft shadow cast downward: a gradient from a faint ink to nothing. Light comes from above,
-// so the title bar shades the slide and the slide shades the status bar
+// a soft shadow cast downward: a gradient from a faint ink to nothing. The title bar shades the
+// slide below it; the status bar (desk-bar in foxberry.typ) casts its mirror image up onto the slide
 #let drop-shadow(width: 100%, height: auto) = context rect(width: width, height: if height == auto { fb-u(7pt) } else { height }, stroke: none,
   fill: gradient.linear(ink.transparentize(88%), ink.transparentize(100%), dir: ttb))
 // in foxberry, between bright and badge: the one brand accent of desk, a color with no other role there

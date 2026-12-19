@@ -71,7 +71,7 @@ Treść slajdu.
 
 `style: "desk"` przenosi na slajdy wygląd pulpitu Foxberry: zamiast linii są powierzchnie.
 - każde pudełko jest oknem: jaśniejszy papier, cienka ramka, zaokrąglone rogi i miękki cień. Cień jest rozmyty (pakiet shadowed w `vendor/`); `shadow: "layers"` wraca do trzech przezroczystych stopni, gdyby nowa wersja Typst popsuła rozmycie;
-- tytuł slajdu stoi na szarym pasku tytułu, pasek stanu ma numer strony w pigułce;
+- tytuł slajdu stoi na szarym pasku tytułu, pasek stanu to pas papieru z numerem strony pogrubionym na niebiesko;
 - callouty mają przyciemniony pasek tytułu w kolorze roli, który rzuca cień na treść; callout bez tytułu ma tylko kółko z ikoną przed tekstem;
 - tytuły kart są pigułkami, a one i plakietki (`badge`) mają kolory rozjaśnione do 60%;
 - kod ma numery wierszy i zakładkę języka, nagłówek tabeli rzuca cień na pierwszy wiersz;
