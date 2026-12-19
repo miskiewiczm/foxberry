@@ -6,7 +6,7 @@
 Nord's accents, darkened by role for a light background, plus one accent from outside Nord: the muted pink <b>foxberry</b>.<br>
 <i>The deeper meaning of the foxberry color shall remain a secret.</i></p>
 
-<p align="center"><img src="docs/img/showcase.png" width="100%" alt="Foxberry showcase: terminal, Zed and Neovim"></p>
+<p align="center"><img src="docs/img/hero.jpg" width="100%" alt="Foxberry in Neovim, in visual mode, and on a Typst slide, over a foggy forest"></p>
 
 ## Why
 
@@ -21,6 +21,8 @@ Foxberry uses one rule instead: **the role of a color decides its shade.** Every
 | **badge**  | label backgrounds with dark `#2E3440` text | ≥ 4.5:1, the original Nord pastel |
 
 <p align="center"><img src="docs/img/palette.png" width="100%" alt="Foxberry palette: text, bright and badge versions of every accent, and the 16 ANSI colors"></p>
+
+The same goes for the interface. In the terminal and on desk slides, a status line is one strip of light paper with no colored blocks: the color of the text carries the meaning, so the mode in Neovim and yazi is a colored word. Foxberry itself marks what you hold: the cursor everywhere, the selection and visual mode in the terminal ([details](docs/PALETTE.md#bars-and-accents)).
 
 The full specification, with every value, contrast tables and the reasoning behind each choice, is in [`docs/PALETTE.md`](docs/PALETTE.md).
 

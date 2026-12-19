@@ -25,6 +25,29 @@ Status: palette version 2.4 (2026-11-13). All values are in the tables below.
    from the palette. Dark text on bronze reaches only 2.3:1, so for highlight
    backgrounds use the nord13 badge, or light text on bronze.
 
+## Bars and accents
+
+The role rule also covers the interface, so that different programs read alike.
+
+1. **A status line is a strip of paper.** The prompt, lualine, yatline and the
+   status bar of Typst desk slides are one light strip (`#F3F5F9`; `#F8F9FB` on
+   slides) on a slightly darker page, with no segments or separators.
+2. **The top bar is for navigation.** In yazi and in Neovim's buffer line it is
+   text only. A window that has a title bar (kitty, Zed, VS Code, desk slides) gets
+   it in `#D1D6E0`, darker than the page below it.
+3. **Meaning is in the color of the text, not of its background.** The mode in
+   lualine and yatline is a bold colored word: normal blue, insert frost, visual
+   foxberry, replace orange, command purple.
+4. **Foxberry marks what you hold:** the cursor in every program, and the selection
+   (pale, `#D9BEC6`) and visual mode in terminals and Neovim. Zed selects
+   in blue and VS Code in gray. Used for little else, the color stays easy to find.
+5. **The place you are in is frost** in the prompt (the directory) and on desk
+   slides (the section).
+
+Zed and VS Code keep a status bar in the gray of the title bar: their editor
+(`#EFF2F6`) is almost as light as paper, so a paper strip would disappear. Lualine
+with the mode on a colored badge is still available as `theme = "foxberry"`.
+
 ## Surfaces and text
 
   | Role                                                                           | Nord                                                         | Foxberry                          |
