@@ -24,10 +24,8 @@
 // page number in bold blue text (it read weaker in a pill).
 #let desk-bar-h = 28pt
 #let desk-bar(self) = align(bottom, block(width: 100%, height: desk-bar-h, fill: paper, stroke: (top: .75pt + border), {
-  // the bar lies above the slide, as the title bar does: its shade goes up onto the slide, the
-  // mirror image of the one under the title bar (the same 12% ink, fading upward)
-  place(top + left, dy: -6pt, rect(width: 100%, height: 6pt, stroke: none,
-    fill: gradient.linear(ink.transparentize(100%), ink.transparentize(88%), dir: ttb)))
+  // no shade: the bar is part of the window, not a thing lying on the slide, and every other
+  // shadow falls downward. The hairline stays, as paper and the slide are too close without it
   set text(13pt, ink-2, weight: 600)
   context {
     let n = utils.slide-counter.get().first()
