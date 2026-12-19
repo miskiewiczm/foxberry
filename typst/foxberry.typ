@@ -26,7 +26,7 @@
 #let desk-bar(self) = align(bottom, block(width: 100%, height: desk-bar-h, fill: paper, stroke: (top: .75pt + border), {
   // no shade: the bar is part of the window, not a thing lying on the slide, and every other
   // shadow falls downward. The hairline stays, as paper and the slide are too close without it
-  set text(13pt, ink-2, weight: 600)
+  set text(15pt, ink-2, weight: 600)
   context {
     let n = utils.slide-counter.get().first()
     let total = calc.max(utils.last-slide-counter.final().first(), 1)
