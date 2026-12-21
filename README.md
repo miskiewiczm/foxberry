@@ -22,7 +22,7 @@ Foxberry uses one rule instead: **the role of a color decides its shade.** Every
 
 <p align="center"><img src="docs/img/palette.png" width="100%" alt="Foxberry palette: text, bright and badge versions of every accent, and the 16 ANSI colors"></p>
 
-The same goes for the interface. In the terminal and on desk slides, a status line is one strip of light paper with no colored blocks: the color of the text carries the meaning, so the mode in Neovim and yazi is a colored word. Foxberry itself marks what you hold: the cursor everywhere, the selection and visual mode in the terminal ([details](docs/PALETTE.md#bars-and-accents)).
+The same goes for the interface. In the terminal and on desk slides, a status line is one strip of light paper with no colored blocks: the color of the text carries the meaning, so the mode in Neovim and yazi is a colored word. Foxberry itself marks what you hold: the cursor, the selection and visual mode, in every program ([details](docs/PALETTE.md#bars-and-accents)).
 
 The full specification, with every value, contrast tables and the reasoning behind each choice, is in [`docs/PALETTE.md`](docs/PALETTE.md).
 

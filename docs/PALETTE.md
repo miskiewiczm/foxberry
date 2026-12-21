@@ -38,9 +38,9 @@ The role rule also covers the interface, so that different programs read alike.
 3. **Meaning is in the color of the text, not of its background.** The mode in
    lualine and yatline is a bold colored word: normal blue, insert frost, visual
    foxberry, replace orange, command purple.
-4. **Foxberry marks what you hold:** the cursor in every program, and the selection
-   (pale, `#D9BEC6`) and visual mode in terminals and Neovim. Zed selects
-   in blue and VS Code in gray. Used for little else, the color stays easy to find.
+4. **Foxberry marks what you hold:** the cursor, the selection (pale `#D9BEC6`) and
+   visual mode, in every program. Other occurrences of the selected word stay gray:
+   you do not hold them. Used for little else, the color stays easy to find.
 5. **The place you are in is frost** in the prompt (the directory) and on desk
    slides (the section).
 
@@ -63,11 +63,13 @@ with the mode on a colored badge is still available as `theme = "foxberry"`.
   | Code comments                                                                  | `#616E88`                                                    | `#6A7488`                         |
   | Hints, line numbers, very dim text                                             | `#4C566A`                                                    | `#8E97A8`                         |
   | Cursor                                                                         | `#FF9E64` (Ghostty), `#81A1C1` (kitty)                       | `#A35E75` (foxberry)              |
-  | Text on selection                                                              | Ghostty `#4C566A` on `#ECEFF4`, kitty `#ECEFF4` on `#4C566A` | `#2E3440` on `#D8DEE9`            |
+  | Text on selection                                                              | Ghostty `#4C566A` on `#ECEFF4`, kitty `#ECEFF4` on `#4C566A` | `#2E3440` on `#D9BEC6`; Zed, VS Code: `#D9BEC6` at 60%, syntax colors kept |
 
 **Zed and VS Code: a hierarchy like One Light / Ayu Light.** Three levels about
 0.045 OKLCH L apart (editor 0.960, panels 0.915, chrome 0.875), with greys in
-Nord's hue. Hover `#D7DDE6`, selection `#C6CCD9`, borders `#C8CEDA` / `#D8DDE5`,
+Nord's hue. Hover `#D7DDE6`, list selection `#C6CCD9`, text selection pale foxberry
+(`#D9BEC6` at 60%, `#E2D3D9` on the editor, where the weakest syntax color keeps
+3.1:1; since 2026-12-21), borders `#C8CEDA` / `#D8DDE5`,
 line numbers `#AAB1BE`, active line number `#3B4252`. The UI accent
 (`text.accent`) is nord9 `#5374B3`, the focus border `#A7BDD4`. The integrated
 terminal stays on `#E5E9F0`, like Ghostty. In VS Code, badges, buttons and
@@ -92,7 +94,7 @@ lualine modes and active fields.
   | nord13   | warnings, modified         | `#EBCB8B` | `#967044`   | `#AD8455`    | `#E5C4A1`       |
   | nord14   | strings, additions, success | `#A3BE8C` | `#4E8044`  | `#619756`    | `#AAC396`       |
   | nord15   | constants, numbers, specials | `#B48EAD` | `#986393` | `#B077AB`    | `#CAB0C6`       |
-  | foxberry | cursor, visual mode (lualine) | `#C68B9D` | `#A35E75` | `#BC7890`    | `#DEC0CC`       |
+  | foxberry | cursor, selection, visual mode | `#C68B9D` | `#A35E75` | `#BC7890`    | `#DEC0CC`       |
 
 **foxberry** (since 2026-11-12) is the one accent from outside Nord: a muted pink
 between nord11 and nord15. In OKLCH its hue is H ≈ 359° (nord11 18°, nord15 330°),
