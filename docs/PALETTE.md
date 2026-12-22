@@ -5,7 +5,7 @@ color was derived. It is also meant for people and agents adding the theme to
 another program. In the tables, the "Nord" column is the original (dark) Nord
 color that the Foxberry color comes from.
 
-Status: palette version 2.4 (2026-11-13). All values are in the tables below.
+Status: palette version 2.10 (2026-12-22). All values are in the tables below.
 
 ## Core principles
 
@@ -220,4 +220,8 @@ is in `reveal/`, and the showcase page is in `site/`.
   | 2.2           | as 2.1, grey terminal background `#E5E9F0` instead of `#ECEFF4`; panels and bars one step darker |
   | 2.3           | as 2.2, Bronze yellow `#967044` / `#AD8455` / badge `#E5C4A1`; ANSI 14 `#3B95A9` (nord8 bright) instead of `#489784` |
   | 2.4           | as 2.3, but ANSI 14 back to `#489784` (light nord7, following Nord); Zed also `#489784`         |
-  | 2.5 (current) | as 2.4, plus Foxberry Contrast for VS Code, Zed and Neovim: syntax colors at 5:1              |
+  | 2.5           | as 2.4, plus Foxberry Contrast for VS Code, Zed and Neovim: syntax colors at 5:1              |
+  | 2.10 (current) | as 2.5, plus the interface roles of "Bars and accents": status lines on paper `#F3F5F9` with the mode as colored text, the selection in pale foxberry `#D9BEC6` in every program, the kitty title bar and tab bar in `#D1D6E0` |
+
+Releases 2.6 to 2.9 added the Typst and Reveal.js slide and document themes and left the
+palette as in 2.5.
