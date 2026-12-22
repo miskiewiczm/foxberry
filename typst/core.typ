@@ -104,7 +104,7 @@
 #let desk-text = rgb("#434C5E") // Nord 2: all text in desk, titles included, a step lighter than ink
 #let desk-radius = 8pt
 // Typst has no blur: three transparent layers under the window, wider only at the bottom (outset),
-// make the shadow, in three even steps (about 11.5%, 7.8% and 4% ink) of 1.125pt, counted from the
+// make the shadow, in three even steps (about 15%, 10.3% and 5.3% ink) of 1.125pt, counted from the
 // outer edge of the .75pt frame, which covers .375pt of the first layer. Outset takes no room, so a window is as tall as the box it replaces, and nothing
 // is measured, so a show rule can wrap its own element. fit: true for tables and pictures, which
 // are narrower than the slide (a box takes the width of its content, a block the full width).
@@ -117,9 +117,9 @@
   let soft = fb-soft-shadow.get()
   if soft != none { return (soft.first())(radius, fit, body) }
   let layer = if fit { box } else { block }
-  layer(fill: ink.transparentize(96%), radius: radius, outset: (bottom: fb-e(3.75pt), x: fb-e(.35pt)),
-    layer(fill: ink.transparentize(96%), radius: radius, outset: (bottom: fb-e(2.625pt)),
-      layer(fill: ink.transparentize(96%), radius: radius, outset: (bottom: fb-e(1.5pt)), body)))
+  layer(fill: ink.transparentize(94.7%), radius: radius, outset: (bottom: fb-e(3.75pt), x: fb-e(.35pt)),
+    layer(fill: ink.transparentize(94.7%), radius: radius, outset: (bottom: fb-e(2.625pt)),
+      layer(fill: ink.transparentize(94.7%), radius: radius, outset: (bottom: fb-e(1.5pt)), body)))
 }
 #let win-dots = context box(height: .5em, align(horizon, stack(dir: ltr, spacing: fb-u(4.5pt),
   ..range(3).map(_ => circle(radius: fb-u(3.8pt), fill: rgb("#BCC4D1"))))))
@@ -137,7 +137,7 @@
 // a soft shadow cast downward: a gradient from a faint ink to nothing. The title bar shades the
 // slide below it; the status bar (desk-bar in foxberry.typ) has only a hairline
 #let drop-shadow(width: 100%, height: auto) = context rect(width: width, height: if height == auto { fb-u(7pt) } else { height }, stroke: none,
-  fill: gradient.linear(ink.transparentize(88%), ink.transparentize(100%), dir: ttb))
+  fill: gradient.linear(ink.transparentize(84%), ink.transparentize(100%), dir: ttb))
 // in foxberry, between bright and badge: the one brand accent of desk, a color with no other role there
 #let big-dots = stack(dir: ltr, spacing: 9pt, ..range(3).map(_ => circle(radius: 7pt, fill: color.mix(fox-bright, fox-badge))))
 

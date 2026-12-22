@@ -157,7 +157,7 @@
   show math.equation: set text(font: "Fira Math", fill: purple)
 
   set table(inset: (x: .65em, y: .45em), align: left + horizon,
-    fill: (_, y) => if desk { if y == 0 { chrome } else if y == 1 { gradient.linear((color.mix((ink, 12%), (paper, 88%)), 0%), (paper, 32%), (paper, 100%), dir: ttb) } else if calc.even(y) { color.mix(paper, chrome) } else { paper } } else if y == 0 { surface-2 } else if calc.even(y) { surface },
+    fill: (_, y) => if desk { if y == 0 { chrome } else if y == 1 { gradient.linear((color.mix((ink, 16%), (paper, 84%)), 0%), (paper, 32%), (paper, 100%), dir: ttb) } else if calc.even(y) { color.mix(paper, chrome) } else { paper } } else if y == 0 { surface-2 } else if calc.even(y) { surface },
     // desk: vertical rules between body cells, not in the header, as on the slides
     stroke: (x, y) => (bottom: if desk { doc-edge + border } else if y == 0 { 1pt + blue-bright } else { .5pt + border },
       left: if desk and x > 0 and y > 0 { doc-edge + border } else { none }))

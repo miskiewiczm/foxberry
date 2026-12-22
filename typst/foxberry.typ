@@ -10,10 +10,10 @@
 // the sides get a little and the bottom the most. A slide never breaks, so the unbreakable block
 // of the package costs nothing here. The shadow is an image in the PDF (PDF has no blur filter).
 // Black, not ink: Typst's SVG blur gets a colored, half-transparent fill wrong at the edge of the
-// shape (a lighter band under the window). 11.3% black darkens the desk as much as 14% ink.
+// shape (a lighter band under the window). 15.5% black darkens the desk as much as 20% ink.
 #let desk-shadow(radius, fit, body) = {
-  let s = blur-shadow(blur: 7pt, dy: 2.5pt, spread: (top: -1.5pt, x: -.5pt), radius: radius,
-    fill: black.transparentize(88.7%), body)
+  let s = blur-shadow(blur: 8pt, dy: 3pt, spread: (top: -1.5pt, x: -.5pt), radius: radius,
+    fill: black.transparentize(84.5%), body)
   if fit { box(s) } else { s }
 }
 
@@ -237,7 +237,7 @@
     // vivid: a blue header row
     // desk: the header shades the first row, as the title bar shades the slide (a gradient fill,
     // so it takes no room; it starts at the ink of drop-shadow and fades within the row's top third)
-    fill: (_, y) => if desk { if y == 0 { chrome } else if y == 1 { gradient.linear((color.mix((ink, 12%), (paper, 88%)), 0%), (paper, 32%), (paper, 100%), dir: ttb) } else if calc.even(y) { color.mix(paper, chrome) } else { paper } } else if y == 0 { if vivid { tint(blue-badge, 80%) } else { surface-2 } } else if calc.even(y) { surface },
+    fill: (_, y) => if desk { if y == 0 { chrome } else if y == 1 { gradient.linear((color.mix((ink, 16%), (paper, 84%)), 0%), (paper, 32%), (paper, 100%), dir: ttb) } else if calc.even(y) { color.mix(paper, chrome) } else { paper } } else if y == 0 { if vivid { tint(blue-badge, 80%) } else { surface-2 } } else if calc.even(y) { surface },
     // desk: vertical rules between body cells, not in the header (the title bar stays one piece);
     // the window frame closes the outer edges
     stroke: (x, y) => (bottom: if desk { .75pt + border } else if y == 0 { 1.5pt + blue-bright } else { .75pt + border },
