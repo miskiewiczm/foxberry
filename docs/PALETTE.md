@@ -39,7 +39,8 @@ The role rule also covers the interface, so that different programs read alike.
    lualine and yatline is a bold colored word: normal blue, insert frost, visual
    foxberry, replace orange, command purple.
 4. **Foxberry marks what you hold:** the cursor, the selection (pale `#D9BEC6`) and
-   visual mode, in every program. Other occurrences of the selected word stay gray:
+   visual mode, in every program, and the focused panel in lazygit (as the active
+   window in ccsessions). Other occurrences of the selected word stay gray:
    you do not hold them. Used for little else, the color stays easy to find.
 5. **The place you are in is frost** in the prompt (the directory) and on desk
    slides (the section).

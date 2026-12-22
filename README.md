@@ -220,6 +220,15 @@ cp themes/btop/foxberry.theme ~/.config/btop/themes/
 In `btop.conf`: `color_theme = "foxberry"`
 </details>
 
+<details><summary><b>lazygit</b></summary>
+
+Copy the `gui:` section of `themes/lazygit/foxberry.yml` into lazygit's `config.yml` (`lazygit --print-config-dir` shows where it is), or load the theme after your own config:
+```sh
+export LG_CONFIG_FILE="$(lazygit --print-config-dir)/config.yml,/path/to/foxberry/themes/lazygit/foxberry.yml"
+```
+The focused panel has a foxberry border and a pale foxberry selected line; the other panels are gray.
+</details>
+
 <details><summary><b>Claude Code</b></summary>
 
 ```sh

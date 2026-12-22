@@ -11,7 +11,7 @@ export EZA_COLORS="$(<$FOXBERRY_DIR/eza/foxberry-eza-colors)"
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 
 # fzf (fzf takes the last value of each key, so this goes after your own options)
-export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS --color=fg:#3b4252,fg+:#2e3440:bold --color=bg:-1,bg+:#c9d0dc --color=hl:#287f92,hl+:#2b5f6e --color=info:#6a7488,prompt:#5374b3,pointer:#287f92:bold --color=marker:#4e8044,spinner:#986393,header:#967044 --color=border:#8e97a8,separator:#8e97a8,scrollbar:#8e97a8 --color=label:#3b4252,query:#3b4252:regular --color=gutter:#e5e9f0,selected-bg:#d8dee9,selected-fg:#2e3440"
+export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS --color=fg:#3b4252,fg+:#2e3440:bold --color=bg:-1,bg+:#d9bec6 --color=hl:#287f92,hl+:#2b5f6e --color=info:#6a7488,prompt:#5374b3,pointer:#a35e75:bold --color=marker:#a35e75,spinner:#986393,header:#967044 --color=border:#8e97a8,separator:#8e97a8,scrollbar:#8e97a8 --color=label:#3b4252,query:#3b4252:regular --color=gutter:#e5e9f0,selected-bg:#e2d3d9,selected-fg:#2e3440"
 
 # zsh-autosuggestions
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#8e97a8'

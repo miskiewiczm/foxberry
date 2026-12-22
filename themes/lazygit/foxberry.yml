@@ -1,0 +1,29 @@
+# Foxberry for lazygit.
+# Foxberry marks what you hold: the focused panel and its selected line. The other
+# panels are gray, and authors share one quiet color instead of colors hashed from names.
+# Merge into lazygit's config.yml, or load it after your own config:
+#   LG_CONFIG_FILE="<your config.yml>,/path/to/foxberry.yml" lazygit
+# Part of Foxberry, a light Nord theme. MIT license; see LICENSE and THIRD_PARTY_NOTICES.md.
+
+gui:
+  theme:
+    activeBorderColor: ["#A35E75", bold]
+    inactiveBorderColor: ["#8E97A8"]
+    searchingActiveBorderColor: ["#967044", bold]
+    optionsTextColor: ["#6A7488"]
+    # the line you hold: pale foxberry as in Zed and VS Code, as lazygit keeps the colors
+    # of hashes, authors and branches on it (#E2D3D9 = #D9BEC6 at 60% on the terminal)
+    selectedLineBgColor: ["#E2D3D9"]
+    # the selection of a panel without focus is not held: neutral gray
+    inactiveViewSelectedLineBgColor: ["#D8DEE9"]
+    # labels as badges with dark text
+    cherryPickedCommitFgColor: ["#2E3440"]
+    cherryPickedCommitBgColor: ["#ACD3DE"]
+    markedBaseCommitFgColor: ["#2E3440"]
+    markedBaseCommitBgColor: ["#E5C4A1"]
+    unstagedChangesColor: ["#BE525A"]
+    defaultFgColor: ["#3B4252"]
+    # lazygit colors authors by a hash of the name (e.g. #07B9BB, outside the palette):
+    # one quiet color for all, the comment gray
+    authorColors:
+      "*": "#6A7488"
