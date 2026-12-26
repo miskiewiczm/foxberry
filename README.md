@@ -53,6 +53,18 @@ cp themes/ghostty/Foxberry ~/.config/ghostty/themes/
 ```
 In `~/.config/ghostty/config`: `theme = Foxberry`
 
+Optional: a shader that rounds the corners of the block cursor and turns it into a pale patch in a window without focus (Ghostty 1.3 or newer).
+```sh
+mkdir -p ~/.config/ghostty/shaders
+cp themes/ghostty/shaders/foxberry-cursor.glsl ~/.config/ghostty/shaders/
+```
+```
+custom-shader = shaders/foxberry-cursor.glsl
+custom-shader-animation = false
+cursor-style = block
+shell-integration-features = no-cursor
+```
+
 [Rex](https://www.superlogical.com/rex) reads Ghostty themes, so the same file can be imported there.
 </details>
 

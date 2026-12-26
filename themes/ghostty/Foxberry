@@ -23,7 +23,7 @@ background = #e5e9f0
 # regular text is nord1, bold is stronger (mirrors the dimmed #BFC5D2 of dark Nord)
 foreground = #3b4252
 cursor-color = #a35e75
-cursor-text = #eceff4
+cursor-text = #f8f9fb
 # selection: pale foxberry with dark text
 selection-background = #d9bec6
 selection-foreground = #2e3440

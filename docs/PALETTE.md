@@ -106,8 +106,10 @@ hue, the lightness of nord12/nord15 (L ≈ 0.70) and 4.5:1 contrast on `#2E3440`
 
 Its first role (2026-11-13) was the visual mode badge in lualine. Since 2026-11-22
 it is also the cursor (terminal, Zed, VS Code, bat, yazi): `#A35E75` has 3.9:1 on
-the terminal background, and a light `#ECEFF4` character under the cursor has
-4.1:1 on it.
+the terminal background, and the character under it, in the paper of the desk
+slides (`#F8F9FB`), has 4.5:1. Nothing lighter works for a full cell: on the bright
+`#BC7890` a dark letter has 3.7:1 and a light one 3.2:1. On a dark background the
+cursor is the base `#C68B9D` with a `#2E3440` character, 4.5:1 on both sides.
 
 In lualine, insert mode has a dark `#4C566A` badge with `#ECEFF4` text (the mirror
 image of dark Nord's white nord4 badge).
