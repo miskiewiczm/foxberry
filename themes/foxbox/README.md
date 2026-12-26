@@ -2,7 +2,7 @@
 
 The zsh prompt in a rounded box with a soft shadow, drawn by the terminal itself, with the shadow on the line below.
 
-The box is the window of the [Foxberry showcase](../../docs/img/showcase.png): light paper, a thin frame, rounded corners and a shadow. The text over it is ordinary text: a [Starship](https://starship.rs) prompt. Copying and selecting work as usual.
+The box is a window of the Foxberry desk slides ([Typst](../../typst/README.md)): light paper, a thin frame, rounded corners and the same soft shadow. The text over it is ordinary text: a [Starship](https://starship.rs) prompt. Copying and selecting work as usual.
 
 ![foxbox in Rex](../../docs/img/foxbox.png)
 
@@ -67,32 +67,28 @@ The bundled `starship.toml` is an example.
 
 ## How it works
 
-`render.py` draws the images at the real cell size in pixels:
-
-- the left cap;
-- the middle, as wide as the window;
-- the right cap;
-- the shadow, as wide as the box.
-
-They are sent once and then only placed. A placement takes no room and does not move the cursor, so the text is laid out exactly as without the box.
+`render.py` draws the box and its shadow as one image, two lines high and as wide as the window, at the real cell size in pixels. The image is sent once and then only placed. A placement takes no room and does not move the cursor, so the text is laid out exactly as without the box.
 
 Some details that matter:
 
-- **Layers.** The box lies under the cell backgrounds (`z < -1073741824`), so a cell with any background hides it. The shadow lies under the text only (`z = -1`).
-- **No scaling.** Every piece is drawn at its final size. Terminals scale images with linear filtering, and a 1 px middle stretched over the line would darken toward its ends.
-- **Image ids.** Sending an image under an id the terminal already holds replaces it and deletes all its placements. That would strip the boxes from earlier prompts. So each window width has its own middle and shadow ids, and the prompt sends an image again only after `clear`, `reset` or Ctrl-L have wiped it.
+- **Two parts.** zsh knows only the second line of the prompt, the `❯`. The first line and the box are printed by foxbox. If zsh had the first line too, every narrower window would wrap it, zsh would go up too few lines to redraw it, and each resize would leave one more copy on the screen.
+- **Resize.** foxbox waits until the size settles, goes up over the old first line and prints it again with a box of the new width. The command you are typing stays.
+- **Layer.** The box lies under the cell backgrounds (`z < -1073741824`), so a cell with any background hides it.
+- **No scaling.** The image is drawn at its final size. Terminals scale with linear filtering, which would blur the frame.
+- **Image ids.** Sending an image under an id the terminal already holds deletes all its placements. That would strip the boxes from earlier prompts. So every width, variant and cell size has its own id, and an image is sent again only after `clear`, `reset` or Ctrl-L have wiped it.
 
-To look at the images without a terminal:
+To look at the image without a terminal:
 
 ```sh
-python3 render.py --cell 18x40 --cols 100 --png /tmp/foxbox
+python3 render.py --cell 18x40 --cols 100 --png /tmp/foxbox.png
 ```
 
 `./check.sh` runs the checks that need no terminal.
 
 ## Limits
 
-- After a resize, the box fits the new width at the next prompt; earlier prompts keep their width.
-- A change of the variant or of the font size sends new caps, so earlier prompts lose their boxes.
-- The prompt box covers the first prompt line and the shadow the second. A one-line or three-line prompt needs changes.
-- Tested in Ghostty, kitty and Rex on macOS.
+- Earlier prompts keep the width they were printed with. In a narrower window their clock wraps to the next line, and it returns when the window is wide again.
+- A resize in the middle of a multi-line command moves the box only at the next prompt.
+- A message printed while you type (a finished background job) is followed by the `❯` line alone, without a box.
+- The box covers the first line of the prompt and its shadow falls on the second. A one-line or three-line prompt needs changes.
+- Tested in Ghostty and kitty.
