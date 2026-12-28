@@ -11,6 +11,7 @@ Slides and documents for [Typst](https://typst.app) in the Foxberry palette: a s
 | `doc.typ`           | the document template: lecture notes and lab instructions           |
 | `vendor/shadowed/`  | [shadowed](https://github.com/T1mVo/shadowed) 0.4.0, the blurred window shadows of desk |
 | `Foxberry.tmTheme`  | code highlighting, the same file as `themes/bat/Foxberry.tmTheme`   |
+| `Nightberry.tmTheme` | code highlighting on Nightberry (dark) slides, in dark Nord colors |
 | `example.typ`       | an example deck that uses every building block                      |
 | `example-notes.typ` | example lecture notes                                               |
 | `example-lab.typ`   | example lab instructions, the sheet and the key from one source     |
@@ -82,6 +83,18 @@ typst compile --input style=desk example.typ example-desk.pdf     # desk
 ```
 
 The vivid and desk styles exist only in Typst; the Reveal theme follows the quiet style.
+
+### Nightberry: dark slides
+
+The quiet style also comes in Nightberry, the dark palette of Foxberry, for recordings, online lectures and dark rooms:
+
+```sh
+typst compile --input palette=nightberry example.typ example-nightberry.pdf
+```
+
+Nightberry is the dark Nord of the terminal themes. The slide is `#2E3440` and boxes are a step lighter. The original Nord pastels serve as both text and bars, since on a dark slide they need no darkening; only red text is lifted to `#D57780`, as Nord's `#BF616A` has 3:1. Badges are those pastels with dark text, as the mode labels of the dark lualine. Brightness carries the hierarchy: the text is the dimmed terminal text `#BFC5D2`, `####` a step brighter, and titles and bold the brightest `#ECEFF4`. The title of the title and section slides is in that white too, so foxberry stays in the rule under it and in the page number. Code is highlighted with `Nightberry.tmTheme`.
+
+The palette is chosen when the file is compiled, as Typst gives a document no way to set it: the whole deck is Foxberry or Nightberry, and the slides themselves do not change. Nightberry works with the quiet style only; vivid, desk and documents stop with an error. Foxberry is not affected.
 
 ### As a local package
 

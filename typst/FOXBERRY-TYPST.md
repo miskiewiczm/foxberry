@@ -19,6 +19,7 @@ Jeśli pakietu nie ma (błąd `package not found`), skopiuj `foxberry.typ`, `cor
 ```sh
 typst compile wyklad.typ
 typst watch   wyklad.typ   # przebudowa przy każdym zapisie
+typst compile --input palette=nightberry wyklad.typ wyklad-nightberry.pdf   # Nightberry, ciemne slajdy (tylko styl quiet)
 ```
 
 - Motyw używa czcionek zainstalowanych w systemie: **Fira Sans Condensed** (Regular, Italic, SemiBold, SemiBoldItalic), **Fira Math** i **Iosevka SS04**. Fira w wersji z Google Fonts (`.ttf`).
@@ -68,6 +69,8 @@ Treść slajdu.
 - slajd rozdziału ma lisie tło, a strona tytułowa pasek palety u dołu;
 - środowiska mają kolor według rodzaju (definicja niebieska, twierdzenie fioletowe, przykład zielony, uwaga brązowa);
 - karty pokazują kolory tożsamości z `tones` (patrz zasada 2 w rozdziale 6).
+
+**Nightberry (paleta ciemna).** `typst compile --input palette=nightberry` daje ciemne slajdy w stylu quiet (ciemny Nord z terminali: tło `#2E3440`, akcenty to oryginalne pastele Norda, plakietki to pastele z ciemnym tekstem). Paletę wybiera się przy kompilacji, nie w pliku, więc ten sam wykład daje oba PDF-y i żaden slajd nie zmienia układu. Z `vivid`, `desk` i dokumentami Nightberry kończy się błędem. Kolorów nie wpisuj ręcznie (`rgb("#…")`): nazwane kolory motywu (`muted`, `blue`, `fox`…) same zmieniają się w Nightberry, a wpisany kolor zostałby jasny.
 
 `style: "desk"` przenosi na slajdy wygląd pulpitu Foxberry: zamiast linii są powierzchnie.
 - każde pudełko jest oknem: jaśniejszy papier, cienka ramka, zaokrąglone rogi i miękki cień. Cień jest rozmyty (pakiet shadowed w `vendor/`); `shadow: "layers"` wraca do trzech przezroczystych stopni, gdyby nowa wersja Typst popsuła rozmycie;

@@ -121,7 +121,7 @@ SOFTWARE.
 ## Nord tmTheme (shipped in nord.yazi as `LICENSE-tmtheme`)
 
 Source: <https://github.com/AdithyanA2005/nord.yazi/blob/main/LICENSE-tmtheme>  
-Used in: `themes/yazi/foxberry.yazi/tmtheme.xml`, `themes/bat/`, `themes/codex/`
+Used in: `themes/yazi/foxberry.yazi/tmtheme.xml`, `themes/bat/`, `themes/codex/`, `typst/Foxberry.tmTheme`, `typst/Nightberry.tmTheme`
 
 ```text
 MIT License (MIT)

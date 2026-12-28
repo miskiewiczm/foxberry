@@ -1,40 +1,61 @@
 // Foxberry for Typst: the palette and the building blocks shared by the slides (foxberry.typ)
 // and the documents (doc.typ). Part of Foxberry, a light Nord theme. MIT license.
 // ── Colors ───────────────────────────────────────────────────────────────
-#let bg = rgb("#ECEFF4")
-#let surface = rgb("#E5E9F0")
-#let surface-2 = rgb("#D8DEE9")
-#let border = rgb("#C8CEDA")
-#let ink = rgb("#2E3440")
-#let ink-2 = rgb("#3B4252")
-#let muted = rgb("#6A7488")
-#let subtle = rgb("#8E97A8") // list bullets; the palette's dim gray (line numbers, hints)
-#let blue = rgb("#5374B3")
-#let blue-bright = rgb("#658ACD")
-#let green = rgb("#4E8044")
-#let green-bright = rgb("#619756")
-#let yellow = rgb("#967044")
-#let yellow-bright = rgb("#AD8455")
-#let orange = rgb("#B15E37")
-#let orange-bright = rgb("#CC7248")
-#let red = rgb("#BE525A")
-#let red-bright = rgb("#DA656D")
-#let purple = rgb("#986393")
-#let fox = rgb("#A35E75")
-#let fox-bright = rgb("#BC7890")
-#let fox-badge = rgb("#DEC0CC")
+// Two palettes: Foxberry (light, the default) and Nightberry (dark, quiet slides only):
+// typst compile --input palette=nightberry. The palette is chosen when the file is compiled (a
+// document cannot set it), so a whole deck is one or the other. Nightberry is the dark Nord of the
+// terminal themes: the original pastels serve as text and as bars (on the dark slide
+// they need no darkening; only red is lifted for text, as Nord's #BF616A has 3:1), and the badges
+// are those pastels with dark text, as the mode labels of its lualine. The text is the dimmed
+// terminal text #BFC5D2, the titles and bold the brightest Snow Storm, so brightness carries the
+// hierarchy, as darkness does on the light slide.
+#let fb-palette = sys.inputs.at("palette", default: "foxberry")
+#if fb-palette not in ("foxberry", "nightberry") { panic("palette must be \"foxberry\" or \"nightberry\", not \"" + fb-palette + "\"") }
+#let fb-dark = fb-palette == "nightberry"
+#let fb-color(light, dark) = if fb-dark { rgb(dark) } else { rgb(light) }
+#let bg = fb-color("#ECEFF4", "#2E3440")
+#let surface = fb-color("#E5E9F0", "#3B4252")
+#let surface-2 = fb-color("#D8DEE9", "#434C5E")
+#let border = fb-color("#C8CEDA", "#4C566A")
+#let ink = fb-color("#2E3440", "#ECEFF4")
+#let ink-2 = fb-color("#3B4252", "#BFC5D2")
+#let muted = fb-color("#6A7488", "#9AA3B5")
+#let subtle = fb-color("#8E97A8", "#6C7891") // list bullets; the palette's dim gray (line numbers, hints)
+#let blue = fb-color("#5374B3", "#81A1C1")
+#let blue-bright = fb-color("#658ACD", "#81A1C1")
+#let green = fb-color("#4E8044", "#A3BE8C")
+#let green-bright = fb-color("#619756", "#A3BE8C")
+#let yellow = fb-color("#967044", "#EBCB8B")
+#let yellow-bright = fb-color("#AD8455", "#EBCB8B")
+#let orange = fb-color("#B15E37", "#D08770")
+#let orange-bright = fb-color("#CC7248", "#D08770")
+#let red = fb-color("#BE525A", "#D57780")
+#let red-bright = fb-color("#DA656D", "#BF616A")
+#let purple = fb-color("#986393", "#B48EAD")
+#let fox = fb-color("#A35E75", "#C68B9D")
+#let fox-bright = fb-color("#BC7890", "#C68B9D")
+#let fox-badge = fb-color("#DEC0CC", "#C68B9D")
 // badge backgrounds (dark text on top), the same as $fb-X-badge in Reveal
-#let blue-badge = rgb("#A7BDD4")
-#let green-badge = rgb("#AAC396")
-#let yellow-badge = rgb("#E5C4A1")
-#let orange-badge = rgb("#DEAB9B")
-#let red-badge = rgb("#D5989E")
-#let purple-badge = rgb("#CAB0C6")
+#let blue-badge = fb-color("#A7BDD4", "#81A1C1")
+#let green-badge = fb-color("#AAC396", "#A3BE8C")
+#let yellow-badge = fb-color("#E5C4A1", "#EBCB8B")
+#let orange-badge = fb-color("#DEAB9B", "#D08770")
+#let red-badge = fb-color("#D5989E", "#D57780")
+#let purple-badge = fb-color("#CAB0C6", "#B48EAD")
+// text roles that differ between the palettes. Foxberry: the text is ink, the title of the title and
+// section slides foxberry, #### the muted gray. Nightberry: the text steps back to #BFC5D2 and the
+// titles come forward in ink (foxberry turned almost pink there and outshouted the deck); #### is
+// brighter than the text, as a muted gray read as faded next to it
+#let body-fg = if fb-dark { ink-2 } else { ink }
+#let title-fg = if fb-dark { ink } else { fox }
+#let heading-4-fg = if fb-dark { rgb("#D8DEE9") } else { muted }
+// text on a badge color: dark in both palettes
+#let badge-fg = rgb("#2E3440")
 #let fox-line = color.mix(fox-bright, fox-badge, space: rgb)
-#let purple-bright = rgb("#B077AB")
-#let frost = rgb("#36816F")
-#let frost-bright = rgb("#489784")
-#let frost-badge = rgb("#B6D3D2")
+#let purple-bright = fb-color("#B077AB", "#B48EAD")
+#let frost = fb-color("#36816F", "#8FBCBB")
+#let frost-bright = fb-color("#489784", "#8FBCBB")
+#let frost-badge = fb-color("#B6D3D2", "#8FBCBB")
 
 #let sans = "Fira Sans" // the Condensed width is selected with stretch: 75%
 #let mono = "Iosevka SS04"
@@ -255,7 +276,7 @@
   let fill = if tone == none { surface-2 } else { badge-fills.at(tone) }
   box(fill: if desk and tone != none { tint(fill, 60%) } else { fill },
     radius: fb-u(3pt), inset: (x: .3em), outset: (top: .22em, bottom: .3em),
-    text(if desk { desk-text } else { ink }, weight: 600, body))
+    text(if desk { desk-text } else if tone != none { badge-fg } else { ink }, weight: 600, body))
 }
 #let source(body) = block(above: 1.1em, text(.55em, muted, { set par(justify: false); body }))
 // cards are equal by default: one blue bar for all, the information color (as note);

@@ -47,7 +47,7 @@
       columns: (1fr, auto, 39pt), rows: 22pt, align: left + horizon, inset: (x: 12pt),
       utils.display-current-heading(level: 1),
       [#calc.round(100 * n / total)%],
-      grid.cell(fill: fox-badge, inset: 0pt, align: center + horizon, text(ink, str(n))),
+      grid.cell(fill: fox-badge, inset: 0pt, align: center + horizon, text(badge-fg, str(n))),
     )
   }
 })) }
@@ -77,7 +77,7 @@
     } else {
       block(
         width: 100%, below: 1.55em, inset: (bottom: .74em), stroke: (bottom: 3pt + fox-line),
-        text(1.3em, weight: 600, utils.display-current-heading(level: 2)),
+        text(1.3em, ink, weight: 600, utils.display-current-heading(level: 2)),
       )
     },
   ))
@@ -108,7 +108,7 @@
     })
   } else {
     align(horizon, {
-      block(below: 1.1em, text(1.9em, fox, weight: 600, self.info.title))
+      block(below: 1.1em, text(1.9em, title-fg, weight: 600, self.info.title))
       block(text(1.2em, ink-2, weight: 600, self.info.subtitle))
       block(above: 1.6em, width: 100%, inset: (top: 1em), stroke: (top: 6pt + fox-bright), text(ink-2, self.info.author))
     })
@@ -134,7 +134,7 @@
       block(below: 1.2em, text(2.6em, ink, weight: 700, par(leading: .45em, utils.display-current-heading(level: 1))))
       block(width: 75%, text(1.15em, ink-2, body))
     } else {
-      block(below: 1.6em, text(2em, fox, weight: 600, utils.display-current-heading(level: 1)))
+      block(below: 1.6em, text(2em, title-fg, weight: 600, utils.display-current-heading(level: 1)))
       block(width: 75%, text(1.1em, ink-2, body))
     },
   )
@@ -146,6 +146,7 @@
 // style: "quiet" (lectures, the default) or "vivid" (popular talks); see Styles above.
 // shadow: "soft" (default) or "layers": the window shadows of desk, blurred or in three steps.
 #let foxberry(lang: "pl", aspect: "16-9", style: "quiet", shadow: "soft", ..args, body) = {
+  if fb-dark and style != "quiet" { panic("palette=nightberry is for the quiet style only, not \"" + style + "\"") }
   if style not in ("quiet", "vivid", "desk") { panic("style must be \"quiet\", \"vivid\" or \"desk\"") }
   // desk window shadows: "soft" blurs (vendor/shadowed), "layers" are the three steps of core.typ,
   // kept as a fallback in case a Typst update breaks the package or its SVG blur
@@ -156,7 +157,7 @@
     panic("aspect must be \"16-9\" or \"16-10\"")
   }
   // desk: the text a step lighter than ink, as everything around it is pale (titles too)
-  set text(font: sans, stretch: 75%, size: base, fill: if desk { desk-text } else { ink }, lang: lang, hyphenate: false)
+  set text(font: sans, stretch: 75%, size: base, fill: if desk { desk-text } else { body-fg }, lang: lang, hyphenate: false)
   set par(leading: .69em, spacing: 1.4em, justify: true,
     justification-limits: (spacing: (min: 75%, max: 130%), tracking: (min: -.008em, max: .012em)))
   // .9em between items: a little more than the .69em between lines, so wrapped items stay apart.
@@ -189,6 +190,8 @@
     numbering: n => if desk { text(font: mono, .95em, subtle, weight: 600, str(n)) } else { text(if vivid { blue } else { muted }, weight: if vivid { 700 } else { 600 }, [#n.]) })
   set strong(delta: 0)
   show strong: set text(weight: 600)
+  // Nightberry: bold in the brightest ink, a step above the text (as @markup.strong in dark Neovim)
+  show strong: it => if fb-dark { text(ink, it) } else { it }
   show heading: set text(weight: 600)
   show heading: set par(justify: false)
   show link: set text(blue)
@@ -205,10 +208,10 @@
   // tracked, muted; a different texture from ###, so it reads as another level
   show heading.where(level: 4): it => block(above: 1.4em, below: .7em, if desk {
     text(.8em, muted, weight: 600, tracking: .06em, upper(it.body))
-  } else { text(1em, muted, weight: 600, it.body) })
+  } else { text(1em, heading-4-fg, weight: 600, it.body) })
 
   // code: inline in green and never bold, blocks at weight 500
-  set raw(theme: "Foxberry.tmTheme")
+  set raw(theme: if fb-dark { "Nightberry.tmTheme" } else { "Foxberry.tmTheme" })
   // desk: inline code is heavier, as it has no background to set it apart, and 4% larger, so its
   // x-height meets Fira Sans Condensed's (measured on the rendered page: 75 px against 78 px)
   show raw.where(block: false): set text(font: mono, size: if desk { 1.3em } else { 1.25em }, weight: if desk { 500 } else { 400 }, fill: green)

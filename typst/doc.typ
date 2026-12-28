@@ -73,6 +73,7 @@
   lang: "pl", style: "quiet", toc: false, solutions: false, chapter-break: false,
   body,
 ) = {
+  if fb-dark { panic("palette=nightberry is for the quiet slides only, not for documents") }
   if style not in ("quiet", "desk") { panic("style must be \"quiet\" or \"desk\"") }
   let desk = style == "desk"
   let text-color = if desk { desk-text } else { ink }

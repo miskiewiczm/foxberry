@@ -1,6 +1,7 @@
 // Foxberry for Typst: example deck. Build from this folder:
 //   typst compile example.typ                                      (quiet, the lecture style)
 //   typst compile --input style=vivid example.typ example-vivid.pdf   (vivid, for popular talks)
+//   typst compile --input palette=nightberry example.typ example-nightberry.pdf   (Nightberry, dark)
 // (fonts: see README.md)
 // (after installing the local package, `#import "@local/foxberry:0.1.0": *` works the same)
 #import "foxberry.typ": *
