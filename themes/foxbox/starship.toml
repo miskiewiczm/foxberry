@@ -27,7 +27,7 @@ $php\
 $python\
 $conda\
 $fill\
-${custom.clock}  \
+$time  \
 \n $character"""
 
 [fill]
@@ -90,13 +90,11 @@ style = "fg:lang"
 format = '[   $symbol$environment]($style)'
 ignore_base = false
 
-[custom.clock]
-# the clock face icon shows the current full hour (nf-md-clock_time_*)
-command = "h=$(date +%l | tr -d ' '); case $h in 1) i=󱑋;; 2) i=󱑌;; 3) i=󱑍;; 4) i=󱑎;; 5) i=󱑏;; 6) i=󱑐;; 7) i=󱑑;; 8) i=󱑒;; 9) i=󱑓;; 10) i=󱑔;; 11) i=󱑕;; 12) i=󱑖;; esac; printf '%s %s' $i $(date +%R)"
-when = true
-shell = ["sh"]
-style = ""
-format = '[$output](fg:clock)'
+[time]
+# only the digits: the hour needs no icon
+disabled = false
+time_format = "%R"
+format = '[$time](fg:clock)'
 
 # ── Palettes ──────────────────────────────────────────────────────────────
 # Dark: the box is nord1 #3B4252 on the terminal background #2E3440.

@@ -28,7 +28,7 @@ $php\
 $python\
 $conda\
 $fill\
-${custom.clock}[ ](bg:paper)[ ](bg:paper) \
+$time[ ](bg:paper)[ ](bg:paper) \
 \n $character"""
 
 [fill]
@@ -100,13 +100,11 @@ shell = ["sh"]
 style = ""
 format = '[$output ](fg:spotify)'
 
-[custom.clock]
-# the clock face icon shows the current full hour (nf-md-clock_time_*)
-command = "h=$(date +%l | tr -d ' '); case $h in 1) i=󱑋;; 2) i=󱑌;; 3) i=󱑍;; 4) i=󱑎;; 5) i=󱑏;; 6) i=󱑐;; 7) i=󱑑;; 8) i=󱑒;; 9) i=󱑓;; 10) i=󱑔;; 11) i=󱑕;; 12) i=󱑖;; esac; printf '%s %s' $i $(date +%R)"
-when = true
-shell = ["sh"]
-style = ""
-format = '[$output](fg:clock bg:paper)'
+[time]
+# only the digits: the hour needs no icon
+disabled = false
+time_format = "%R"
+format = '[$time](fg:clock bg:paper)'
 
 [palettes.foxberry]
 paper = "#F3F5F9"
