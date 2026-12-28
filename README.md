@@ -135,6 +135,21 @@ With LazyVim, also give noice's hover a frame and hide the scroll bar of blink.c
 { "folke/noice.nvim", opts = { presets = { lsp_doc_border = true } } },
 { "saghen/blink.cmp", opts = { completion = { menu = { scrollbar = false } } } },
 ```
+
+The cursor can take the color of the mode, as the mode in lualine: blue in normal, foxberry in visual, frost in insert, orange in replace and purple on the command line. The shape stays a block everywhere, so the mode is told by the color:
+
+```lua
+vim.o.guicursor = table.concat({
+  "a:block-blinkwait500-blinkon500-blinkoff500",
+  "n-sm-o:block-FoxberryCursorNormal",
+  "v-ve:block-FoxberryCursorVisual",
+  "i-ci:block-FoxberryCursorInsert",
+  "c:block-FoxberryCursorCommand",
+  "r-cr:block-FoxberryCursorReplace",
+  "t:block-FoxberryCursorInsert",
+}, ",")
+```
+Neovim sends the color to the terminal, which needs to support it (Ghostty, kitty, WezTerm and most others do). Outside Neovim the cursor returns to the foxberry of the terminal theme.
 </details>
 
 <details><summary><b>Vim</b></summary>

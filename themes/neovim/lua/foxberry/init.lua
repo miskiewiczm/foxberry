@@ -1,7 +1,7 @@
 -- Foxberry for gbprod/nord.nvim, which only ships a dark variant.
 -- Active when 'background' is light; with a dark background nord.nvim stays as is,
--- apart from the status line, which takes the color of the flat lualine bar, and the frames of
--- the floating windows.
+-- apart from the status line, which takes the color of the flat lualine bar, the frames of the
+-- floating windows and the cursor colors.
 -- Setup: see the Neovim section in README.md.
 -- Part of Foxberry, a light Nord theme. MIT license; see LICENSE and THIRD_PARTY_NOTICES.md.
 
@@ -191,10 +191,26 @@ local function floats(highlights, c)
   end
 end
 
+-- the cursor in the color of the mode, as the mode in the flat lualine: groups for 'guicursor'
+-- (see README.md). Neovim sends the color to the terminal (OSC 12); the character under the cursor
+-- keeps the terminal's cursor-text, light #F8F9FB in the light theme, so the light colors are the
+-- text shades of the accents.
+local CURSORS = {
+  light = { Normal = "#5374B3", Visual = "#A35E75", Insert = "#36816F", Replace = "#B15E37", Command = "#986393" },
+  dark = { Normal = "#81A1C1", Visual = "#C68B9D", Insert = "#8FBCBB", Replace = "#D08770", Command = "#B48EAD" },
+}
+
+local function cursors(highlights, c)
+  for mode, color in pairs(c) do
+    highlights["FoxberryCursor" .. mode] = { bg = color }
+  end
+end
+
 function M.on_highlights(highlights)
   if not M.is_light() then
     flat_statusline(highlights, FLAT.dark.bar)
     floats(highlights, FLOATS.dark)
+    cursors(highlights, CURSORS.dark)
     return
   end
   for group, hl in pairs(highlights) do
@@ -202,6 +218,7 @@ function M.on_highlights(highlights)
   end
   flat_statusline(highlights, FLAT.light.bar)
   floats(highlights, FLOATS.light)
+  cursors(highlights, CURSORS.light)
   -- selection: pale foxberry with dark text, as in the terminal themes. The syntax colors
   -- would drop to 2.7:1 on it, so the text turns #2E3440 (7.2:1).
   highlights.Visual = { bg = "#D9BEC6", fg = "#2E3440" }
