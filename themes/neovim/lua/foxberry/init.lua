@@ -1,6 +1,7 @@
 -- Foxberry for gbprod/nord.nvim, which only ships a dark variant.
 -- Active when 'background' is light; with a dark background nord.nvim stays as is,
--- apart from the status line, which takes the color of the flat lualine bar.
+-- apart from the status line, which takes the color of the flat lualine bar, and the frames of
+-- the floating windows.
 -- Setup: see the Neovim section in README.md.
 -- Part of Foxberry, a light Nord theme. MIT license; see LICENSE and THIRD_PARTY_NOTICES.md.
 
@@ -165,15 +166,42 @@ local function flat_statusline(highlights, bar)
   end
 end
 
+-- floating windows (hover, completion, noice, lazy): a plain thin frame on the editor background,
+-- as a window of the desk slides, instead of a darker filled box; the selected row of a menu in
+-- pale foxberry, as the selection. The frame shape is the editor's: vim.o.winborder = "rounded".
+local FLOATS = {
+  light = { text = "#3B4252", border = "#8E97A8", title = "#6A7488", sel = { bg = "#D9BEC6", fg = "#2E3440" } },
+  dark = { text = "#D8DEE9", border = "#707D96", title = "#8B95A8", sel = { bg = "#64505F", fg = "#ECEFF4" } },
+}
+
+local function floats(highlights, c)
+  -- the editor background, or none with a transparent color scheme
+  local bg = highlights.Normal and highlights.Normal.bg or "NONE"
+  for _, group in ipairs({ "NormalFloat", "Pmenu" }) do
+    highlights[group] = { fg = c.text, bg = bg }
+  end
+  for _, group in ipairs({ "FloatBorder", "NoiceCmdlinePopupBorder", "BlinkCmpMenuBorder", "BlinkCmpDocBorder" }) do
+    highlights[group] = { fg = c.border, bg = bg }
+  end
+  for _, group in ipairs({ "FloatTitle", "NoiceCmdlinePopupTitle" }) do
+    highlights[group] = { fg = c.title, bg = bg }
+  end
+  for _, group in ipairs({ "PmenuSel", "BlinkCmpMenuSelection" }) do
+    highlights[group] = vim.deepcopy(c.sel)
+  end
+end
+
 function M.on_highlights(highlights)
   if not M.is_light() then
     flat_statusline(highlights, FLAT.dark.bar)
+    floats(highlights, FLOATS.dark)
     return
   end
   for group, hl in pairs(highlights) do
     highlights[group] = convert(hl)
   end
   flat_statusline(highlights, FLAT.light.bar)
+  floats(highlights, FLOATS.light)
   -- selection: pale foxberry with dark text, as in the terminal themes. The syntax colors
   -- would drop to 2.7:1 on it, so the text turns #2E3440 (7.2:1).
   highlights.Visual = { bg = "#D9BEC6", fg = "#2E3440" }

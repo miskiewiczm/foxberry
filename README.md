@@ -123,6 +123,18 @@ bar: the current buffer bold in the normal mode blue, the others grey:
   highlights = function(defaults) return require("foxberry").bufferline_highlights(defaults) end,
 } },
 ```
+
+Floating windows (hover, completion, noice, lazy) get a thin rounded frame on the editor background, with no filled box, in both variants. The colors come with the theme; the frame shape is set by Neovim 0.11 or newer:
+
+```lua
+vim.o.winborder = "rounded"
+```
+With LazyVim, also give noice's hover a frame and hide the scroll bar of blink.cmp, which cuts a piece out of the frame:
+
+```lua
+{ "folke/noice.nvim", opts = { presets = { lsp_doc_border = true } } },
+{ "saghen/blink.cmp", opts = { completion = { menu = { scrollbar = false } } } },
+```
 </details>
 
 <details><summary><b>Vim</b></summary>
