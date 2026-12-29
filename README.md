@@ -188,9 +188,9 @@ With both, bat (0.25 or newer) picks by the terminal's background: `export BAT_T
 <details><summary><b>Codex CLI</b></summary>
 
 ```sh
-cp themes/codex/foxberry.tmTheme ~/.codex/themes/
+cp themes/codex/foxberry.tmTheme themes/codex/nightberry.tmTheme ~/.codex/themes/
 ```
-In `~/.codex/config.toml`, section `[tui]`: `theme = "foxberry"`
+In `~/.codex/config.toml`, section `[tui]`: `theme = "foxberry"`, or `theme = "nightberry"` on a dark terminal. Codex does not follow the terminal, so switch it by hand.
 </details>
 
 <details><summary><b>yazi</b></summary>
