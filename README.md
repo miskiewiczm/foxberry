@@ -271,9 +271,9 @@ The focused panel has a foxberry border and a pale foxberry selected line; the o
 <details><summary><b>Claude Code</b></summary>
 
 ```sh
-cp themes/claude-code/foxberry.json ~/.claude/themes/
+cp themes/claude-code/foxberry.json themes/claude-code/nightberry.json ~/.claude/themes/
 ```
-Then pick it with `/theme`.
+Then pick it with `/theme`: `foxberry` on the light terminal theme, `nightberry` on the dark one. Claude Code does not follow the terminal, so switch it by hand when you switch the terminal.
 </details>
 
 <details><summary><b>Chrome</b> (and other Chromium browsers)</summary>
