@@ -1,9 +1,9 @@
-/* Foxberry for mddog (https://mddog.dev), dark.
+/* Nightberry for mddog (https://mddog.dev), the dark palette of Foxberry.
    Copy both files next to ~/.config/mddog/config.toml and set
-   theme = "light:foxberry.css,dark:foxberry-dark.css"
+   theme = "light:foxberry.css,dark:nightberry.css"
    Part of Foxberry, a light Nord theme. MIT license; see LICENSE and THIRD_PARTY_NOTICES.md. */
 
-/* Foxberry dark for mddog: Nord with one warm accent, the pair of foxberry.css.
+/* Nightberry for mddog: Nord with one warm accent, the pair of foxberry.css.
    The page is the terminal background (#2E3440) and the text the dimmed #BFC5D2 of the Nord Dark
    terminal themes, so mddog's edges disappear in Ghostty and kitty; code blocks are panes half a
    step lighter. The rules of the light theme hold: inline code is green with no box, foxberry
