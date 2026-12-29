@@ -5,7 +5,7 @@
 	<key>name</key>
 	<string>Nightberry</string>
 	<key>uuid</key>
-	<string>b6dbeafc-e680-499e-97fb-f58a353b5dbf</string> <key>settings</key>
+	<string>d7e116e8-73d6-4ba0-a0e3-9de98bb60a82</string> <key>settings</key>
 	<array>
 		<dict>
 			<key>settings</key>
@@ -453,6 +453,6 @@
 	<key>colorSpaceName</key>
 	<string>sRGB</string>
 	<key>semanticClass</key>
-	<string>theme.dark.nord</string>
+	<string>theme.dark.nightberry</string>
 </dict>
 </plist>

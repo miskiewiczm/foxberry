@@ -1,0 +1,33 @@
+# Nightberry for Ghostty, the dark palette of Foxberry.
+# Nord's pastels on #2E3440, text dimmed to #BFC5D2, a foxberry cursor and selection.
+# Nightberry, the dark palette of Foxberry. MIT license; see LICENSE and THIRD_PARTY_NOTICES.md.
+
+palette = 0=#3b4252
+palette = 1=#bf616a
+palette = 2=#a3be8c
+palette = 3=#ebcb8b
+palette = 4=#81a1c1
+palette = 5=#b48ead
+palette = 6=#88c0d0
+palette = 7=#e5e9f0
+# lighter than Nord's #4c566a (2.1:1 instead of 1.7:1), so autosuggestions and gray text stay readable
+palette = 8=#596377
+palette = 9=#bf616a
+palette = 10=#a3be8c
+palette = 11=#ebcb8b
+palette = 12=#81a1c1
+palette = 13=#b48ead
+palette = 14=#8fbcbb
+palette = 15=#eceff4
+background = #2e3440
+# dimmed text as in kitty (Nord's original is #D8DEE9), so regular text stands apart from bold
+foreground = #bfc5d2
+# foxberry on a dark background
+cursor-color = #c68b9d
+cursor-text = #2e3440
+# selection: dark foxberry with bright text (6.4:1), as in the dark Neovim floats
+selection-background = #64505f
+selection-foreground = #eceff4
+
+# font thickening strength (font-thicken in config)
+font-thicken-strength = 196

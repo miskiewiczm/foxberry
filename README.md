@@ -49,9 +49,9 @@ Copy the files you need from `themes/`. Paths below are the usual defaults on ma
 <details><summary><b>Ghostty</b></summary>
 
 ```sh
-cp themes/ghostty/Foxberry ~/.config/ghostty/themes/
+cp themes/ghostty/Foxberry themes/ghostty/Nightberry ~/.config/ghostty/themes/
 ```
-In `~/.config/ghostty/config`: `theme = Foxberry`
+In `~/.config/ghostty/config`: `theme = Foxberry`, or `theme = light:Foxberry,dark:Nightberry` to follow the system's light and dark mode.
 
 Optional: a shader that rounds the corners of the block cursor and turns it into a pale patch in a window without focus (Ghostty 1.3 or newer).
 ```sh
@@ -71,9 +71,11 @@ shell-integration-features = no-cursor
 <details><summary><b>kitty</b></summary>
 
 ```sh
-cp themes/kitty/foxberry.conf ~/.config/kitty/
+cp themes/kitty/foxberry.conf themes/kitty/nightberry.conf ~/.config/kitty/
 ```
 In `kitty.conf`: `include foxberry.conf`
+
+To follow the system's light and dark mode (kitty 0.38 or newer), put `include foxberry.conf` in `~/.config/kitty/light-theme.auto.conf` and `include nightberry.conf` in `~/.config/kitty/dark-theme.auto.conf`. Each file is complete, so switching in either direction leaves nothing behind.
 </details>
 
 <details><summary><b>Zed</b></summary>
@@ -176,10 +178,11 @@ colorscheme foxberry
 
 ```sh
 mkdir -p "$(bat --config-dir)/themes"
-cp themes/bat/Foxberry.tmTheme "$(bat --config-dir)/themes/"
+cp themes/bat/Foxberry.tmTheme themes/bat/Nightberry.tmTheme "$(bat --config-dir)/themes/"
 bat cache --build
 export BAT_THEME=Foxberry
 ```
+With both, bat (0.25 or newer) picks by the terminal's background: `export BAT_THEME_LIGHT=Foxberry BAT_THEME_DARK=Nightberry` instead of `BAT_THEME`.
 </details>
 
 <details><summary><b>Codex CLI</b></summary>
