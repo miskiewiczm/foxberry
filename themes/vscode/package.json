@@ -1,7 +1,7 @@
 {
   "name": "foxberry",
   "displayName": "Foxberry",
-  "description": "A light Nord theme: Nord accents darkened by role for a light background.",
+  "description": "A light Nord theme, Foxberry, and its dark twin, Nightberry.",
   "version": "2.5.0",
   "publisher": "foxberry",
   "license": "MIT",
@@ -22,6 +22,11 @@
         "label": "Foxberry Contrast",
         "uiTheme": "vs",
         "path": "./themes/foxberry-contrast-color-theme.json"
+      },
+      {
+        "label": "Nightberry",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nightberry-color-theme.json"
       }
     ]
   }

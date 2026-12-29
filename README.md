@@ -81,9 +81,9 @@ To follow the system's light and dark mode (kitty 0.38 or newer), put `include f
 <details><summary><b>Zed</b></summary>
 
 ```sh
-cp themes/zed/foxberry.json ~/.config/zed/themes/
+cp themes/zed/foxberry.json themes/zed/nightberry.json ~/.config/zed/themes/
 ```
-In `settings.json`: `"theme": "Foxberry"`, or `"Foxberry Contrast"` for darker syntax colors at small font sizes (see [Contrast variant](docs/PALETTE.md#contrast-variant-for-editors)).
+In `settings.json`: `"theme": "Foxberry"`, or `"Foxberry Contrast"` for darker syntax colors at small font sizes (see [Contrast variant](docs/PALETTE.md#contrast-variant-for-editors)). To follow the system: `"theme": { "mode": "system", "light": "Foxberry", "dark": "Nightberry" }`.
 </details>
 
 <details><summary><b>VS Code</b></summary>
@@ -91,7 +91,7 @@ In `settings.json`: `"theme": "Foxberry"`, or `"Foxberry Contrast"` for darker s
 ```sh
 cp -r themes/vscode ~/.vscode/extensions/foxberry
 ```
-Restart VS Code and pick **Foxberry** in *Preferences: Color Theme*. **Foxberry Contrast** has darker syntax colors (5:1) for small editor fonts; see [Contrast variant](docs/PALETTE.md#contrast-variant-for-editors).
+Restart VS Code and pick **Foxberry** in *Preferences: Color Theme*. **Foxberry Contrast** has darker syntax colors (5:1) for small editor fonts; see [Contrast variant](docs/PALETTE.md#contrast-variant-for-editors). **Nightberry** is the dark one; to follow the system, set `"window.autoDetectColorScheme": true` with `"workbench.preferredLightColorTheme": "Foxberry"` and `"workbench.preferredDarkColorTheme": "Nightberry"`.
 </details>
 
 <details><summary><b>Neovim</b> (with <a href="https://github.com/gbprod/nord.nvim">nord.nvim</a> and lualine)</summary>
