@@ -62,7 +62,8 @@ _foxbox_supported() {
   local -a terms
   # Rex is built on libghostty, so it draws the images as Ghostty does
   zstyle -a ':foxbox:' terminals terms || terms=(ghostty kitty rex)
-  (( ${terms[(I)kitty]} )) && [[ $TERM == xterm-kitty || -n $KITTY_WINDOW_ID ]] && return 0
+  # KITTY_WINDOW_ID alone is not enough: a terminal started from a kitty shell inherits it
+  (( ${terms[(I)kitty]} )) && [[ $TERM == xterm-kitty || ( -n $KITTY_WINDOW_ID && -z $TERM_PROGRAM ) ]] && return 0
   [[ -n $TERM_PROGRAM ]] && (( ${terms[(I)$TERM_PROGRAM]} ))
 }
 
