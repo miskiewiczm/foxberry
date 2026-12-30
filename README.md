@@ -78,6 +78,14 @@ In `kitty.conf`: `include foxberry.conf`
 To follow the system's light and dark mode (kitty 0.38 or newer), put `include foxberry.conf` in `~/.config/kitty/light-theme.auto.conf` and `include nightberry.conf` in `~/.config/kitty/dark-theme.auto.conf`. Each file is complete, so switching in either direction leaves nothing behind.
 </details>
 
+<details><summary><b>iTerm2</b></summary>
+
+```sh
+open themes/iterm2/Foxberry.itermcolors themes/iterm2/Nightberry.itermcolors
+```
+This imports both presets; pick **Foxberry** in *Settings → Profiles → Colors → Color Presets*. To follow the system's light and dark mode, enable *Use separate colors for light and dark mode* on the same tab and pick **Foxberry** for light, **Nightberry** for dark. For bold text in the theme's stronger color, enable *Use custom color for bold text*.
+</details>
+
 <details><summary><b>Zed</b></summary>
 
 ```sh
