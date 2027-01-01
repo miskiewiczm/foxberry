@@ -196,9 +196,18 @@ With both, bat (0.25 or newer) picks by the terminal's background: `export BAT_T
 <details><summary><b>Codex CLI</b></summary>
 
 ```sh
+mkdir -p ~/.codex/themes
 cp themes/codex/foxberry.tmTheme themes/codex/nightberry.tmTheme ~/.codex/themes/
 ```
 In `~/.codex/config.toml`, section `[tui]`: `theme = "foxberry"`, or `theme = "nightberry"` on a dark terminal. Codex does not follow the terminal, so switch it by hand.
+
+The optional [Foxberry status line](themes/codex-statusline/README.md) follows the saved Codex theme. It shows the directory, Git branch, model, reasoning effort, context usage, remaining limits and agent state on a strip of paper. Try it with Python 3.11 or newer from the repository root.
+
+```sh
+python3 -I -S themes/codex-statusline/foxberry.py --try
+```
+
+[Install it permanently or restore the default footer](themes/codex-statusline/README.md#install).
 </details>
 
 <details><summary><b>yazi</b></summary>

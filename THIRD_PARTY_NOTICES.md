@@ -1,6 +1,16 @@
 # Third-party notices
 
-Foxberry is MIT licensed (see `LICENSE`). Some files are adapted from the projects below, which are also MIT licensed (shadowed is MIT or Apache-2.0; Foxberry takes it under MIT). Their copyright and permission notices are reproduced here in full, as the MIT license requires.
+Foxberry is MIT licensed (see `LICENSE`). The Codex status line includes Apache-2.0 code (see below). Other files are adapted from MIT licensed projects (shadowed is MIT or Apache-2.0; Foxberry takes it under MIT). Their copyright and permission notices are reproduced here in full, as the MIT license requires.
+
+## OpenAI Codex
+
+OpenAI Codex, Copyright 2025 OpenAI
+
+[The Python status line starter](https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/create-statusline/assets/statusline.py)
+provides the MCP transport in [foxberry.py](themes/codex-statusline/foxberry.py).
+Foxberry changes the provider metadata and renderer and adds theme selection,
+Git branch detection and a preview launcher. The starter is distributed under
+the [Apache License 2.0](themes/codex-statusline/LICENSE-APACHE).
 
 ## Nord
 
