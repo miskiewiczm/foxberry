@@ -122,6 +122,17 @@
 #let titlebar = rgb("#D1D6E0") // the title bar of a window, as in kitty, Zed and VS Code
 #let rail = rgb("#C9D0DC")   // lualine section B, separators
 #let fb-list-depth = state("fb-list-depth", 0) // how deep in nested lists (see show list)
+// a list in an environment (definition, theorem…) stands as far from the text above as from the
+// text below, 1.15em as the environment from the slide: text between two lists then sits in the
+// middle and belongs to neither (on a slide a list keeps the item spacing above, so its lead-in
+// stays with it). Only the outer list; sublists keep their spacing. Own depth count, as doc.typ
+// has no fb-list-depth.
+#let fb-env-list-depth = state("fb-env-list-depth", 0)
+#let env-list(it) = {
+  fb-env-list-depth.update(d => d + 1)
+  context if fb-env-list-depth.get() == 1 { block(above: 1.15em, below: 1.15em, it) } else { it }
+  fb-env-list-depth.update(d => d - 1)
+}
 #let desk-text = rgb("#434C5E") // Nord 2: all text in desk, titles included, a step lighter than ink
 #let desk-radius = 8pt
 // Typst has no blur: three transparent layers under the window, wider only at the bottom (outset),
@@ -380,6 +391,8 @@
         [.]
       })
       h(.4em)
+      show list: env-list
+      show enum: env-list
       if kind in ("theorem", "lemma", "corollary") { emph(body) } else { body }
     }
     block(width: 100%, above: 1.15em, below: 1.15em, breakable: false, pad(x: math-indent, if fb-style.get() == "desk" {
