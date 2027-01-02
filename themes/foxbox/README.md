@@ -56,7 +56,7 @@ zstyle ':foxbox:light' paper '#F3F5F9'                # box colors: paper, borde
 zstyle ':foxbox:dark'  paper '#3B4252'
 ```
 
-The variant comes from `$FOXBOX_VARIANT`, else `$NORD_VARIANT`, else `light`. `FOXBOX_FORCE=1` skips the terminal check, for trying another terminal: export it before the `source` line, so that new shells see it too.
+The variant comes from `$FOXBOX_VARIANT`, else `$FOXBERRY_VARIANT`, else `light`. `FOXBOX_FORCE=1` skips the terminal check, for trying another terminal: export it before the `source` line, so that new shells see it too.
 
 A prompt for the box follows two rules:
 

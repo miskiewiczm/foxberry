@@ -10,7 +10,8 @@
 #   zstyle ':foxbox:' starship-config ~/my-box.toml      default: starship.toml next to this file
 #   zstyle ':foxbox:' palettes foxbox_dark foxbox_light  palette names for the two variants
 #   zstyle ':foxbox:light' paper '#F3F5F9'               also: border, shadow, shadow-alpha; and ':foxbox:dark'
-# Variant: $FOXBOX_VARIANT, else $NORD_VARIANT (set by Foxberry's nord-variant.zsh), else light.
+# Variant: $FOXBOX_VARIANT, else $FOXBERRY_VARIANT (set by Foxberry's variant switch;
+# the older $NORD_VARIANT works too), else light.
 # FOXBOX_FORCE=1 skips the terminal check.
 #
 # How it works. The prompt has two parts. The second line (the ❯) is an ordinary PROMPT, and zsh
@@ -51,7 +52,7 @@ zmodload zsh/datetime zsh/system
 autoload -Uz add-zsh-hook
 
 _foxbox_get_variant() {
-  REPLY=${FOXBOX_VARIANT:-${NORD_VARIANT:-light}}
+  REPLY=${FOXBOX_VARIANT:-${FOXBERRY_VARIANT:-${NORD_VARIANT:-light}}}
   [[ $REPLY == (light|dark) ]] || REPLY=light
 }
 
@@ -311,8 +312,10 @@ _foxbox_disable() {
     zle -A _foxbox_orig_clear_screen clear-screen
     zle -D _foxbox_orig_clear_screen
   fi
-  # the previous prompt config; with Foxberry, nord-variant.zsh knows the one for the variant
-  if (( ${+functions[_nord_apply]} )); then
+  # the previous prompt config; with Foxberry, the variant switch knows the one for the variant
+  if (( ${+functions[_fb_apply]} )); then
+    _fb_apply
+  elif (( ${+functions[_nord_apply]} )); then
     _nord_apply
   elif [[ -n $_foxbox_saved_config ]]; then
     export STARSHIP_CONFIG=$_foxbox_saved_config
